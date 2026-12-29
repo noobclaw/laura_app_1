@@ -1,0 +1,1083 @@
+[
+  {
+    "id": "panlio-1",
+    "title": "Lemon Garlic Roast Chicken",
+    "category": "Dinner",
+    "prepMinutes": 15,
+    "cookMinutes": 35,
+    "servings": 4,
+    "equipment": [
+      "oven"
+    ],
+    "allergenTags": [
+      "milk"
+    ],
+    "ingredients": [
+      "800 g boneless chicken thighs",
+      "1 medium onion",
+      "1 lemon",
+      "3 tbsp butter",
+      "4 cloves garlic",
+      "¼ tsp paprika",
+      "½ tsp salt",
+      "2 tbsp chopped parsley"
+    ],
+    "directions": [
+      "Heat the oven to 205°C. Slice the onion into thin wedges and spread in a wide baking dish. Pat the boneless thighs dry.",
+      "Whisk the juice of half the lemon with the melted butter, minced garlic, paprika, salt and half the parsley. Coat the chicken and arrange in a single layer over the onion.",
+      "Roast 30–35 minutes, checking for 74°C in the thickest part. Spoon the juices over the chicken and finish with parsley and lemon wedges."
+    ],
+    "adaptedFrom": "https://www.budgetbytes.com/garlic-butter-baked-chicken-thighs/"
+  },
+  {
+    "id": "panlio-2",
+    "title": "Mediterranean Chickpea Skillet",
+    "category": "Dinner",
+    "prepMinutes": 10,
+    "cookMinutes": 30,
+    "servings": 4,
+    "equipment": [
+      "stovetop"
+    ],
+    "allergenTags": [
+      "milk"
+    ],
+    "ingredients": [
+      "½ cup chopped onion",
+      "2 tbsp olive oil",
+      "2 cloves garlic",
+      "½ tsp oregano",
+      "1 cup rice",
+      "1 can chickpeas",
+      "150 g frozen spinach",
+      "2 cups vegetable broth",
+      "1 lemon",
+      "75 g feta"
+    ],
+    "directions": [
+      "Soften the onion in the oil over medium heat for 4 minutes in a heavy lidded skillet. Stir in crushed garlic and oregano until fragrant.",
+      "Add rinsed long-grain rice, drained chickpeas, thawed and squeezed spinach, broth and 2 tbsp lemon juice. Bring to a simmer and cover tightly.",
+      "Cook on low for 18 minutes. Rest off heat for 8 minutes, then fluff and crumble feta over the rice. Serve with the remaining lemon."
+    ],
+    "adaptedFrom": "https://www.budgetbytes.com/spinach-and-chickpea-rice-pilaf/"
+  },
+  {
+    "id": "panlio-3",
+    "title": "Roasted Tomato & Herb Pasta",
+    "category": "Dinner",
+    "prepMinutes": 10,
+    "cookMinutes": 35,
+    "servings": 4,
+    "equipment": [
+      "oven",
+      "stovetop"
+    ],
+    "allergenTags": [
+      "milk",
+      "wheat"
+    ],
+    "ingredients": [
+      "600 g tomatoes",
+      "1 medium onion",
+      "3 tbsp olive oil",
+      "3 cloves garlic",
+      "½ tsp oregano",
+      "200 g feta",
+      "350 g rotini",
+      "1 tsp salt",
+      "10 g basil"
+    ],
+    "directions": [
+      "Heat the oven to 205°C. Cut the tomatoes and onion into small dice. Toss with oil, crushed garlic and oregano in a shallow dish. Nestle the feta block in the middle.",
+      "Roast for 30–35 minutes until the tomato edges catch and the feta softens. Meanwhile boil the pasta in salted water until just tender, reserving a cup of the water.",
+      "Mash the feta and tomatoes together. Toss with the drained pasta, adding a splash of cooking water at a time until glossy. Tear the basil over each bowl."
+    ],
+    "adaptedFrom": "https://www.budgetbytes.com/feta-pasta/"
+  },
+  {
+    "id": "panlio-4",
+    "title": "Halibut in Clove Tomato Sauce",
+    "category": "Dinner",
+    "prepMinutes": 10,
+    "cookMinutes": 50,
+    "servings": 6,
+    "equipment": [
+      "oven",
+      "stovetop"
+    ],
+    "allergenTags": [
+      "fish",
+      "milk",
+      "wheat"
+    ],
+    "ingredients": [
+      "2 lb halibut",
+      "2 cups tomatoes",
+      "1 cup water",
+      "1 slice onion",
+      "3 whole cloves",
+      "½ tablespoon sugar",
+      "3 tablespoons butter",
+      "3 tablespoons flour",
+      "¾ teaspoon salt",
+      "⅛ teaspoon pepper"
+    ],
+    "directions": [
+      "Simmer the tomatoes, water, onion, whole cloves and sugar for 20 minutes. Strain and discard the spices.",
+      "Stir flour into foaming butter for a minute. Whisk in tomato liquid, salt and pepper and simmer 8 minutes.",
+      "Arrange halibut portions in a shallow pan with half the sauce. Bake at 190°C until the centers reach 63°C, about 18–22 minutes. Serve with remaining hot sauce."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Baked Halibut with Tomato Sauce · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-5",
+    "title": "Lemon Parsley Beef Loaf",
+    "category": "Dinner",
+    "prepMinutes": 15,
+    "cookMinutes": 55,
+    "servings": 6,
+    "equipment": [
+      "oven"
+    ],
+    "allergenTags": [
+      "eggs",
+      "milk"
+    ],
+    "ingredients": [
+      "2 lb ground beef",
+      "½ lemon, zest only",
+      "1 tablespoon finely chopped parsley",
+      "1 egg",
+      "½ teaspoon onion juice",
+      "2 tablespoons melted butter",
+      "1 pinch nutmeg",
+      "1 teaspoon salt",
+      "¼ teaspoon pepper"
+    ],
+    "directions": [
+      "Heat the oven to 180°C. Beat the egg with lemon zest, parsley, onion juice, melted butter and seasonings.",
+      "Fold through the beef with a fork. Shape into a low loaf on a lined rimmed tray without packing the meat tight.",
+      "Roast until a thermometer in the center reads 71°C, about 55 minutes. Rest for 10 minutes before slicing."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Cannelon of Beef · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-6",
+    "title": "Ham and Mushroom Peppers",
+    "category": "Dinner",
+    "prepMinutes": 15,
+    "cookMinutes": 35,
+    "servings": 3,
+    "equipment": [
+      "oven",
+      "stovetop"
+    ],
+    "allergenTags": [
+      "milk",
+      "wheat"
+    ],
+    "ingredients": [
+      "6 green peppers",
+      "1 onion, finely chopped",
+      "2 tablespoons butter",
+      "4 tablespoons chopped mushrooms",
+      "⅓ cup beef gravy",
+      "3 tablespoons bread crumbs",
+      "¼ tsp salt",
+      "⅛ tsp pepper",
+      "3 tablespoons bread crumbs",
+      "4 tablespoons cooked ham, finely chopped"
+    ],
+    "directions": [
+      "Remove tops and seeds from peppers. Simmer the shells for 10 minutes and drain upside down. Heat the oven to 200°C.",
+      "Sweat the diced onion in half the butter. Stir in mushrooms and diced ham, then gravy and half the crumbs. Season lightly.",
+      "Divide among peppers, cover with remaining crumbs and dot with butter. Bake until browned and 74°C in the middle, about 20 minutes."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Stuffed Peppers I · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-7",
+    "title": "Golden Skillet Toast",
+    "category": "Breakfast",
+    "prepMinutes": 5,
+    "cookMinutes": 10,
+    "servings": 3,
+    "equipment": [
+      "stovetop"
+    ],
+    "allergenTags": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "ingredients": [
+      "3 eggs",
+      "½ teaspoon salt",
+      "2 tablespoons sugar",
+      "1 cup milk",
+      "6 slices bread",
+      "1 tbsp butter"
+    ],
+    "directions": [
+      "Whisk eggs, salt, sugar and milk in a pie dish. Dip the bread until the centers soften without falling apart.",
+      "Melt a little butter in a skillet over medium heat for each batch. Cook until golden on both sides and the custard reaches 71°C, about 3 minutes per side."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, German Toast · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-8",
+    "title": "Sweet Milk Griddle Cakes",
+    "category": "Breakfast",
+    "prepMinutes": 8,
+    "cookMinutes": 15,
+    "servings": 6,
+    "equipment": [
+      "stovetop"
+    ],
+    "allergenTags": [
+      "wheat",
+      "milk",
+      "eggs"
+    ],
+    "ingredients": [
+      "3 cups flour",
+      "1½ tablespoons baking powder",
+      "1 teaspoon salt",
+      "¼ cup sugar",
+      "2 cups milk",
+      "1 egg",
+      "2 tablespoons melted butter"
+    ],
+    "directions": [
+      "Heat a griddle over medium heat. Sift flour, baking powder, salt and sugar into a wide bowl.",
+      "Whisk egg with milk. Stir into the dry mixture with melted butter just until no dry streaks remain.",
+      "Ladle quarter cups onto the nonstick griddle. Flip when bubbles leave open holes and cook until springy, about another minute."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Sweet Milk Griddle-cakes · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-9",
+    "title": "Hot Tin Popovers",
+    "category": "Breakfast",
+    "prepMinutes": 10,
+    "cookMinutes": 32,
+    "servings": 6,
+    "equipment": [
+      "oven"
+    ],
+    "allergenTags": [
+      "wheat",
+      "milk",
+      "eggs"
+    ],
+    "ingredients": [
+      "1 cup flour",
+      "¼ teaspoon salt",
+      "⅞ cup milk",
+      "2 eggs",
+      "1 tablespoon melted butter"
+    ],
+    "directions": [
+      "Preheat a six-cup metal popover tin at 220°C. Whisk flour and salt with gradual additions of milk until smooth.",
+      "Beat in eggs and half the butter for 2 minutes. Brush the hot cups with remaining butter and divide the batter evenly.",
+      "Bake for 20 minutes without opening the door. Reduce to 180°C and bake 12 minutes more until crisp and deeply golden."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Pop-overs · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-10",
+    "title": "Blueberry Breakfast Muffins",
+    "category": "Breakfast",
+    "prepMinutes": 12,
+    "cookMinutes": 22,
+    "servings": 12,
+    "equipment": [
+      "oven"
+    ],
+    "allergenTags": [
+      "milk",
+      "eggs",
+      "wheat"
+    ],
+    "ingredients": [
+      "¼ cup butter",
+      "⅓ cup sugar",
+      "1 egg",
+      "2⅔ cups flour",
+      "4 teaspoons baking powder",
+      "½ teaspoon salt",
+      "1 cup milk",
+      "1 cup blueberries"
+    ],
+    "directions": [
+      "Heat oven to 190°C and line 12 muffin wells. Toss berries with a quarter cup of the flour. Whisk the remaining flour with baking powder and salt.",
+      "Beat butter and sugar until fluffy, then beat in the egg. Fold in the flour mixture alternately with milk. Add berries with the last fold.",
+      "Divide among liners and bake 20–24 minutes until a pick comes out free of wet batter."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Berry Muffins II · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-11",
+    "title": "Leftover Porridge Muffins",
+    "category": "Breakfast",
+    "prepMinutes": 10,
+    "cookMinutes": 20,
+    "servings": 10,
+    "equipment": [
+      "oven"
+    ],
+    "allergenTags": [
+      "wheat",
+      "milk",
+      "eggs"
+    ],
+    "ingredients": [
+      "1 cup cooked oatmeal",
+      "1½ cups flour",
+      "2 tablespoons sugar",
+      "4 teaspoons baking powder",
+      "½ teaspoon salt",
+      "½ cup milk",
+      "1 egg",
+      "2 tablespoons melted butter"
+    ],
+    "directions": [
+      "Heat oven to 200°C. Loosen cold cooked oatmeal with milk, beating out any large clumps. Add egg and melted butter.",
+      "Combine flour, sugar, baking powder and salt. Fold wet into dry, stopping as soon as the flour disappears.",
+      "Scoop into 10 lined muffin wells. Bake 18–22 minutes until tops spring back when pressed."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Oatmeal Muffins · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-12",
+    "title": "Cream Scone Squares",
+    "category": "Breakfast",
+    "prepMinutes": 15,
+    "cookMinutes": 15,
+    "servings": 8,
+    "equipment": [
+      "oven"
+    ],
+    "allergenTags": [
+      "wheat",
+      "milk",
+      "eggs"
+    ],
+    "ingredients": [
+      "2 cups flour",
+      "4 teaspoons baking powder",
+      "2 teaspoons sugar",
+      "½ teaspoon salt",
+      "4 tablespoons butter",
+      "2 eggs",
+      "⅓ cup cream"
+    ],
+    "directions": [
+      "Set oven to 215°C. Sift flour, baking powder, sugar and salt. Rub in cold diced butter until crumbly.",
+      "Beat eggs and cream, reserving a spoonful for glazing. Mix into the crumbs with a fork to form a soft dough.",
+      "Pat 2 cm thick, cut into eight squares and brush with the reserved glaze. Bake on parchment about 15 minutes until golden."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Cream Scones · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-13",
+    "title": "Clove-Scented Tomato Macaroni",
+    "category": "Lunch",
+    "prepMinutes": 5,
+    "cookMinutes": 15,
+    "servings": 2,
+    "equipment": [
+      "stovetop"
+    ],
+    "allergenTags": [
+      "wheat",
+      "milk"
+    ],
+    "ingredients": [
+      "¾ cup macaroni",
+      "2 quarts boiling salted water",
+      "½ onion",
+      "2 whole cloves",
+      "1½ cups tomato sauce",
+      "½ cup grated cheese",
+      "2 tablespoons wine",
+      "½ tablespoon butter"
+    ],
+    "directions": [
+      "Stud the onion with the whole cloves. Add to boiling salted water with the butter and macaroni. Cook until just tender.",
+      "Discard the studded onion and drain. Warm tomato sauce with wine for 3 minutes, then toss through pasta. Fold in the cheese off heat."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Macaroni à l’Italienne · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-14",
+    "title": "Curried Eggs in Milk Sauce",
+    "category": "Lunch",
+    "prepMinutes": 5,
+    "cookMinutes": 10,
+    "servings": 2,
+    "equipment": [
+      "stovetop"
+    ],
+    "allergenTags": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "ingredients": [
+      "3 hard-boiled eggs",
+      "2 tablespoons butter",
+      "2 tablespoons flour",
+      "¼ teaspoon salt",
+      "½ teaspoon curry powder",
+      "⅛ teaspoon pepper",
+      "1 cup hot milk"
+    ],
+    "directions": [
+      "Peel and quarter the hard-boiled eggs. Melt butter over medium heat and stir in flour, curry powder, salt and pepper for a minute.",
+      "Whisk in warm milk in stages. Simmer, stirring, until it coats a spoon. Lower the egg quarters into the sauce and heat through."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Curried Eggs I · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-15",
+    "title": "Mushroom Soup with White Wine",
+    "category": "Lunch",
+    "prepMinutes": 10,
+    "cookMinutes": 30,
+    "servings": 5,
+    "equipment": [
+      "stovetop"
+    ],
+    "allergenTags": [
+      "milk",
+      "wheat"
+    ],
+    "ingredients": [
+      "½ lb mushrooms",
+      "4 cups chicken broth",
+      "1 slice onion",
+      "¼ cup butter",
+      "¼ cup flour",
+      "1 cup cream",
+      "¼ tsp salt",
+      "⅛ tsp pepper",
+      "2 tablespoons white wine"
+    ],
+    "directions": [
+      "Finely chop mushrooms and simmer with broth and onion for 20 minutes. Press through a coarse sieve, retaining the liquid.",
+      "Cook butter and flour together until foamy. Whisk in mushroom broth a ladle at a time and simmer 5 minutes.",
+      "Stir in cream and wine. Warm gently, taste and adjust the salt and pepper."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Cream of Mushroom Soup · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-16",
+    "title": "Leek and Celery Potato Soup",
+    "category": "Lunch",
+    "prepMinutes": 15,
+    "cookMinutes": 40,
+    "servings": 5,
+    "equipment": [
+      "stovetop"
+    ],
+    "allergenTags": [
+      "milk",
+      "wheat"
+    ],
+    "ingredients": [
+      "1 bunch leeks",
+      "1 cup celery",
+      "2½ tablespoons butter",
+      "1 quart milk",
+      "2½ cups potatoes",
+      "2 tablespoons butter",
+      "2 tablespoons flour",
+      "¼ tsp salt",
+      "⅛ tsp pepper",
+      "1 pinch cayenne"
+    ],
+    "directions": [
+      "Split and rinse leeks thoroughly. Slice thinly with celery and sweat in 2½ tablespoons butter for 10 minutes.",
+      "Add milk and gently poach over low heat. Meanwhile simmer diced potatoes in water for 10 minutes, then drain.",
+      "In a second pot stir flour into the remaining melted butter. Gradually add the leek mixture and potatoes. Simmer until tender, then season with salt, pepper and cayenne."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Leek and Potato Soup · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-17",
+    "title": "Salt Pork Corn Chowder",
+    "category": "Lunch",
+    "prepMinutes": 15,
+    "cookMinutes": 30,
+    "servings": 6,
+    "equipment": [
+      "stovetop"
+    ],
+    "allergenTags": [
+      "milk",
+      "wheat"
+    ],
+    "ingredients": [
+      "1 can corn",
+      "4 cups potatoes, cut in ¼-inch slices",
+      "60 g salt pork",
+      "1 sliced onion",
+      "4 cups scalded milk",
+      "8 crackers",
+      "3 tablespoons butter",
+      "¼ tsp salt",
+      "⅛ tsp pepper",
+      "2 cups water"
+    ],
+    "directions": [
+      "Render diced pork until crisp, then soften sliced onion in the fat for 5 minutes.",
+      "Add thin potato slices and water. Cover and simmer until a knife slips through the potato, about 15 minutes.",
+      "Add drained corn and hot milk. Heat through gently and season. Float butter and broken crackers on top just before serving."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Corn Chowder · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-18",
+    "title": "Swiss Cream Eggs",
+    "category": "Lunch",
+    "prepMinutes": 5,
+    "cookMinutes": 10,
+    "servings": 2,
+    "equipment": [
+      "stovetop"
+    ],
+    "allergenTags": [
+      "eggs",
+      "milk"
+    ],
+    "ingredients": [
+      "4 eggs",
+      "½ cup cream",
+      "1 tablespoon butter",
+      "¼ tsp salt",
+      "⅛ tsp pepper",
+      "1 pinch cayenne",
+      "2 tablespoons grated cheese"
+    ],
+    "directions": [
+      "Melt butter in a small skillet and bring cream to a gentle simmer. Crack in the eggs one by one.",
+      "Season with salt, pepper and cayenne. As whites begin to set, sprinkle over cheese. Cover and cook gently until both whites and yolks are firm."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Eggs à la Suisse · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-19",
+    "title": "Soft Curd Scrambled Eggs",
+    "category": "Quick 20-Min",
+    "prepMinutes": 3,
+    "cookMinutes": 6,
+    "servings": 3,
+    "equipment": [
+      "stovetop"
+    ],
+    "allergenTags": [
+      "eggs",
+      "milk"
+    ],
+    "ingredients": [
+      "5 eggs",
+      "½ cup milk",
+      "½ teaspoon salt",
+      "⅛ teaspoon pepper",
+      "2 tablespoons butter"
+    ],
+    "directions": [
+      "Whisk eggs with milk, salt and pepper until the whites disperse. Warm butter over medium-low heat until foamy.",
+      "Pour in the eggs. Draw a spatula across the base in slow sweeps, folding until set throughout at 71°C. Transfer immediately to warm plates."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Scrambled Eggs · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-20",
+    "title": "Folded French Omelets",
+    "category": "Quick 20-Min",
+    "prepMinutes": 4,
+    "cookMinutes": 6,
+    "servings": 2,
+    "equipment": [
+      "stovetop"
+    ],
+    "allergenTags": [
+      "eggs",
+      "milk"
+    ],
+    "ingredients": [
+      "4 eggs",
+      "4 tablespoons milk",
+      "½ teaspoon salt",
+      "½ teaspoon pepper",
+      "2 tablespoons butter"
+    ],
+    "directions": [
+      "Blend eggs with milk, salt and pepper. Heat half the butter in a small skillet until it just foams.",
+      "Pour in half the mixture and lift the edges so liquid runs underneath. When set throughout, fold in thirds and slide onto a plate. Repeat with remaining butter and eggs."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, French Omelet · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-21",
+    "title": "Classic French Vinaigrette",
+    "category": "Quick 20-Min",
+    "prepMinutes": 5,
+    "cookMinutes": 0,
+    "servings": 4,
+    "equipment": [],
+    "allergenTags": [],
+    "ingredients": [
+      "½ teaspoon salt",
+      "¼ teaspoon pepper",
+      "2 tablespoons vinegar",
+      "4 tablespoons olive oil"
+    ],
+    "directions": [
+      "Dissolve the salt in vinegar in a small jar. Grind in the pepper.",
+      "Pour in the olive oil, seal tightly and shake until cloudy. Dress dry greens immediately or shake again before serving."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, French Dressing · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-22",
+    "title": "Butter-Glazed Beets",
+    "category": "Quick 20-Min",
+    "prepMinutes": 4,
+    "cookMinutes": 6,
+    "servings": 4,
+    "equipment": [
+      "stovetop"
+    ],
+    "allergenTags": [
+      "milk"
+    ],
+    "ingredients": [
+      "4 cooked beets",
+      "3 tablespoons butter",
+      "1½ tablespoons sugar",
+      "½ teaspoon salt"
+    ],
+    "directions": [
+      "Peel the cooked beets and cut into 6 mm slices. Melt butter in a wide skillet.",
+      "Turn the slices in butter, scatter sugar and salt over the top and heat until the glaze clings to both sides."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Sugared Beets · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-23",
+    "title": "Parsley Lemon Table Butter",
+    "category": "Quick 20-Min",
+    "prepMinutes": 8,
+    "cookMinutes": 0,
+    "servings": 6,
+    "equipment": [],
+    "allergenTags": [
+      "milk"
+    ],
+    "ingredients": [
+      "¼ cup butter",
+      "½ teaspoon salt",
+      "⅛ teaspoon pepper",
+      "½ tablespoon finely chopped parsley",
+      "¾ tablespoon lemon juice"
+    ],
+    "directions": [
+      "Mash softened butter against the side of a bowl until smooth. Work in salt, pepper and finely minced parsley.",
+      "Beat in lemon juice a few drops at a time to avoid separating. Spoon over hot vegetables or chill in a parchment roll."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Maître d’Hôtel Butter · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-24",
+    "title": "Frothy Breakfast Cocoa",
+    "category": "Quick 20-Min",
+    "prepMinutes": 3,
+    "cookMinutes": 7,
+    "servings": 4,
+    "equipment": [
+      "stovetop"
+    ],
+    "allergenTags": [
+      "milk"
+    ],
+    "ingredients": [
+      "1½ tablespoons cocoa powder",
+      "2 tablespoons sugar",
+      "2 cups boiling water",
+      "2 cups milk",
+      "1 pinch salt"
+    ],
+    "directions": [
+      "Heat milk just until steaming. Whisk cocoa, sugar and salt with half a cup of the boiling water to a smooth paste.",
+      "Whisk in remaining water and boil for one minute. Add hot milk off the heat and whisk briskly for two minutes to foam."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Breakfast Cocoa · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-25",
+    "title": "Tomato Stock Pilaf",
+    "category": "Budget Staples",
+    "prepMinutes": 5,
+    "cookMinutes": 25,
+    "servings": 2,
+    "equipment": [
+      "stovetop"
+    ],
+    "allergenTags": [
+      "milk"
+    ],
+    "ingredients": [
+      "½ cup washed rice",
+      "¾ cup tomatoes, stewed and strained",
+      "1 cup beef stock, highly seasoned",
+      "3 tablespoons butter"
+    ],
+    "directions": [
+      "Bring strained stewed tomatoes and beef stock to a simmer in a heavy saucepan. Stir in rinsed rice.",
+      "Cover and cook on low until tender, 20–25 minutes. Fluff with a fork, working in the butter. Leave uncovered for a minute to release steam."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Turkish Pilaf II · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-26",
+    "title": "Split Pea and Salt Pork Soup",
+    "category": "Budget Staples",
+    "prepMinutes": 10,
+    "cookMinutes": 180,
+    "servings": 8,
+    "equipment": [
+      "stovetop"
+    ],
+    "allergenTags": [
+      "milk",
+      "wheat"
+    ],
+    "ingredients": [
+      "1 cup dried split peas",
+      "2½ quarts cold water",
+      "1 pint milk",
+      "½ onion",
+      "3 tablespoons butter",
+      "2 tablespoons flour",
+      "1½ teaspoons salt",
+      "⅛ teaspoon pepper",
+      "100 g salt pork"
+    ],
+    "directions": [
+      "Rinse the peas. Combine with water, diced pork and onion. Simmer gently until the peas collapse, about 3 hours, stirring more frequently near the end.",
+      "Mash to a coarse purée. In a small pan stir flour into melted butter and cook 2 minutes. Whisk in milk gradually.",
+      "Add the milk mixture to the peas. Simmer until thickened and season after tasting the broth."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Split Pea Soup · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-27",
+    "title": "Parsley Potato Soup",
+    "category": "Budget Staples",
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "servings": 4,
+    "equipment": [
+      "stovetop"
+    ],
+    "allergenTags": [
+      "milk",
+      "wheat"
+    ],
+    "ingredients": [
+      "3 potatoes",
+      "1 quart milk",
+      "2 slices onion",
+      "3 tablespoons butter",
+      "2 tablespoons flour",
+      "1½ teaspoons salt",
+      "¼ teaspoon celery salt",
+      "⅛ teaspoon pepper",
+      "1 pinch cayenne",
+      "1 teaspoon chopped parsley"
+    ],
+    "directions": [
+      "Simmer peeled potato chunks in water until soft. Drain and push through a ricer. Warm the milk with onion and discard the onion.",
+      "Cook flour in half the butter for 2 minutes with salt, celery salt, pepper and cayenne. Whisk in the warm milk.",
+      "Stir in potatoes and simmer for 2 minutes. Finish with remaining butter and chopped parsley."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Potato Soup · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-28",
+    "title": "Spiced Tomato Soup",
+    "category": "Budget Staples",
+    "prepMinutes": 8,
+    "cookMinutes": 28,
+    "servings": 4,
+    "equipment": [
+      "stovetop"
+    ],
+    "allergenTags": [
+      "milk",
+      "wheat"
+    ],
+    "ingredients": [
+      "1 can tomatoes",
+      "1 pint water",
+      "12 peppercorns",
+      "1 bay leaf",
+      "4 whole cloves",
+      "2 teaspoons sugar",
+      "1 teaspoon salt",
+      "⅛ teaspoon baking soda",
+      "2 tablespoons butter",
+      "3 tablespoons flour",
+      "1 slice onion"
+    ],
+    "directions": [
+      "Simmer tomatoes, water, peppercorns, bay, cloves, onion and sugar for 20 minutes. Pass through a sieve.",
+      "Stir in salt and soda in a deep pot, allowing the foam to subside. Cook butter and flour together until pale gold.",
+      "Whisk in the strained tomatoes a little at a time and simmer until smooth, about 5 minutes."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Tomato Soup · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-29",
+    "title": "Crisp Corn Fritters",
+    "category": "Budget Staples",
+    "prepMinutes": 10,
+    "cookMinutes": 12,
+    "servings": 4,
+    "equipment": [
+      "stovetop"
+    ],
+    "allergenTags": [
+      "wheat",
+      "eggs"
+    ],
+    "ingredients": [
+      "1 can corn",
+      "1 cup flour",
+      "1 teaspoon baking powder",
+      "2 teaspoons salt",
+      "¼ teaspoon paprika",
+      "2 eggs",
+      "¼ cup vegetable oil"
+    ],
+    "directions": [
+      "Drain and coarsely chop the corn, keeping a little liquid. Toss with flour, baking powder, salt and paprika.",
+      "Separate eggs. Beat yolks into the corn, loosening with reserved liquid as needed. Whip whites to firm peaks and fold through.",
+      "Shallow-fry small flattened spoonfuls in hot oil about 3 minutes per side until crisp and cooked through. Drain on a rack."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Corn Fritters · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-30",
+    "title": "Slow Baked Lemon Rice Pudding",
+    "category": "Budget Staples",
+    "prepMinutes": 10,
+    "cookMinutes": 180,
+    "servings": 6,
+    "equipment": [
+      "oven"
+    ],
+    "allergenTags": [
+      "milk"
+    ],
+    "ingredients": [
+      "4 cups milk",
+      "⅓ cup rice",
+      "½ teaspoon salt",
+      "⅓ cup sugar",
+      "½ lemon, zest only"
+    ],
+    "directions": [
+      "Heat oven to 140°C. Rinse rice and combine with milk, salt, sugar and finely grated lemon zest in a deep baking dish.",
+      "Bake for about 3 hours. Stir every 20 minutes for the first hour to distribute the rice, then leave the golden skin intact. Remove when creamy and tender."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Rice Pudding · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-31",
+    "title": "Flaky Baking Powder Biscuits",
+    "category": "Batch Prep",
+    "prepMinutes": 12,
+    "cookMinutes": 14,
+    "servings": 10,
+    "equipment": [
+      "oven"
+    ],
+    "allergenTags": [
+      "wheat",
+      "milk"
+    ],
+    "ingredients": [
+      "2 cups flour",
+      "4 teaspoons baking powder",
+      "1 teaspoon salt",
+      "1 tablespoon lard",
+      "6 tbsp milk",
+      "6 tbsp water",
+      "1 tablespoon butter"
+    ],
+    "directions": [
+      "Heat oven to 220°C. Sift flour with salt and baking powder twice. Pinch in cold butter and lard until pea-sized.",
+      "Stir milk and water together and add gradually until a soft dough forms. Pat 1.5 cm thick and cut straight down with a round cutter.",
+      "Set on parchment and bake 12–15 minutes until risen and golden at the edges."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Baking Powder Biscuit I · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-32",
+    "title": "Golden Cornbread Squares",
+    "category": "Batch Prep",
+    "prepMinutes": 8,
+    "cookMinutes": 20,
+    "servings": 9,
+    "equipment": [
+      "oven"
+    ],
+    "allergenTags": [
+      "wheat",
+      "milk",
+      "eggs"
+    ],
+    "ingredients": [
+      "¾ cup corn meal",
+      "1¼ cups flour",
+      "¼ cup sugar",
+      "5 teaspoons baking powder",
+      "½ teaspoon salt",
+      "1 cup milk",
+      "1 egg",
+      "2 tablespoons melted butter"
+    ],
+    "directions": [
+      "Heat oven to 210°C and line a shallow 20 cm square pan. Whisk cornmeal, flour, sugar, baking powder and salt.",
+      "Beat milk, egg and melted butter together. Fold into dry ingredients, spread in pan and bake for 20 minutes until the middle springs back. Cool before slicing."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Golden Corn Cake · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-33",
+    "title": "Buttered Tomato Sauce",
+    "category": "Batch Prep",
+    "prepMinutes": 5,
+    "cookMinutes": 22,
+    "servings": 4,
+    "equipment": [
+      "stovetop"
+    ],
+    "allergenTags": [
+      "milk",
+      "wheat"
+    ],
+    "ingredients": [
+      "1¾ cups tomatoes",
+      "1 slice onion",
+      "3 tablespoons butter",
+      "3 tablespoons flour",
+      "¼ teaspoon salt",
+      "⅛ teaspoon pepper"
+    ],
+    "directions": [
+      "Simmer chopped tomatoes with onion for 15 minutes and press through a sieve.",
+      "Cook flour in butter with salt and pepper until nut brown. Whisk in tomato purée in three additions. Simmer until velvety, stirring along the bottom."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Tomato Sauce I (without Stock) · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-34",
+    "title": "Turnip and Root Vegetable Soup",
+    "category": "Batch Prep",
+    "prepMinutes": 15,
+    "cookMinutes": 72,
+    "servings": 4,
+    "equipment": [
+      "stovetop"
+    ],
+    "allergenTags": [
+      "milk"
+    ],
+    "ingredients": [
+      "⅓ cup carrot",
+      "⅓ cup turnip",
+      "½ cup celery",
+      "1½ cups potato",
+      "½ onion",
+      "1 quart water",
+      "5 tablespoons butter",
+      "½ tablespoon finely chopped parsley",
+      "¼ tsp salt",
+      "⅛ tsp pepper"
+    ],
+    "directions": [
+      "Dice vegetables evenly. Sweat everything except potatoes in 4 tablespoons butter for 10 minutes. Add potatoes, cover and cook 2 minutes.",
+      "Add water and simmer for an hour until the roots crush easily. Mash some against the pan to thicken. Season and stir in the last butter and parsley."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Vegetable Soup · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-35",
+    "title": "Rolled Oat Tea Biscuits",
+    "category": "Batch Prep",
+    "prepMinutes": 15,
+    "cookMinutes": 12,
+    "servings": 12,
+    "equipment": [
+      "oven"
+    ],
+    "allergenTags": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "ingredients": [
+      "1 egg",
+      "¼ cup sugar",
+      "¼ cup thin cream",
+      "¼ cup milk",
+      "½ cup fine oatmeal",
+      "2 cups flour",
+      "2 teaspoons baking powder",
+      "1 teaspoon salt"
+    ],
+    "directions": [
+      "Heat oven to 180°C. Whisk egg until foamy, then beat in sugar, cream and milk.",
+      "Stir in finely ground oats, flour, baking powder and salt. Roll on a floured board to 5 mm and stamp into rounds.",
+      "Bake on lined trays until edges turn straw gold, 10–12 minutes. Cool on a wire rack for crisp edges."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Oatmeal Cookies · https://www.gutenberg.org/ebooks/65061"
+  },
+  {
+    "id": "panlio-36",
+    "title": "Vanilla Bread Custard",
+    "category": "Batch Prep",
+    "prepMinutes": 20,
+    "cookMinutes": 60,
+    "servings": 8,
+    "equipment": [
+      "oven",
+      "stovetop"
+    ],
+    "allergenTags": [
+      "wheat",
+      "milk",
+      "eggs"
+    ],
+    "ingredients": [
+      "2 cups bread crumbs",
+      "1 quart scalded milk",
+      "⅓ cup sugar",
+      "¼ cup melted butter",
+      "2 eggs",
+      "½ teaspoon salt",
+      "1 teaspoon vanilla"
+    ],
+    "directions": [
+      "Heat milk just to steaming, pour over soft crumbs and leave until lukewarm. Set oven to 160°C.",
+      "Whisk sugar, melted butter, eggs, salt and vanilla into the softened crumbs. Pour into a shallow baking dish.",
+      "Bake about an hour until set at 71°C in the middle. Rest for 10 minutes before spooning into bowls."
+    ],
+    "adaptedFrom": "Fannie Merritt Farmer, Bread Pudding · https://www.gutenberg.org/ebooks/65061"
+  }
+]

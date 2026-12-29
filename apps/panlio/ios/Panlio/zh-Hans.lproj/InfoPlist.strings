@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Panlio";
+"NSCameraUsageDescription" = "在本机扫描食谱。";
+"NSPhotoLibraryUsageDescription" = "从所选照片读取食谱。";

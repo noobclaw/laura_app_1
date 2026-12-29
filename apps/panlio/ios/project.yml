@@ -1,0 +1,59 @@
+name: Panlio
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1"
+    SUPPORTS_MACCATALYST: NO
+    GENERATE_INFOPLIST_FILE: YES
+    # Swift 5.9 uses the compiler's Swift 5 language mode.
+    SWIFT_VERSION[sdk=iphoneos*]: "5.0"
+    SWIFT_VERSION[sdk=iphonesimulator*]: "5.0"
+targets:
+  Panlio:
+    type: application
+    platform: iOS
+    sources:
+      - path: Panlio
+        excludes: [Info.plist, PrivacyInfo.xcprivacy, '*.storekit']
+      - path: Panlio/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: ../shared/starter_recipes.json
+        buildPhase: resources
+      - path: ../shared/ingredient_catalog.json
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lauraco.panlio
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Panlio/Info.plist
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: 1
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: YES
+        ASSETCATALOG_COMPILER_OPTIMIZATION: time
+  PanlioTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: PanlioTests
+      - path: ../shared/merge_test_vectors.json
+        buildPhase: resources
+    dependencies:
+      - target: Panlio
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lauraco.panlio.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Panlio.app/Panlio"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  Panlio:
+    build:
+      targets:
+        Panlio: all
+    test:
+      targets: [PanlioTests]

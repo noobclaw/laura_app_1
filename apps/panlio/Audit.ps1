@@ -1,0 +1,221 @@
+# Run in Windows PowerShell 5.1 or PowerShell 7. No SDK required.
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+function Require-Panlio($ok,[string]$message) {
+    if (-not $ok) { throw "Panlio audit failed - $message" }
+}
+function Read-Source([string]$file) {
+    return [IO.File]::ReadAllText((Resolve-Path -LiteralPath $file).Path,[Text.UTF8Encoding]::new($false,$true))
+}
+function Read-AppleKeys([string]$path) {
+    $lines = (Read-Source $path) -split '\r?\n' | Where-Object { $_.Trim() }
+    $keys = foreach ($line in $lines) {
+        Require-Panlio ($line -cmatch '^"([a-zA-Z0-9_]+)"\s*=\s*"((?:[^"\\]|\\.)+)";$') "$path invalid entry $line"
+        $Matches[1]
+    }
+    return $keys
+}
+function Check-KeySet($expected,$actual,$label) {
+    $unique = @($actual | Sort-Object -Unique -CaseSensitive)
+    Require-Panlio ($unique.Count -eq $actual.Count) "duplicate keys in $label"
+    $difference = @(Compare-Object -ReferenceObject $expected -DifferenceObject $unique -CaseSensitive)
+    Require-Panlio ($difference.Count -eq 0) "keys in $label differ - $($difference | Out-String)"
+}
+function Check-Png([string]$path,[int]$size) {
+    $bytes = [IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $path).Path)
+    Require-Panlio ([BitConverter]::ToString($bytes,0,8) -eq '89-50-4E-47-0D-0A-1A-0A') "$path PNG"
+    foreach ($offset in 16,20) {
+        $n = [Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($bytes,$offset))
+        Require-Panlio ($n -eq $size) "$path expected $size got $n"
+    }
+    Require-Panlio ($bytes[24] -eq 8 -and $bytes[25] -eq 2) "$path must be opaque 24-bit RGB"
+    $offset = 8
+    do {
+        $length = [Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($bytes,$offset))
+        $type = [Text.Encoding]::ASCII.GetString($bytes,$offset+4,4)
+        Require-Panlio ($type -cne 'tRNS' -and $length -ge 0) "$path invalid or transparent PNG chunk"
+        $offset += $length + 12
+    } while ($offset -lt $bytes.Length)
+    Require-Panlio ($offset -eq $bytes.Length -and $type -ceq 'IEND') "$path incomplete PNG"
+}
+function Check-Delimiters([string]$code,[string]$file) {
+    # Exclude strings, character literals and comments before checking nesting.
+    $pattern = '(?s)""".*?"""|#"[^\r\n]*?"#|"(?:\\.|[^"\\\r\n])*"|''(?:\\.|[^''\\\r\n])*''|//[^\n]*|/\*.*?\*/'
+    $bare = [regex]::Replace($code,$pattern,'')
+    Require-Panlio ($bare -notmatch '"|/\*|\*/') "$file unterminated literal or comment"
+    $stack = [Collections.Generic.Stack[char]]::new()
+    $pairs = @{')'='(';']'='[';'}'='{'}
+    foreach ($hit in [regex]::Matches($bare,'[(){}\[\]]')) {
+        $token = $hit.Value
+        if ($pairs.ContainsKey($token)) {
+            Require-Panlio ($stack.Count -gt 0 -and $stack.Pop() -eq $pairs[$token]) "$file unexpected $token"
+        } else { $stack.Push($token) }
+    }
+    Require-Panlio ($stack.Count -eq 0) "$file unclosed delimiter"
+}
+Push-Location $PSScriptRoot
+try {
+    $ios = 'ios/Panlio'
+    $main = 'android/app/src/main'
+    $res = "$main/res"
+    $locales = [ordered]@{en='';'zh-Hant'='-zh-rTW';'zh-Hans'='-zh-rCN';ja='-ja';ko='-ko';de='-de';fr='-fr';es='-es';'pt-BR'='-pt-rBR';it='-it'}
+    $baseKeys = @(Read-AppleKeys "$ios/en.lproj/Localizable.strings")
+    $project = Read-Source ios/project.yml
+    Require-Panlio ([regex]::Matches($project,'TARGETED_DEVICE_FAMILY: "1"').Count -eq 2) 'project and target phone settings'
+    Require-Panlio ($project.Contains('PRODUCT_BUNDLE_IDENTIFIER: com.lauraco.panlio') -and !$project.Contains('packages:')) 'app identifier or third party packages'
+    Require-Panlio ($project.Contains('../shared/merge_test_vectors.json') -and $project.Contains('../shared/ingredient_catalog.json') -and $project.Contains('../shared/starter_recipes.json')) 'Xcode resource paths'
+    $plistKeys = @('CFBundleDisplayName','NSCameraUsageDescription','NSPhotoLibraryUsageDescription')
+    Require-Panlio ($baseKeys.Count -ge 70) 'incomplete base language'
+    foreach ($entry in $locales.GetEnumerator()) {
+        $folder = "$ios/$($entry.Key).lproj"
+        Check-KeySet $baseKeys @(Read-AppleKeys "$folder/Localizable.strings") $folder
+        Check-KeySet $plistKeys @(Read-AppleKeys "$folder/InfoPlist.strings") "$folder/InfoPlist"
+        $file = "$res/values$($entry.Value)/strings.xml"
+        [xml]$xml = Read-Source $file
+        $keys = foreach ($string in $xml.resources.string) {
+            Require-Panlio (![string]::IsNullOrWhiteSpace($string.InnerText)) "empty entry $file"
+            $string.name
+        }
+        Check-KeySet $baseKeys $keys $file
+        Require-Panlio ((Read-Source "$folder/Localizable.strings") -match '(?m)^"legal" = ".*24.*Apple ID|^"legal" = ".*Apple ID.*24') "$folder renewal disclosure"
+        Require-Panlio ($xml.SelectSingleNode('/resources/string[@name="legal"]').InnerText -match 'Google Play.*24') "$file renewal disclosure"
+    }
+    Write-Output "10 locales x $($baseKeys.Count) matching UI keys per platform, 10 x 3 InfoPlist keys"
+    [xml]$manifest = Read-Source "$main/AndroidManifest.xml"
+    $a = 'http://schemas.android.com/apk/res/android'
+    $tools = 'http://schemas.android.com/tools'
+    $nodes = $manifest.SelectNodes('/manifest/*[starts-with(local-name(),"uses-permission")]')
+    $allowed = @('com.android.vending.BILLING','android.permission.CAMERA','android.permission.INTERNET')
+    $grants = foreach ($permission in $nodes) {
+        if ($permission.GetAttribute('node',$tools) -ne 'remove') { $permission.GetAttribute('name',$a) }
+    }
+    Check-KeySet $allowed $grants 'Android permissions'
+    foreach ($denied in 'android.permission.ACCESS_NETWORK_STATE','com.google.android.gms.permission.AD_ID') {
+        Require-Panlio (@($nodes | Where-Object { $_.GetAttribute('name',$a) -eq $denied -and $_.GetAttribute('node',$tools) -eq 'remove' }).Count -eq 1) "$denied removal"
+    }
+    foreach ($path in "$ios/Info.plist","$ios/PrivacyInfo.xcprivacy","$res/xml/files.xml") {
+        [xml]$parsed = Read-Source $path
+        Require-Panlio ($null -ne $parsed.DocumentElement) $path
+    }
+    [xml]$info = Read-Source "$ios/Info.plist"
+    Require-Panlio ($info.SelectSingleNode('//key[.="UIDeviceFamily"]/following-sibling::*[1]').InnerText -eq '1') 'UIDeviceFamily'
+    Require-Panlio ($info.SelectSingleNode('//key[.="UISupportedInterfaceOrientations"]/following-sibling::*[1]').InnerText -eq 'UIInterfaceOrientationPortrait') 'portrait only'
+    Require-Panlio ($info.SelectSingleNode('//key[.="ITSAppUsesNonExemptEncryption"]/following-sibling::*[1]').Name -eq 'false') 'encryption declaration'
+    Require-Panlio (@(Get-ChildItem "$ios/Assets.xcassets",$res -Recurse -File -Filter '*.png').Count -eq 22) 'icon count'
+    foreach ($set in 'AppIcon.appiconset','panlio_brand.imageset') {
+        $dir = "$ios/Assets.xcassets/$set"
+        $catalog = Read-Source "$dir/Contents.json" | ConvertFrom-Json
+        $sizes = foreach ($icon in $catalog.images) {
+            $points = if ($set -eq 'AppIcon.appiconset') { [int]($icon.size.Split('x')[0]) } else { 96 }
+            $px = $points * [int]$icon.scale.TrimEnd('x')
+            Check-Png "$dir/$($icon.filename)" $px
+            $px
+        }
+        $expected = if ($set -eq 'AppIcon.appiconset') { 40,60,58,87,80,120,120,180,1024 } else { 96,192,288 }
+        Require-Panlio (@(Compare-Object $expected $sizes).Count -eq 0) "incorrect sizes $set"
+    }
+    foreach ($pair in @{mdpi=48;hdpi=72;xhdpi=96;xxhdpi=144;xxxhdpi=192}.GetEnumerator()) {
+        foreach ($name in 'ic_launcher','ic_launcher_round') {
+            Check-Png "$res/mipmap-$($pair.Key)/$name.png" $pair.Value
+        }
+    }
+    foreach ($font in 'inter500.ttf','inter700.ttf') {
+        $hash = (Get-FileHash "shared_fonts/$font").Hash
+        foreach ($dest in "$ios/$font","$res/font/$font") {
+            Require-Panlio ((Get-FileHash $dest).Hash -eq $hash) "font mismatch $dest"
+        }
+    }
+    Write-Output '22 PNG dimensions and opacity, 4 font hashes and permission allowlist passed'
+    $sources = @(Get-ChildItem ios/Panlio,ios/PanlioTests,android/app/src,android/*.kts,android/app/*.kts -Recurse -File |
+        Where-Object { $_.Extension -in '.swift','.kt','.kts','.strings','.xml','.plist' })
+    foreach ($file in $sources) {
+        $code = Read-Source $file.FullName
+        Require-Panlio ($code -notmatch '\$(?:19|3|49)\.99') "literal price in $file"
+        if ($file.Extension -eq '.xml') { [xml]$checkedXml = $code }
+        if ($file.Extension -in '.kt','.kts','.swift') {
+            Check-Delimiters $code $file.Name
+            if ($file.BaseName -notin 'SubscriptionStore','SettingsView','PaywallView') {
+                Require-Panlio ($code -notmatch '\.purchase\(\)|\.launchBillingFlow\(|\.buy\(') "purchase outside of paywall or store in $file"
+            }
+            foreach ($m in [regex]::Matches($code,'R\.string\.(\w+)|\bt\("(\w+)"\)')) {
+                $key = $m.Groups[1].Value + $m.Groups[2].Value
+                Require-Panlio ($baseKeys -ccontains $key) "unknown key $key in $file"
+            }
+        }
+    }
+    $recipes = Read-Source shared/starter_recipes.json | ConvertFrom-Json
+    $catalog = Read-Source shared/ingredient_catalog.json | ConvertFrom-Json
+    $vectors = Read-Source shared/merge_test_vectors.json | ConvertFrom-Json
+    $config = Read-Source ios/Panlio.storekit | ConvertFrom-Json
+    Require-Panlio ($recipes.Count -eq 36 -and @($recipes.id | Sort-Object -Unique).Count -eq 36) 'starter count'
+    Require-Panlio (($recipes[0..2].title -join '|') -ceq 'Lemon Garlic Roast Chicken|Mediterranean Chickpea Skillet|Roasted Tomato & Herb Pasta') 'starter order'
+    Check-KeySet @('Breakfast','Lunch','Dinner','Quick 20-Min','Budget Staples','Batch Prep') @($recipes.category | Sort-Object -Unique) 'starter categories'
+    foreach ($r in $recipes) {
+        Require-Panlio ($r.title -and $r.ingredients.Count -ge 3 -and $r.directions.Count -ge 2 -and $r.servings -ge 1 -and $r.prepMinutes -ge 0 -and $r.cookMinutes -ge 0 -and $r.adaptedFrom) "incomplete recipe $($r.title)"
+        foreach ($gear in $r.equipment) {
+            Require-Panlio ($gear -in 'stovetop','oven','air_fryer','microwave','slow_cooker','instant_pot','blender','grill','one_pot') "equipment $gear"
+        }
+    }
+    $aliases = @($catalog.unitAliases.PSObject.Properties).Count
+    Require-Panlio ($catalog.ingredients.Count -ge 500 -and $aliases -ge 150) 'catalog size'
+    Require-Panlio (@($catalog.ingredients.name | Sort-Object -Unique).Count -eq $catalog.ingredients.Count) 'duplicate ingredients'
+    Check-KeySet ('produce meat_seafood dairy_eggs bakery pantry_staples grains_pasta canned_jarred spices_herbs oils_condiments frozen baking beverages household other'.Split(' ')) @($catalog.ingredients.aisle | Sort-Object -Unique) 'aisles'
+    Require-Panlio ($vectors.html.Count -ge 4 -and [Convert]::FromBase64String($vectors.archive).Length -gt 1000) 'import fixtures'
+    Add-Type -AssemblyName System.IO.Compression
+    $archive = [IO.Compression.ZipArchive]::new([IO.MemoryStream]::new([Convert]::FromBase64String($vectors.archive)))
+    $titles = @{}
+    $bad = 0
+    try {
+        foreach ($entry in $archive.Entries) {
+            Require-Panlio ($entry.Name.EndsWith('.paprikarecipe')) 'Paprika member extension'
+            $reader = $null
+            try {
+                $gzip = [IO.Compression.GZipStream]::new($entry.Open(),[IO.Compression.CompressionMode]::Decompress)
+                $reader = [IO.StreamReader]::new($gzip)
+                $recipe = $reader.ReadToEnd() | ConvertFrom-Json
+                if (!$recipe.name -or !$recipe.ingredients -or !$recipe.directions) { throw 'invalid recipe' }
+                $titles[$recipe.name] = $true
+            } catch { $bad++ } finally { if ($null -ne $reader) { $reader.Dispose() } }
+        }
+        $total = $archive.Entries.Count
+        $imported = [Math]::Min($titles.Count,10)
+        $counts = @($imported,($total-$bad-$imported),$bad,$total)
+        Require-Panlio ($titles.Count -eq 12 -and ($counts -join ',') -eq ($vectors.counts -join ',')) 'archive accounting'
+        Write-Output "Archive verified - $imported imported, $($counts[1]) skipped, $bad failed of $total"
+    } finally { $archive.Dispose() }
+    $ids = @($config.products[0].productID) + @($config.subscriptionGroups[0].subscriptions.productID)
+    Check-KeySet $vectors.products $ids 'StoreKit product IDs'
+    Write-Output "36 starters, $($catalog.ingredients.Count) ingredients, $aliases unit aliases, migration and billing fixtures"
+    $android = "$main/java/com/lauraco/panlio"
+    $swiftWall = Read-Source "$ios/PaywallView.swift"
+    $playWall = Read-Source "$android/SettingsView.kt"
+    foreach ($token in 'Tier.annual','Tier.allCases','displayPrice','store.eligible','"legal"','"restore"','"manage"','"free_plan"','"terms"','"privacy"') {
+        Require-Panlio ($swiftWall.Contains($token)) "missing iOS paywall element $token"
+    }
+    foreach ($token in 'Tier.annual','Tier.entries','store.price','store.eligible','"legal"','"restore"','"manage"','"free_plan"','"terms"','"privacy"') {
+        Require-Panlio ($playWall.Contains($token)) "missing Play paywall element $token"
+    }
+    foreach ($store in "$ios/SubscriptionStore.swift","$android/SubscriptionStore.kt") {
+        $code = Read-Source $store
+        foreach ($url in 'https://256btc.com/privacy/','https://www.apple.com/legal/internet-services/itunes/dev/stdeula/') {
+            Require-Panlio ($code.Contains($url)) "missing legal link in $store"
+        }
+    }
+    foreach ($test in 'ios/PanlioTests/PanlioTests.swift','android/app/src/test/java/com/lauraco/panlio/PanlioTests.kt') {
+        $body = Read-Source $test
+        foreach ($n in 1..17) { Require-Panlio ($body.Contains(('testTC{0:D2}' -f $n))) "$test missing TC-$n" }
+    }
+    foreach ($file in 'workflows/panlio-ci.yml','workflows/panlio-testflight.yml') {
+        $source = Read-Source $file
+        Require-Panlio ($source.Contains("github.repository == 'noobclaw/laura_app_1'") -and $source.Contains("refs/heads/app/panlio")) "$file guards"
+        Require-Panlio ($source.Contains('TARGETED_DEVICE_FAMILY=1') -and $source.Contains('verify_app.py')) "$file iOS verification"
+        if ($file -like '*testflight*') {
+            Require-Panlio ($source.Contains('$RUNNER_TEMP/archive.log') -and $source.Contains('cat "$1"') -and !$source.Contains('tail -40') -and $source.Contains('68157440')) 'archive diagnostics or size'
+        } else {
+            foreach ($token in ':app:assembleDebug',':app:bundleRelease',':app:testDebugUnitTest',':app:lintDebug','assert actual == allowed','assert grants == allowed','META-INF/UPLOAD.RSA','swiftc -frontend -parse') {
+                Require-Panlio ($source.Contains($token)) "missing CI step $token"
+            }
+        }
+    }
+    Write-Output "PASS - $($sources.Count) source/resource files checked. Native syntax, type checking and tests run in CI."
+} finally { Pop-Location }

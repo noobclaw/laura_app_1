@@ -1,0 +1,86 @@
+{
+  "identifier": "88C30F6B",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "49.99",
+      "familyShareable": false,
+      "internalID": "900000002",
+      "localizations": [
+        {
+          "description": "Plan ahead and reuse your pantry.",
+          "displayName": "Panlio Pro Lifetime",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.lauraco.panlio.pro.lifetime",
+      "referenceName": "Lifetime",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_failTransactionsEnabled": false
+  },
+  "subscriptionGroups": [
+    {
+      "id": "com.lauraco.panlio.pro_group",
+      "localizations": [],
+      "name": "Panlio Pro",
+      "subscriptions": [
+        {
+          "displayPrice": "19.99",
+          "familyShareable": false,
+          "internalID": "900000000",
+          "localizations": [
+            {
+              "description": "Plan ahead and reuse your pantry.",
+              "displayName": "Panlio Pro Annual",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.lauraco.panlio.pro.annual",
+          "referenceName": "Annual",
+          "adHocOffers": [],
+          "codeOffers": [],
+          "groupNumber": 1,
+          "introductoryOffer": {
+            "internalID": "900000003",
+            "numberOfPeriods": 1,
+            "paymentMode": "free",
+            "subscriptionPeriod": "P1W"
+          },
+          "recurringSubscriptionPeriod": "P1Y",
+          "subscriptionGroupID": "com.lauraco.panlio.pro_group",
+          "type": "RecurringSubscription"
+        },
+        {
+          "displayPrice": "3.99",
+          "familyShareable": false,
+          "internalID": "900000001",
+          "localizations": [
+            {
+              "description": "Plan ahead and reuse your pantry.",
+              "displayName": "Panlio Pro Monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.lauraco.panlio.pro.monthly",
+          "referenceName": "Monthly",
+          "adHocOffers": [],
+          "codeOffers": [],
+          "groupNumber": 1,
+          "introductoryOffer": null,
+          "recurringSubscriptionPeriod": "P1M",
+          "subscriptionGroupID": "com.lauraco.panlio.pro_group",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

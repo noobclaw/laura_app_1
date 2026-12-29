@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Panlio";
+"NSCameraUsageDescription" = "이 기기에서 레시피를 스캔합니다.";
+"NSPhotoLibraryUsageDescription" = "선택한 사진에서 레시피를 읽습니다.";

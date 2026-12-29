@@ -1,0 +1,140 @@
+{
+  "fractions": [
+    [
+      "1 ½ cups milk",
+      "3"
+    ],
+    [
+      "¼ tsp salt",
+      "1/2"
+    ],
+    [
+      "2-3 cloves garlic",
+      "4–6"
+    ],
+    [
+      "1.5 kg potatoes",
+      "3"
+    ],
+    [
+      "250g flour",
+      "500"
+    ],
+    [
+      "1 1/2 cups milk",
+      "3"
+    ]
+  ],
+  "exact": [
+    [
+      "250g flour",
+      "0.5 kg flour",
+      "750",
+      "750"
+    ],
+    [
+      "500 ml milk",
+      "0.5 L milk",
+      "1000",
+      "1000"
+    ],
+    [
+      "½ cup milk",
+      "500ml milk",
+      "618.3",
+      "625"
+    ]
+  ],
+  "separate": [
+    [
+      "250g flour",
+      "1 cup flour"
+    ],
+    [
+      "1 medium onion",
+      "½ cup chopped onion"
+    ],
+    [
+      "1 can diced tomatoes",
+      "400g tomatoes"
+    ],
+    [
+      "salt",
+      "salt to taste"
+    ]
+  ],
+  "estimate": [
+    120,
+    370,
+    2
+  ],
+  "swap": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "html": [
+    "<script type=\"application/ld+json\">{\"@type\":\"Recipe\",\"name\":\"Pan Bread\",\"recipeIngredient\":[\"1 cup flour\",\"1 tsp salt\"],\"recipeInstructions\":[{\"@type\":\"HowToStep\",\"text\":\"Mix.\"},{\"text\":\"Bake.\"}],\"recipeYield\":\"4 servings\"}</script>",
+    "<script type=\"application/ld+json\">{\"@graph\":[{\"@type\":\"Article\"},{\"@type\":\"Recipe\",\"name\":\"Pan Bread\",\"recipeIngredient\":[\"1 cup flour\",\"1 tsp salt\"],\"recipeInstructions\":[{\"@type\":\"HowToStep\",\"text\":\"Mix.\"},{\"text\":\"Bake.\"}],\"recipeYield\":\"4 servings\"}]}</script>",
+    "<script type=\"application/ld+json\">[{\"@type\":\"Recipe\",\"name\":\"Pan Bread\",\"recipeIngredient\":[\"1 cup flour\",\"1 tsp salt\"],\"recipeInstructions\":[{\"@type\":\"HowToStep\",\"text\":\"Mix.\"},{\"text\":\"Bake.\"}],\"recipeYield\":\"4 servings\"}]</script>",
+    "<section itemscope itemtype=\"http://schema.org/Recipe\"><h1 itemprop=\"name\">Pan Bread</h1><li itemprop=\"recipeIngredient\">1 cup flour</li><li itemprop=\"recipeIngredient\">1 tsp salt</li><div itemprop=\"recipeInstructions\">Mix.</div><div itemprop=\"recipeInstructions\">Bake.</div></section>"
+  ],
+  "errors": [
+    "",
+    "<title>403 Forbidden</title>Cloudflare",
+    "<script type=\"application/ld+json\">{bad}</script>",
+    "<html>Subscribe to read more</html>"
+  ],
+  "ocr": "Toast\nServings: 4\nIngredients:\nlarge pinch of salt\nl/2 cup milk\nDirections:\nWhisk.\nCook.",
+  "archive": "UEsDBBQAAAAIAO46nV29tZWKbgAAAGwAAAAfAAAAZW50cnk0OTcwNDc0NC0xLTAucGFwcmlrYXJlY2lwZZPv5mAAARaG1WGnznjre/me9DmrrRm2KcgoxGJLuOLOLQsiFHXV92/RUDsfsHDJDoeFFobLXTzdNfUNzUVXnFC3N/Q9KHDC/6SOl6/eyTPnmTNLz533BRp0tftksdcZv6vBq1gZlk18Hh8DtAMAUEsDBBQAAAAIAO46nV3PvDo8bgAAAGwAAAAhAAAAZW50cnk0OTcwNDc0NC0yLTE3MS5wYXByaWthcmVjaXBlk+/mYAABFobVYafOeOt7+Z70OautGbYpyCjEYku44s4tCyIUddX3b9FQOx+wcMkOh4UWhstdPN019Q3NRVecULc39D3IccL/pI6Xr97JM+eZM0vPnfcFGnS1+2Sx1xm/q8GrWBn+JCUaxQDtAABQSwMEFAAAAAgA7jqdXd875GluAAAAbAAAACEAAABlbnRyeTQ5NzA0NzQ0LTMtMzQ0LnBhcHJpa2FyZWNpcGWT7+ZgAAEWhtVhp85463v5nvQ5q60ZtinIKMRiS7jizi0LIhR11fdv0VA7H7BwyQ6HhRaGy1083TX1Dc1FV5xQtzf0PShxwv+kjpev3skz55kzS8+d9wUadLX7ZLHXGb+rwatYGU4ZPxaLAdoBAFBLAwQUAAAACADuOp1dCWi/5m4AAABsAAAAIQAAAGVudHJ5NDk3MDQ3NDQtNC01MTcucGFwcmlrYXJlY2lwZZPv5mAAARaG1WGnznjre/me9DmrrRm2KcgoxGJLuOLOLQsiFHXV92/RUDsfsHDJDoeFFobLXTzdNfUNzUVXnFC3N/Q9yHLC/6SOl6/eyTPnmTNLz533BRp0tftksdcZv6vBq1gZPFpyXsYA7QAAUEsDBBQAAAAIAO46nV0Z72GzbgAAAGwAAAAhAAAAZW50cnk0OTcwNDc0NC01LTY5MC5wYXByaWthcmVjaXBlk+/mYAABFobVYafOeOt7+Z70OautGbYpyCjEYku44s4tCyIUddX3b9FQOx+wcMkOh4UWhstdPN019Q3NRVecULc39D0ocsL/pI6Xr97JM+eZM0vPnfcFGnS1+2Sx1xm/q8GrWBnqrr47GwO0AwBQSwMEFAAAAAgA7jqdXWvmzgVuAAAAbAAAACEAAABlbnRyeTQ5NzA0NzQ0LTYtODYzLnBhcHJpa2FyZWNpcGWT7+ZgAAEWhtVhp85463v5nvQ5q60ZtinIKMRiS7jizi0LIhR11fdv0VA7H7BwyQ6HhRaGy1083TX1Dc1FV5xQtzf0Pchzwv+kjpev3skz55kzS8+d9wUadLX7ZLHXGb+rwatYGVTUMhbEAO0AAFBLAwQUAAAACADuOp1de2EQUG4AAABsAAAAIgAAAGVudHJ5NDk3MDQ3NDQtNy0xMDM2LnBhcHJpa2FyZWNpcGWT7+ZgAAEWhtVhp85463v5nvQ5q60ZtinIKMRiS7jizi0LIhR11fdv0VA7H7BwyQ6HhRaGy1083TX1Dc1FV5xQtzf0PShzwv+kjpev3skz55kzS8+d9wUadLX7ZLHXGb+rwatYGYTKX7XEAO0AAFBLAwQUAAAACADuOp1d1SQoU24AAABsAAAAIgAAAGVudHJ5NDk3MDQ3NDQtOC0xMjEwLnBhcHJpa2FyZWNpcGWT7+ZgAAEWhtVhp85463v5nvQ5q60ZtinIKMRiS7jizi0LIhR11fdv0VA7H7BwyQ6HhRaGy1083TX1Dc1FV5xQtzf0Pch0wv+kjpev3skz55kzS8+d9wUadLX7ZLHXGb+rwatYGRL92VpigHYAAFBLAwQUAAAACADuOp1dxaP2Bm4AAABsAAAAIgAAAGVudHJ5NDk3MDQ3NDQtOS0xMzg0LnBhcHJpa2FyZWNpcGWT7+ZgAAEWhtVhp85463v5nvQ5q60ZtinIKMRiS7jizi0LIhR11fdv0VA7H7BwyQ6HhRaGy1083TX1Dc1FV5xQtzf0PSh0wv+kjpev3skz55kzS8+d9wUadLX7ZLHXGb+rwatYGcLlWhbEAO0AAFBLAwQUAAAACADuOp1dcCSF+nIAAABtAAAAIwAAAGVudHJ5NDk3MDQ3NDQtMTAtMTU1OC5wYXByaWthcmVjaXBlAW0Akv8fiwgAAAAAAAQAq1bKzEsvSk3JTM0rKVayUjJUOLRXIbm0oFghLSe/tCgmz1ChpLhAoTgxp0RJRykvMTcVqMgnPzFNwdAAKJCSWZSaXJKZnwfS65yfm5SZl6oXk+eUmJ2qp1QLAKAjklBdAAAAUEsDBBQAAAAIAO46nV1tUhY9bwAAAGwAAAAjAAAAZW50cnk0OTcwNDc0NC0xMS0xNzM3LnBhcHJpa2FyZWNpcGWT7+ZgAAEWBtHThlwNBjwOF1e3nAl68WrFaveCTlOvDcsubZlcYSLuv2zd/O/+IrHG5w9F8UR/+XBH4FXihiMhn1fIdckmiHCbrdjyub3Nhbvif2ukUbuS5//t/r9VTuVd6TMrq9g7rUigJBZoBwBQSwMEFAAAAAgA7jqdXRKq9BlyAAAAbQAAACMAAABlbnRyeTQ5NzA0NzQ0LTEyLTE5MTMucGFwcmlrYXJlY2lwZQFtAJL/H4sIAAAAAAAEAKtWysxLL0pNyUzNKylWslIyVDi0VyG5tKBYIS0nv7QoJs9QoaS4QKE4MadESUcpLzE3FajIJz8xTcHQCCiQklmUmlySmZ8H0uucn5uUmZeqF5PnlJidqqdUCwDMgZYZXQAAAFBLAwQUAAAACADuOp1dvbWVim4AAABsAAAAIgAAAGVudHJ5NDk3MDQ3NDQtMS0yMDkyLnBhcHJpa2FyZWNpcGWT7+ZgAAEWhtVhp85463v5nvQ5q60ZtinIKMRiS7jizi0LIhR11fdv0VA7H7BwyQ6HhRaGy1083TX1Dc1FV5xQtzf0PShwwv+kjpev3skz55kzS8+d9wUadLX7ZLHXGb+rwatYGZZNfB4fA7QDAFBLAwQUAAAACADuOp1dWya5CQMAAAABAAAAIgAAAGVudHJ5NDk3MDQ3NDQtMC0yMjY2LnBhcHJpa2FyZWNpcGXTAgBQSwECFAAUAAAACADuOp1dvbWVim4AAABsAAAAHwAAAAAAAAAAAAAAAAAAAAAAZW50cnk0OTcwNDc0NC0xLTAucGFwcmlrYXJlY2lwZVBLAQIUABQAAAAIAO46nV3PvDo8bgAAAGwAAAAhAAAAAAAAAAAAAAAAAKsAAABlbnRyeTQ5NzA0NzQ0LTItMTcxLnBhcHJpa2FyZWNpcGVQSwECFAAUAAAACADuOp1d3zvkaW4AAABsAAAAIQAAAAAAAAAAAAAAAABYAQAAZW50cnk0OTcwNDc0NC0zLTM0NC5wYXByaWthcmVjaXBlUEsBAhQAFAAAAAgA7jqdXQlov+ZuAAAAbAAAACEAAAAAAAAAAAAAAAAABQIAAGVudHJ5NDk3MDQ3NDQtNC01MTcucGFwcmlrYXJlY2lwZVBLAQIUABQAAAAIAO46nV0Z72GzbgAAAGwAAAAhAAAAAAAAAAAAAAAAALICAABlbnRyeTQ5NzA0NzQ0LTUtNjkwLnBhcHJpa2FyZWNpcGVQSwECFAAUAAAACADuOp1da+bOBW4AAABsAAAAIQAAAAAAAAAAAAAAAABfAwAAZW50cnk0OTcwNDc0NC02LTg2My5wYXByaWthcmVjaXBlUEsBAhQAFAAAAAgA7jqdXXthEFBuAAAAbAAAACIAAAAAAAAAAAAAAAAADAQAAGVudHJ5NDk3MDQ3NDQtNy0xMDM2LnBhcHJpa2FyZWNpcGVQSwECFAAUAAAACADuOp1d1SQoU24AAABsAAAAIgAAAAAAAAAAAAAAAAC6BAAAZW50cnk0OTcwNDc0NC04LTEyMTAucGFwcmlrYXJlY2lwZVBLAQIUABQAAAAIAO46nV3Fo/YGbgAAAGwAAAAiAAAAAAAAAAAAAAAAAGgFAABlbnRyeTQ5NzA0NzQ0LTktMTM4NC5wYXByaWthcmVjaXBlUEsBAhQAFAAAAAgA7jqdXXAkhfpyAAAAbQAAACMAAAAAAAAAAAAAAAAAFgYAAGVudHJ5NDk3MDQ3NDQtMTAtMTU1OC5wYXByaWthcmVjaXBlUEsBAhQAFAAAAAgA7jqdXW1SFj1vAAAAbAAAACMAAAAAAAAAAAAAAAAAyQYAAGVudHJ5NDk3MDQ3NDQtMTEtMTczNy5wYXByaWthcmVjaXBlUEsBAhQAFAAAAAgA7jqdXRKq9BlyAAAAbQAAACMAAAAAAAAAAAAAAAAAeQcAAGVudHJ5NDk3MDQ3NDQtMTItMTkxMy5wYXByaWthcmVjaXBlUEsBAhQAFAAAAAgA7jqdXb21lYpuAAAAbAAAACIAAAAAAAAAAAAAAAAALAgAAGVudHJ5NDk3MDQ3NDQtMS0yMDkyLnBhcHJpa2FyZWNpcGVQSwECFAAUAAAACADuOp1dWya5CQMAAAABAAAAIgAAAAAAAAAAAAAAAADaCAAAZW50cnk0OTcwNDc0NC0wLTIyNjYucGFwcmlrYXJlY2lwZVBLBQYAAAAADgAOAFsEAAAdCQAAAAA=",
+  "counts": [
+    10,
+    3,
+    1,
+    14
+  ],
+  "starterCount": 36,
+  "gear": [
+    "stovetop",
+    "microwave"
+  ],
+  "excluded": [
+    "shellfish",
+    "peanuts"
+  ],
+  "unknown": "1 pinch moon dust",
+  "pack": [
+    750,
+    300,
+    450,
+    1000,
+    349,
+    1
+  ],
+  "budget": [
+    15,
+    360,
+    5,
+    6000,
+    6450
+  ],
+  "image": [
+    1080,
+    1350
+  ],
+  "revisions": [
+    2,
+    3
+  ],
+  "quota": [
+    5,
+    3,
+    10
+  ],
+  "products": [
+    "com.lauraco.panlio.pro.annual",
+    "com.lauraco.panlio.pro.monthly",
+    "com.lauraco.panlio.pro.lifetime"
+  ]
+}

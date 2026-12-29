@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Panlio";
+"NSCameraUsageDescription" = "Rezepte auf diesem Gerät scannen.";
+"NSPhotoLibraryUsageDescription" = "Rezept aus dem gewählten Foto lesen.";

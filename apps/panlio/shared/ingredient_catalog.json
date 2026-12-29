@@ -1,0 +1,4457 @@
+{
+  "aisles": [
+    "produce",
+    "meat_seafood",
+    "dairy_eggs",
+    "bakery",
+    "pantry_staples",
+    "grains_pasta",
+    "canned_jarred",
+    "spices_herbs",
+    "oils_condiments",
+    "frozen",
+    "baking",
+    "beverages",
+    "household",
+    "other"
+  ],
+  "unitAliases": {
+    "g": "g",
+    "gram": "g",
+    "grams": "g",
+    "gm": "g",
+    "gms": "g",
+    "gramme": "g",
+    "grammes": "g",
+    "gr": "g",
+    "kg": "kg",
+    "kilogram": "kg",
+    "kilograms": "kg",
+    "kgs": "kg",
+    "kilogramme": "kg",
+    "kilogrammes": "kg",
+    "kilo": "kg",
+    "kilos": "kg",
+    "mg": "mg",
+    "milligram": "mg",
+    "milligrams": "mg",
+    "milligramme": "mg",
+    "milligrammes": "mg",
+    "oz": "oz",
+    "ounce": "oz",
+    "ounces": "oz",
+    "ozs": "oz",
+    "lb": "lb",
+    "lbs": "lb",
+    "pound": "lb",
+    "pounds": "lb",
+    "ml": "ml",
+    "milliliter": "ml",
+    "milliliters": "ml",
+    "millilitre": "ml",
+    "millilitres": "ml",
+    "mls": "ml",
+    "l": "l",
+    "lt": "l",
+    "liter": "l",
+    "liters": "l",
+    "litre": "l",
+    "litres": "l",
+    "ltr": "l",
+    "ltrs": "l",
+    "cl": "cl",
+    "centiliter": "cl",
+    "centiliters": "cl",
+    "centilitre": "cl",
+    "centilitres": "cl",
+    "dl": "dl",
+    "deciliter": "dl",
+    "deciliters": "dl",
+    "decilitre": "dl",
+    "decilitres": "dl",
+    "cup": "cup",
+    "cups": "cup",
+    "c": "cup",
+    "tsp": "tsp",
+    "tsps": "tsp",
+    "teaspoon": "tsp",
+    "teaspoons": "tsp",
+    "tspn": "tsp",
+    "tspns": "tsp",
+    "tbsp": "tbsp",
+    "tbsps": "tbsp",
+    "tablespoon": "tbsp",
+    "tablespoons": "tbsp",
+    "tbs": "tbsp",
+    "tbl": "tbsp",
+    "tbls": "tbsp",
+    "tbspn": "tbsp",
+    "tbspns": "tbsp",
+    "fl oz": "floz",
+    "fluid ounce": "floz",
+    "fluid ounces": "floz",
+    "fl ounce": "floz",
+    "fl ounces": "floz",
+    "floz": "floz",
+    "pint": "pt",
+    "pints": "pt",
+    "pt": "pt",
+    "pts": "pt",
+    "quart": "qt",
+    "quarts": "qt",
+    "qt": "qt",
+    "qts": "qt",
+    "gallon": "gal",
+    "gallons": "gal",
+    "gal": "gal",
+    "gals": "gal",
+    "each": "each",
+    "count": "each",
+    "counts": "each",
+    "ea": "each",
+    "unit": "each",
+    "units": "each",
+    "piece": "each",
+    "pieces": "each",
+    "pc": "each",
+    "pcs": "each",
+    "cans": "can",
+    "can": "can",
+    "tins": "tin",
+    "tin": "tin",
+    "cloves": "clove",
+    "clove": "clove",
+    "slices": "slice",
+    "slice": "slice",
+    "pinches": "pinch",
+    "pinch": "pinch",
+    "bunches": "bunch",
+    "bunch": "bunch",
+    "bags": "bag",
+    "bag": "bag",
+    "boxes": "box",
+    "box": "box",
+    "bottles": "bottle",
+    "bottle": "bottle",
+    "jars": "jar",
+    "jar": "jar",
+    "sprigs": "sprig",
+    "sprig": "sprig",
+    "heads": "head",
+    "head": "head",
+    "stalks": "stalk",
+    "stalk": "stalk",
+    "sticks": "stick",
+    "stick": "stick",
+    "packages": "package",
+    "package": "package",
+    "packets": "packet",
+    "packet": "packet",
+    "packs": "pack",
+    "pack": "pack",
+    "cubes": "cube",
+    "cube": "cube",
+    "dashes": "dash",
+    "dash": "dash",
+    "drops": "drop",
+    "drop": "drop",
+    "handfuls": "handful",
+    "handful": "handful",
+    "scoops": "scoop",
+    "scoop": "scoop",
+    "sheets": "sheet",
+    "sheet": "sheet",
+    "strips": "strip",
+    "strip": "strip",
+    "fillets": "fillet",
+    "fillet": "fillet",
+    "portions": "portion",
+    "portion": "portion",
+    "containers": "container",
+    "container": "container",
+    "cartons": "carton",
+    "carton": "carton",
+    "tubs": "tub",
+    "tub": "tub",
+    "envelopes": "envelope",
+    "envelope": "envelope",
+    "wedges": "wedge",
+    "wedge": "wedge",
+    "slabs": "slab",
+    "slab": "slab",
+    "ribs": "rib",
+    "rib": "rib",
+    "bulbs": "bulb",
+    "bulb": "bulb",
+    "leaves": "leaf",
+    "leaf": "leaf",
+    "rolls": "roll",
+    "roll": "roll",
+    "loaves": "loaf",
+    "loaf": "loaf",
+    "bars": "bar",
+    "bar": "bar",
+    "blocks": "block",
+    "block": "block",
+    "squares": "square",
+    "square": "square",
+    "pods": "pod",
+    "pod": "pod",
+    "ears": "ear",
+    "ear": "ear",
+    "links": "link",
+    "link": "link",
+    "rounds": "round",
+    "round": "round",
+    "balls": "ball",
+    "ball": "ball",
+    "chunks": "chunk",
+    "chunk": "chunk",
+    "pats": "pat",
+    "pat": "pat",
+    "ladles": "ladle",
+    "ladle": "ladle",
+    "trays": "tray",
+    "tray": "tray",
+    "pkg": "package",
+    "pkgs": "package"
+  },
+  "ingredients": [
+    {
+      "name": "apple",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "apricot",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "avocado",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "banana",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "blackberries",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "blueberries",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "cantaloupe",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "cherries",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "clementine",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "coconut",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "cranberries",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "dates",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "dragon fruit",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "figs",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "grapes",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "grapefruit",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "guava",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "honeydew",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "kiwi",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "kumquat",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "lemon",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": [
+        "lemons"
+      ]
+    },
+    {
+      "name": "lime",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "lychee",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "mango",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "nectarine",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "orange",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "papaya",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "passion fruit",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "peach",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pear",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "persimmon",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pineapple",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "plum",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pomegranate",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pomelo",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "raspberries",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "rhubarb",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "strawberries",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "tangerine",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "watermelon",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "plantain",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "quince",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "star fruit",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "gooseberries",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "red currants",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "artichoke",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "arugula",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "asparagus",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "beets",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": [
+        "cooked beets"
+      ]
+    },
+    {
+      "name": "bok choy",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "broccoli",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "broccolini",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "brussels sprouts",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "cabbage",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "carrot",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": [
+        "carrots"
+      ]
+    },
+    {
+      "name": "cauliflower",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "celery",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "chard",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "chives",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "cilantro",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "collard greens",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "corn",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "cucumber",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "daikon",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "dill",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "eggplant",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "endive",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "fennel",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "garlic",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": [
+        "garlic cloves",
+        "garlic clove"
+      ]
+    },
+    {
+      "name": "ginger",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "green beans",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "green peppers",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": [
+        "green bell pepper",
+        "green bell peppers",
+        "green pepper"
+      ]
+    },
+    {
+      "name": "green onion",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": [
+        "scallion",
+        "scallions",
+        "spring onions"
+      ]
+    },
+    {
+      "name": "habanero",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "horseradish",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "jalapeno",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "jicama",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "kale",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "kohlrabi",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "leeks",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": [
+        "leek"
+      ]
+    },
+    {
+      "name": "lettuce",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "mint",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "mushrooms",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": [
+        "mushroom"
+      ]
+    },
+    {
+      "name": "okra",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "onion",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": [
+        "onions",
+        "yellow onion",
+        "brown onion",
+        "brown onions",
+        "yellow onions"
+      ]
+    },
+    {
+      "name": "parsley",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "parsnip",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "peas",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "potatoes",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": [
+        "potato"
+      ]
+    },
+    {
+      "name": "pumpkin",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "radish",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "red onion",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "red pepper",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": [
+        "red bell pepper",
+        "red bell peppers"
+      ]
+    },
+    {
+      "name": "romaine",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "rutabaga",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "shallot",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "snap peas",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "snow peas",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "spinach",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "sprouts",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "sweet potatoes",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "tomatoes",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": [
+        "tomato"
+      ]
+    },
+    {
+      "name": "turnip",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "watercress",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "yams",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "zucchini",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "yellow squash",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "butternut squash",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "acorn squash",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "spaghetti squash",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "red cabbage",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "cherry tomatoes",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "portobello mushrooms",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "shiitake mushrooms",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "oyster mushrooms",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "lemongrass",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "turmeric root",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "celeriac",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "garlic scapes",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "poblano",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "serrano pepper",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "tomatillos",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "radicchio",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "napa cabbage",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "water chestnuts",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "bamboo shoots",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "bean sprouts",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pea shoots",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "basil",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "thyme",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "rosemary",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "sage",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "tarragon",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "onion juice",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "lemon juice",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "lime juice",
+      "aisle": "produce",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "chicken",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "boneless chicken thighs",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "chicken thighs",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "chicken wings",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "chicken breast",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": [
+        "chicken breasts"
+      ]
+    },
+    {
+      "name": "chicken drumsticks",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "ground chicken",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "ground turkey",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "turkey breast",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "turkey",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "duck",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "duck breast",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "quail",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "ground beef",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "beef",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "brisket",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "ribeye",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "sirloin",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "flank steak",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "beef ribs",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "chuck roast",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "veal",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "lamb chops",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "ground lamb",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "lamb shank",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pork",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pork chops",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pork shoulder",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pork loin",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pork ribs",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "ground pork",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "bacon",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "ham",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "cooked ham",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "salt pork",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pancetta",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "prosciutto",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "sausage",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "chorizo",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "salami",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pepperoni",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "liver",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "venison",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "goat",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "beef shank",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "ox tail",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "corned beef",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "hot dogs",
+      "aisle": "meat_seafood",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "salmon",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "cod",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "halibut",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "tuna",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "tilapia",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "sardines",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "anchovies",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "trout",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "mackerel",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "haddock",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "snapper",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "sole",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "swordfish",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "sea bass",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "smoked salmon",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "pollock",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "flounder",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "shrimp",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "shellfish"
+      ],
+      "aliases": [
+        "shrimps",
+        "prawn",
+        "king prawns"
+      ]
+    },
+    {
+      "name": "crab",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "shellfish"
+      ],
+      "aliases": [
+        "crabs",
+        "crab meat",
+        "crabmeat"
+      ]
+    },
+    {
+      "name": "lobster",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "shellfish"
+      ],
+      "aliases": [
+        "lobsters"
+      ]
+    },
+    {
+      "name": "prawns",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "shellfish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "clams",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "shellfish"
+      ],
+      "aliases": [
+        "clam"
+      ]
+    },
+    {
+      "name": "mussels",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "shellfish"
+      ],
+      "aliases": [
+        "mussel"
+      ]
+    },
+    {
+      "name": "oysters",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "shellfish"
+      ],
+      "aliases": [
+        "oyster"
+      ]
+    },
+    {
+      "name": "scallops",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "shellfish"
+      ],
+      "aliases": [
+        "scallop"
+      ]
+    },
+    {
+      "name": "squid",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "shellfish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "octopus",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "shellfish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "crawfish",
+      "aisle": "meat_seafood",
+      "allergenTags": [
+        "shellfish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "milk",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": [
+        "dairy milk"
+      ]
+    },
+    {
+      "name": "skim milk",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "whole milk",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "cream",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "heavy cream",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "half and half",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "whipping cream",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "buttermilk",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "condensed milk",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "evaporated milk",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "sour cream",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "butter",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": [],
+      "densityGramsPerUsCup": 227
+    },
+    {
+      "name": "salted butter",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "unsalted butter",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "ghee",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "yogurt",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "greek yogurt",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "kefir",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "cream cheese",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "cottage cheese",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "cheese",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "cheddar",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "feta",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": [
+        "feta cheese"
+      ]
+    },
+    {
+      "name": "mozzarella",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "parmesan",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": [
+        "parmesan cheese"
+      ]
+    },
+    {
+      "name": "goat cheese",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "ricotta",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "brie",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "blue cheese",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "gouda",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "swiss cheese",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "provolone",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "mascarpone",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "halloumi",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "paneer",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "eggs",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "eggs"
+      ],
+      "aliases": [
+        "egg",
+        "hard-boiled eggs"
+      ]
+    },
+    {
+      "name": "egg whites",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "eggs"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "egg yolks",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "eggs"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "duck eggs",
+      "aisle": "dairy_eggs",
+      "allergenTags": [
+        "eggs"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "bread",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "white bread",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "whole wheat bread",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "bagels",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "baguette",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "sourdough",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "pita",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "naan",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "english muffins",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "hamburger buns",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "hot dog buns",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "brioche",
+      "aisle": "bakery",
+      "allergenTags": [
+        "milk",
+        "eggs",
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "ciabatta",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "rye bread",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "croutons",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "croissants",
+      "aisle": "bakery",
+      "allergenTags": [
+        "milk",
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "dinner rolls",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "flour tortillas",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "flatbread",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "lavash",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "pizza dough",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "bread crumbs",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": [
+        "breadcrumbs"
+      ]
+    },
+    {
+      "name": "panko",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "crackers",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "pretzels",
+      "aisle": "bakery",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "corn tortillas",
+      "aisle": "bakery",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "rice cakes",
+      "aisle": "bakery",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "rice paper",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "black beans",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "dried split peas",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "red lentils",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "green lentils",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "brown lentils",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pinto beans",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "lima beans",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "navy beans",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "mung beans",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "adzuki beans",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "black eyed peas",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "dried chickpeas",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "peanuts",
+      "aisle": "pantry_staples",
+      "allergenTags": [
+        "peanuts"
+      ],
+      "aliases": [
+        "peanut",
+        "groundnuts",
+        "groundnut"
+      ]
+    },
+    {
+      "name": "peanut butter",
+      "aisle": "pantry_staples",
+      "allergenTags": [
+        "peanuts"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "almonds",
+      "aisle": "pantry_staples",
+      "allergenTags": [
+        "tree_nuts"
+      ],
+      "aliases": [
+        "almond"
+      ]
+    },
+    {
+      "name": "almond butter",
+      "aisle": "pantry_staples",
+      "allergenTags": [
+        "tree_nuts"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "walnuts",
+      "aisle": "pantry_staples",
+      "allergenTags": [
+        "tree_nuts"
+      ],
+      "aliases": [
+        "walnut"
+      ]
+    },
+    {
+      "name": "hazelnuts",
+      "aisle": "pantry_staples",
+      "allergenTags": [
+        "tree_nuts"
+      ],
+      "aliases": [
+        "hazelnut"
+      ]
+    },
+    {
+      "name": "pistachios",
+      "aisle": "pantry_staples",
+      "allergenTags": [
+        "tree_nuts"
+      ],
+      "aliases": [
+        "pistachio"
+      ]
+    },
+    {
+      "name": "cashews",
+      "aisle": "pantry_staples",
+      "allergenTags": [
+        "tree_nuts"
+      ],
+      "aliases": [
+        "cashew"
+      ]
+    },
+    {
+      "name": "pecans",
+      "aisle": "pantry_staples",
+      "allergenTags": [
+        "tree_nuts"
+      ],
+      "aliases": [
+        "pecan"
+      ]
+    },
+    {
+      "name": "macadamia nuts",
+      "aisle": "pantry_staples",
+      "allergenTags": [
+        "tree_nuts"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "brazil nuts",
+      "aisle": "pantry_staples",
+      "allergenTags": [
+        "tree_nuts"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "pine nuts",
+      "aisle": "pantry_staples",
+      "allergenTags": [
+        "tree_nuts"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "sunflower seeds",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pumpkin seeds",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "hemp seeds",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "flaxseed",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "chia seeds",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "poppy seeds",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "sesame seeds",
+      "aisle": "pantry_staples",
+      "allergenTags": [
+        "sesame"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "raisins",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "dried apricots",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "dried cranberries",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "prunes",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "dried figs",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "dried mango",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "banana chips",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "coconut flakes",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "granola",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "popcorn",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "polenta",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "potato chips",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "tortilla chips",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "seaweed",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "nori",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "kombu",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "wakame",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "vegetable broth",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "chicken broth",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "beef stock",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "beef gravy",
+      "aisle": "pantry_staples",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "bouillon",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "nutritional yeast",
+      "aisle": "pantry_staples",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "rice",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "brown rice",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "wild rice",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "jasmine rice",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "basmati rice",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "arborio rice",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "sushi rice",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "sticky rice",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "quinoa",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "millet",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "buckwheat",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "amaranth",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "teff",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "sorghum",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "oats",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "oatmeal",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": [
+        "fine oatmeal"
+      ]
+    },
+    {
+      "name": "rolled oats",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "steel cut oats",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "barley",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "farro",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "bulgur",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "couscous",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "semolina",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "wheat berries",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "spelt",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "rotini",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "macaroni",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "spaghetti",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "penne",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "linguine",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "lasagna",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "pasta",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "orzo",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "rigatoni",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "fettuccine",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "farfalle",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "fusilli",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "ravioli",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "tortellini",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "ramen",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "udon",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "soba",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "rice noodles",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "vermicelli",
+      "aisle": "grains_pasta",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "egg noodles",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "eggs",
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "gnocchi",
+      "aisle": "grains_pasta",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "chickpeas",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": [
+        "garbanzo beans"
+      ]
+    },
+    {
+      "name": "tomato sauce",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "tomato paste",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "tomato puree",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "crushed tomatoes",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "canned tomatoes",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "sun dried tomatoes",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "canned corn",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "kidney beans",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "cannellini beans",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "refried beans",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "baked beans",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "canned tuna",
+      "aisle": "canned_jarred",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "canned salmon",
+      "aisle": "canned_jarred",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "coconut milk",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "coconut cream",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "olives",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "capers",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pickles",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "sauerkraut",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "kimchi",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "salsa",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "applesauce",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "peaches in syrup",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pineapple chunks",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pumpkin puree",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "artichoke hearts",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "roasted peppers",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "orange marmalade",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "strawberry jam",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "grape jelly",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "apple butter",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "peach preserves",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "cranberry sauce",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "marinara sauce",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "baby corn",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "chipotles",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "green chiles",
+      "aisle": "canned_jarred",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "salt",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "sea salt",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "kosher salt",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pepper",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": [
+        "black pepper"
+      ]
+    },
+    {
+      "name": "white pepper",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "peppercorns",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "cayenne",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "paprika",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "smoked paprika",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "curry powder",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "garam masala",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "tandoori masala",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "chili powder",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "chili flakes",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "cumin",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "coriander",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "cinnamon",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "cardamom",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "whole cloves",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "nutmeg",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "allspice",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "anise",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "star anise",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "fennel seeds",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "caraway seeds",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "mustard seeds",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "celery salt",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "celery seeds",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "garlic powder",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "onion powder",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "turmeric",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "ground ginger",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "bay leaf",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "oregano",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "dried basil",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "dried thyme",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "marjoram",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "saffron",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "sumac",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "fenugreek",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "clove powder",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "mace",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "white mustard",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "black mustard",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "italian seasoning",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "dried rosemary",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "dried dill",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "zaatar",
+      "aisle": "spices_herbs",
+      "allergenTags": [
+        "sesame"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "ras el hanout",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "five spice powder",
+      "aisle": "spices_herbs",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "olive oil",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "vegetable oil",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "canola oil",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "peanut oil",
+      "aisle": "oils_condiments",
+      "allergenTags": [
+        "peanuts"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "sesame oil",
+      "aisle": "oils_condiments",
+      "allergenTags": [
+        "sesame"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "avocado oil",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "coconut oil",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "corn oil",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "sunflower oil",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "grapeseed oil",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "lard",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "shortening",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "vinegar",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "balsamic vinegar",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "rice vinegar",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "apple cider vinegar",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "red wine vinegar",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "white wine vinegar",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "ketchup",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "mustard",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "dijon mustard",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "mayonnaise",
+      "aisle": "oils_condiments",
+      "allergenTags": [
+        "eggs"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "soy sauce",
+      "aisle": "oils_condiments",
+      "allergenTags": [
+        "soy",
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "tamari",
+      "aisle": "oils_condiments",
+      "allergenTags": [
+        "soy"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "fish sauce",
+      "aisle": "oils_condiments",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "oyster sauce",
+      "aisle": "oils_condiments",
+      "allergenTags": [
+        "shellfish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "worcestershire sauce",
+      "aisle": "oils_condiments",
+      "allergenTags": [
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "barbecue sauce",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "hot sauce",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": [
+        "chilli sauce"
+      ]
+    },
+    {
+      "name": "sriracha",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "chili oil",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "hoisin sauce",
+      "aisle": "oils_condiments",
+      "allergenTags": [
+        "soy"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "teriyaki sauce",
+      "aisle": "oils_condiments",
+      "allergenTags": [
+        "soy",
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "tahini",
+      "aisle": "oils_condiments",
+      "allergenTags": [
+        "sesame"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "miso",
+      "aisle": "oils_condiments",
+      "allergenTags": [
+        "soy"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "harissa",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pesto",
+      "aisle": "oils_condiments",
+      "allergenTags": [
+        "milk",
+        "tree_nuts"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "gochujang",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "relish",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "ranch dressing",
+      "aisle": "oils_condiments",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "caesar dressing",
+      "aisle": "oils_condiments",
+      "allergenTags": [
+        "milk",
+        "eggs",
+        "fish"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "maple syrup",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "honey",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "molasses",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "agave syrup",
+      "aisle": "oils_condiments",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "frozen spinach",
+      "aisle": "frozen",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "frozen peas",
+      "aisle": "frozen",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "frozen corn",
+      "aisle": "frozen",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "frozen broccoli",
+      "aisle": "frozen",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "frozen berries",
+      "aisle": "frozen",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "frozen mango",
+      "aisle": "frozen",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "frozen strawberries",
+      "aisle": "frozen",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "frozen blueberries",
+      "aisle": "frozen",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "frozen pizza",
+      "aisle": "frozen",
+      "allergenTags": [
+        "wheat",
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "frozen waffles",
+      "aisle": "frozen",
+      "allergenTags": [
+        "eggs",
+        "wheat",
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "frozen fries",
+      "aisle": "frozen",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "hash browns",
+      "aisle": "frozen",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "ice cream",
+      "aisle": "frozen",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "sorbet",
+      "aisle": "frozen",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "puff pastry",
+      "aisle": "frozen",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "phyllo dough",
+      "aisle": "frozen",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "frozen dumplings",
+      "aisle": "frozen",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "edamame",
+      "aisle": "frozen",
+      "allergenTags": [
+        "soy"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "ice",
+      "aisle": "frozen",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "flour",
+      "aisle": "baking",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": [
+        "all purpose flour",
+        "all-purpose flour"
+      ],
+      "densityGramsPerUsCup": 120
+    },
+    {
+      "name": "bread flour",
+      "aisle": "baking",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "cake flour",
+      "aisle": "baking",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "self rising flour",
+      "aisle": "baking",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "whole wheat flour",
+      "aisle": "baking",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "rye flour",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "oat flour",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "almond flour",
+      "aisle": "baking",
+      "allergenTags": [
+        "tree_nuts"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "rice flour",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "coconut flour",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "chickpea flour",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "corn meal",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "cornstarch",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "tapioca starch",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "potato starch",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "arrowroot",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "sugar",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": [],
+      "densityGramsPerUsCup": 200
+    },
+    {
+      "name": "brown sugar",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "powdered sugar",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "caster sugar",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "coconut sugar",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "baking soda",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "baking powder",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "yeast",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "cream of tartar",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "cocoa powder",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "vanilla",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": [
+        "vanilla extract"
+      ]
+    },
+    {
+      "name": "vanilla beans",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "almond extract",
+      "aisle": "baking",
+      "allergenTags": [
+        "tree_nuts"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "chocolate chips",
+      "aisle": "baking",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "dark chocolate",
+      "aisle": "baking",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "milk chocolate",
+      "aisle": "baking",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "white chocolate",
+      "aisle": "baking",
+      "allergenTags": [
+        "milk"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "gelatin",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pectin",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "agar agar",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "marshmallows",
+      "aisle": "baking",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "water",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "sparkling water",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "coffee",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "instant coffee",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "black tea",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "green tea",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "herbal tea",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "chai",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "matcha",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "orange juice",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "apple juice",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "grape juice",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "cranberry juice",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "pineapple juice",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "tomato juice",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "lemonade",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "coconut water",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "soda water",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "ginger ale",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "tonic water",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "wine",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "white wine",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "red wine",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "beer",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "cider",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "brandy",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "rum",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "almond milk",
+      "aisle": "beverages",
+      "allergenTags": [
+        "tree_nuts"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "soy milk",
+      "aisle": "beverages",
+      "allergenTags": [
+        "soy"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "oat milk",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "rice milk",
+      "aisle": "beverages",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "parchment paper",
+      "aisle": "household",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "aluminum foil",
+      "aisle": "household",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "plastic wrap",
+      "aisle": "household",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "paper towels",
+      "aisle": "household",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "dish soap",
+      "aisle": "household",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "dishwasher tablets",
+      "aisle": "household",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "sponges",
+      "aisle": "household",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "trash bags",
+      "aisle": "household",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "freezer bags",
+      "aisle": "household",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "napkins",
+      "aisle": "household",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "coffee filters",
+      "aisle": "household",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "wax paper",
+      "aisle": "household",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "toothpicks",
+      "aisle": "household",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "bamboo skewers",
+      "aisle": "household",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "kitchen twine",
+      "aisle": "household",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "tofu",
+      "aisle": "other",
+      "allergenTags": [
+        "soy"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "silken tofu",
+      "aisle": "other",
+      "allergenTags": [
+        "soy"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "tempeh",
+      "aisle": "other",
+      "allergenTags": [
+        "soy"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "seitan",
+      "aisle": "other",
+      "allergenTags": [
+        "wheat"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "hummus",
+      "aisle": "other",
+      "allergenTags": [
+        "sesame"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "falafel",
+      "aisle": "other",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "guacamole",
+      "aisle": "other",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "deli salad",
+      "aisle": "other",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "rice crackers",
+      "aisle": "other",
+      "allergenTags": [],
+      "aliases": []
+    },
+    {
+      "name": "protein powder",
+      "aisle": "other",
+      "allergenTags": [],
+      "aliases": []
+    }
+  ],
+  "factors": {
+    "g": "g 1",
+    "kg": "g 1000",
+    "mg": "g 0.001",
+    "oz": "g 28.349523125",
+    "lb": "g 453.59237",
+    "ml": "ml 1",
+    "cl": "ml 10",
+    "dl": "ml 100",
+    "l": "ml 1000",
+    "cup": "ml 236.588",
+    "tsp": "ml 4.92892",
+    "tbsp": "ml 14.78675",
+    "floz": "ml 29.5735",
+    "pt": "ml 473.176",
+    "qt": "ml 946.352",
+    "gal": "ml 3785.408"
+  },
+  "fractions": {
+    "½": "1/2",
+    "⅓": "1/3",
+    "⅔": "2/3",
+    "¼": "1/4",
+    "¾": "3/4",
+    "⅕": "1/5",
+    "⅖": "2/5",
+    "⅗": "3/5",
+    "⅘": "4/5",
+    "⅙": "1/6",
+    "⅚": "5/6",
+    "⅛": "1/8",
+    "⅜": "3/8",
+    "⅝": "5/8",
+    "⅞": "7/8"
+  }
+}
