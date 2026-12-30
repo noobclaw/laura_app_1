@@ -1,0 +1,82 @@
+name: photolift
+description: "Offline old-photo upscaler and restorer (on-device Real-ESRGAN)."
+publish_to: 'none'
+
+version: 1.3.1+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Locale-aware Material/Cupertino widgets (date pickers etc.); our own
+  # strings are localized inline via core/l10n.dart `tr()`.
+  flutter_localizations:
+    sdk: flutter
+  # Play Billing / StoreKit for the single Pro unlock (core/purchase.dart).
+  # Billing goes through the store app's process — no INTERNET permission
+  # needed, the zero-network claim holds.
+  in_app_purchase: ^3.2.0
+  in_app_purchase_android: ^0.5.2
+  # Native store-rating prompt (core/review_prompt.dart): fires after the
+  # third completed core action, at most once per 90 days; the OS decides
+  # whether to show anything. No network of our own.
+  in_app_review: ^2.0.9
+
+  cupertino_icons: ^1.0.8
+
+  # App-sandbox paths for the processed-photo library and the JSON store.
+  path_provider: ^2.1.5
+  # Pure-Dart FALLBACK resampler (used only when the native ncnn engine is
+  # unavailable) and the synthetic-image unit tests.
+  image: ^4.3.0
+  # Native share sheet for the enhanced photo (no INTERNET permission).
+  share_plus: ^11.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  # Independent SHA-256 of the downloaded model packs in the acceptance test.
+  crypto: ^3.0.0
+
+  flutter_lints: ^6.0.0
+  # Lets review_prompt_test.dart point the JSON store at a temp directory.
+  path_provider_platform_interface: ^2.1.3
+
+flutter:
+  uses-material-design: true
+
+  # Syne (SIL OFL 1.1, licence in fonts/) — display face of the 2026-12 redesign.
+  fonts:
+    - family: Syne
+      fonts:
+        - asset: fonts/Syne.ttf
+  assets:
+    # Real-ESRGAN realesr-general-x4v3 (BSD-3, xinntao/Real-ESRGAN) converted
+    # to ncnn with pnnx — see scripts/convert_model.py. dn0 = plain,
+    # dn1 = the "wdn" (with-denoise) weights, dn05 = 50/50 weight blend
+    # (what Real-ESRGAN's `-dn 0.5` does at inference time).
+    - assets/models/general-x4v3-dn0.param
+    - assets/models/general-x4v3-dn0.bin
+    - assets/models/general-x4v3-dn05.param
+    - assets/models/general-x4v3-dn05.bin
+    - assets/models/general-x4v3-dn1.param
+    - assets/models/general-x4v3-dn1.bin
+    # Core ML build of the same model (scripts/convert_coreml.py), iOS only.
+    - assets/models/coreml/general-x4v3-dn0.mlpackage/
+    - assets/models/coreml/general-x4v3-dn0.mlpackage/Data/com.apple.CoreML/
+    - assets/models/coreml/general-x4v3-dn0.mlpackage/Data/com.apple.CoreML/weights/
+    - assets/models/coreml/general-x4v3-dn05.mlpackage/
+    - assets/models/coreml/general-x4v3-dn05.mlpackage/Data/com.apple.CoreML/
+    - assets/models/coreml/general-x4v3-dn05.mlpackage/Data/com.apple.CoreML/weights/
+    - assets/models/coreml/general-x4v3-dn1.mlpackage/
+    - assets/models/coreml/general-x4v3-dn1.mlpackage/Data/com.apple.CoreML/
+    - assets/models/coreml/general-x4v3-dn1.mlpackage/Data/com.apple.CoreML/weights/
+    # Illustration mode: realesr-animevideov3 (BSD-3), Core ML only.
+    - assets/models/coreml/anime-x4v3.mlpackage/
+    - assets/models/coreml/anime-x4v3.mlpackage/Data/com.apple.CoreML/
+    - assets/models/coreml/anime-x4v3.mlpackage/Data/com.apple.CoreML/weights/
+    # Sizes and SHA-256 of the downloadable face / colour packs
+    # (.github/workflows/photolift-packs.yml writes it; lib/tool/packs.dart).
+    - assets/packs/manifest.json
