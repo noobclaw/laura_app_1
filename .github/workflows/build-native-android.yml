@@ -1,0 +1,102 @@
+name: Native Android
+on:
+  push:
+    branches: ['gp-coinnaut/lathewise']
+
+permissions:
+  contents: read
+
+jobs:
+  build-native-android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Select Android project
+        run: echo "APP_DIR=apps/lathewise/android" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK 36
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-36" "build-tools;36.0.0" "build-tools;35.0.0" > /dev/null
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Prepare CoinNaut release signing
+        if: startsWith(github.ref_name, 'gp-coinnaut/')
+        env:
+          COINNAUT_ANDROID_KEYSTORE_BASE64: ${{ secrets.COINNAUT_ANDROID_KEYSTORE_BASE64 }}
+          COINNAUT_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.COINNAUT_ANDROID_KEYSTORE_PASSWORD }}
+          COINNAUT_ANDROID_KEY_ALIAS: ${{ secrets.COINNAUT_ANDROID_KEY_ALIAS }}
+          COINNAUT_ANDROID_KEY_PASSWORD: ${{ secrets.COINNAUT_ANDROID_KEY_PASSWORD }}
+        run: bash .github/scripts/coinnaut-signing.sh
+      - name: Verify release Billing dependencies and Play integration
+        if: startsWith(github.ref_name, 'gp-coinnaut/')
+        run: |
+          set -euo pipefail
+          gradle -p "$APP_DIR" :app:verifyPlayBilling
+          gateway="$APP_DIR/app/src/main/java/com/laura/lathewise/PlayGateway.kt"
+          grep -Fq 'client.acknowledgePurchase(' "$gateway"
+          grep -Fq 'client.queryPurchasesAsync(' "$gateway"
+      - name: Unit tests
+        run: gradle -p "$APP_DIR" testDebugUnitTest --stacktrace
+      - name: Release lint
+        run: gradle -p "$APP_DIR" lintRelease --stacktrace
+      - name: Build APK and bundle
+        run: gradle -p "$APP_DIR" assembleRelease bundleRelease -PversionCode="$((100 + GITHUB_RUN_NUMBER))" --stacktrace
+      - name: Remove temporary signing material
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/coinnaut-signing"
+      - name: Verify CoinNaut package, SDK, permissions, signatures and ELF alignment
+        if: startsWith(github.ref_name, 'gp-coinnaut/')
+        run: python3 .github/scripts/verify-coinnaut.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-apk
+          path: ${{ env.APP_DIR }}/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lathewise-coinnaut-aab
+          path: ${{ env.APP_DIR }}/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+
+  smoke-test:
+    needs: build-native-android
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-apk
+          path: downloaded
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_5
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: bash scripts/ci_native_smoke.sh com.coinnaut.lathewise downloaded/app-release.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-smoke
+          path: |
+            smoke-home.png
+            smoke-paywall.png
+          if-no-files-found: error
