@@ -15,7 +15,7 @@ struct SettingsView: View {
                 Spacer()
                 Text(store.active.map { k.t($0.rawValue) } ?? "›")
             }.ceramic()
-        }
+        }.rowStyle()
         HStack {
             Text(k.t("language")).bold()
             Spacer()
@@ -26,18 +26,18 @@ struct SettingsView: View {
         LegalLinks().ceramic()
         Text(k.t("units")).font(.headline)
         Picker(k.t("units"),selection:$k.w.metric) {
-            Text("US 236.6 ml").tag(false)
-            Text(k.t("metric")+" 250 ml").tag(true)
+            Text(k.t("us_cup")).tag(false)
+            Text(k.t("metric")).tag(true)
         }.pickerStyle(.segmented)
-        Filters()
+        Button(k.t("filters")) { k.page = "filters" }
         StoreControls()
-        Button(k.t("backup")+" · .mealpack") {
-            do { k.export(try k.w.snapshot(),"mealpack") } catch { k.error = "failed" }
+        Button(k.t("backup")) {
+            do { k.export(try k.w.snapshot(),"mealpack") } catch { k.errorKey = "failed" }
         }
-        Button(k.t("load_backup")+" · .mealpack") { open = true }
+        Button(k.t("load_backup")) { open = true }
             .fileImporter(isPresented:$open,allowedContentTypes:[.data]) { selection in
                 do { k.pending = try Workspace.decode(readDocument(selection.get())) }
-                catch { k.error = "failed" }
+                catch { k.errorKey = "failed" }
             }
         if let other = k.pending {
             VStack(alignment:.leading,spacing:12) {
@@ -62,7 +62,7 @@ struct SettingsView: View {
                    let response = try? JSONSerialization.jsonObject(with:data) as? [String:Any],
                    let id = (response["results"] as? [[String:Any]])?.first?["trackId"] as? Int,
                    let url = URL(string:"https://apps.apple.com/app/id\(id)?action=write-review") {
-                    await UIApplication.shared.open(url)
+                    if !(await UIApplication.shared.open(url)) { requestReview() }
                 } else { requestReview() }
             }
         }

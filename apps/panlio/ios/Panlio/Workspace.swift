@@ -3,9 +3,36 @@ import Foundation
 struct Meal: Codable, Equatable {
     var recipe: String
     var scale = 1
+    var denominator: Int?
+    var portions: Rational { Rational(Int64(scale), Int64(denominator ?? 1)) }
+    var valid: Bool {
+        [1, 2].contains(denominator ?? 1) && [1,2,3,4,6].contains(scale)
+    }
+    static let halves = [1,2,3,4,6,8]
+    init(recipe: String, scale: Int = 1, denominator: Int? = nil) {
+        self.recipe = recipe
+        self.scale = scale
+        self.denominator = denominator
+    }
+}
+
+struct CustomGroceryItem: Codable, Identifiable, Equatable {
+    var id = UUID().uuidString
+    var week: Int
+    var name: String
+    var qty = "1", unit = "each", aisle = "other", price = ""
+    var valid: Bool {
+        !name.trim.isEmpty && (Rational.parse(qty) ?? .zero) > .zero &&
+        Catalog.shared.aisles.contains(aisle) && Catalog.shared.unitAliases.values.contains(unit)
+    }
+    var row: Row {
+        let line = IngredientParser.parse(qty + " " + unit + " item")
+        return Row(name:name, dimension:line.dimension, amount:line.amount, lines:[line], estimated:false, custom:self)
+    }
 }
 struct Workspace: Codable, Equatable {
     var revision: Int64 = 0, stamp: Int64 = 0
+    var customItems = [CustomGroceryItem]()
     var recipes = [Recipe]()
     var meals = [String:Meal](), template = [String:Meal]()
     var lots = [String:Lot]()
@@ -15,10 +42,11 @@ struct Workspace: Codable, Equatable {
     var strict = false, metric = false, deduct = false
     var all: [Recipe] { recipes + Catalog.starters }
     var exclusions: Set<String> {
-        Set(exclude.lowercased().components(separatedBy:",").map { Catalog.index[$0.trim]?.name ?? $0.trim }.filter { !$0.isEmpty })
+        Set(exclude.lowercased().components(separatedBy:",").map { Catalog.canonical($0,language:language) }.filter { !$0.isEmpty })
     }
     var suggestions: [Recipe] {
-        all.filter { RecipeFilterEngine.allows($0,gear:gear,excluded:exclusions,strict:strict) }
+        let hidden = exclusions
+        return all.filter { RecipeFilterEngine.allows($0,gear:gear,excluded:hidden,strict:strict) }
     }
     static var monday: Int {
         var calendar = Calendar(identifier:.iso8601)
@@ -49,9 +77,15 @@ struct Workspace: Codable, Equatable {
         var lines = [Ingredient]()
         for key in weekMeals(week).keys.sorted() {
             guard let meal = meals[key], let r = all.first(where:{ $0.id == meal.recipe }) else { continue }
-            lines += r.ingredients.map { IngredientParser.parse($0,metric:metric,scale:meal.scale,source:r.title) }
+            lines += r.ingredients.map { IngredientParser.parse($0,metric:metric,scale:meal.scale,source:r.title,denominator:meal.denominator ?? 1) }
         }
         return GroceryMergeEngine.rebuild(lines,estimates:estimates)
+            + customItems.filter { $0.week == week }.map(\.row)
+    }
+    mutating func deleteRecipe(_ id: String) {
+        recipes.removeAll { $0.id == id }
+        meals = meals.filter { $0.value.recipe != id }
+        template = template.filter { $0.value.recipe != id }
     }
     // Project earlier planned uses without mutating the confirmed on-hand lot.
     func available(in week: Int, starting first: Int = Workspace.monday) -> Workspace {
@@ -69,9 +103,9 @@ struct Workspace: Codable, Equatable {
         return projected
     }
     func purchase(_ row: Row, pro: Bool) -> Purchase {
-        let original = lots[row.id] ?? Lot()
+        let original = lots[row.id] ?? Lot(price:row.custom?.price ?? "")
         let lot = PantryBudgetEngine.normalized(original,dimension:row.dimension,metric:metric)
-        return PantryBudgetEngine.purchase(row.amount,lot:lot,deduct:pro && deduct,optimize:pro || !original.size.trim.isEmpty)
+        return PantryBudgetEngine.purchase(row.amount,lot:lot,deduct:pro && deduct,optimize:!original.size.trim.isEmpty)
     }
     func coverage(_ row: Row) -> Double {
         guard let lot = lots[row.id], lot.confirmed, let need = row.amount, need > .zero,
@@ -81,14 +115,19 @@ struct Workspace: Codable, Equatable {
     func covered(_ row: Row) -> Bool { coverage(row) > 0 }
     func snapshot() throws -> Data { try JSONEncoder().encode(self) }
     static func decode(_ data: Data) throws -> Workspace {
-        let w = try JSONDecoder().decode(Workspace.self,from:data)
+        guard var root = try JSONSerialization.jsonObject(with:data) as? [String:Any] else { throw ImportFailure.unreadable }
+        if root["customItems"] == nil { root["customItems"] = [] }
+        let w = try JSONDecoder().decode(Workspace.self,from:JSONSerialization.data(withJSONObject:root))
+        guard w.customItems.allSatisfy(\.valid), Set(w.customItems.map(\.id)).count == w.customItems.count else {
+            throw ImportFailure.unreadable
+        }
         let ids = Set(w.all.map(\.id))
         guard w.revision >= 0, w.revision < Int64.max-1000000, ids.count == w.all.count,
               w.recipes.allSatisfy(\.valid), w.gear.isSubset(of:appliances),
               w.meals.keys.allSatisfy({ !$0.match(#"^-?\d{1,7}/[0-6]/[0-2]$"#).isEmpty }),
               w.template.keys.allSatisfy({ !$0.match(#"^[0-6]/[0-2]$"#).isEmpty }),
-              Array(w.meals.values).allSatisfy({ ids.contains($0.recipe) && [1,2,4,6].contains($0.scale) }),
-              w.template.values.allSatisfy({ ids.contains($0.recipe) && [1,2,4,6].contains($0.scale) })
+              Array(w.meals.values).allSatisfy({ ids.contains($0.recipe) && $0.valid }),
+              w.template.values.allSatisfy({ ids.contains($0.recipe) && $0.valid })
         else { throw ImportFailure.unreadable }
         return w
     }
@@ -99,10 +138,11 @@ struct Workspace: Codable, Equatable {
         }
         func planned(_ w: Workspace) -> Set<String> {
             let titles = Dictionary(w.all.map { ($0.id,$0.title) },uniquingKeysWith:{ first,_ in first })
-            return Set(w.meals.map { key,meal in key+" · "+(titles[meal.recipe] ?? meal.recipe)+" ×\(meal.scale)" })
+            return Set(w.meals.map { key,meal in key+" · "+(titles[meal.recipe] ?? meal.recipe)+" ×\(meal.portions)" })
         }
         var result = recipes.filter { !other.recipes.contains($0) }.map { "− "+$0.title }
         result += other.recipes.filter { !recipes.contains($0) }.map { "+ "+$0.title }
+        result += delta(Set(customItems.map { $0.name+" "+$0.qty+" "+$0.unit }), Set(other.customItems.map { $0.name+" "+$0.qty+" "+$0.unit }))
         result += delta(planned(self),planned(other))
         for key in Set(lots.keys).union(other.lots.keys).sorted() where lots[key] != other.lots[key] {
             let before = lots[key], after = other.lots[key]
@@ -117,6 +157,7 @@ struct Workspace: Codable, Equatable {
     mutating func merge(_ other: Workspace) {
         // Local entries win conflicts. Only add missing records and unmodified meal references.
         for recipe in other.recipes where !recipes.contains(where:{ $0.id == recipe.id }) { recipes.append(recipe) }
+        for item in other.customItems where !customItems.contains(where:{ $0.id == item.id }) { customItems.append(item) }
         meals.merge(other.meals) { local,_ in local }
         lots.merge(other.lots) { local,_ in local }
         template.merge(other.template) { local,_ in local }

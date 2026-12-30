@@ -3,10 +3,10 @@ import UIKit
 @testable import Panlio
 
 private struct Vectors: Decodable {
-    let fractions,exact,separate: [[String]]
+    let culinary,fractions,exact,separate: [[String]]
     let estimate,swap,counts,pack,budget,image,revisions,quota: [Int]
     let html,errors,gear,excluded,products: [String]
-    let ocr,archive,unknown: String
+    let richHtml,ocr,archive,unknown: String
     let starterCount: Int
 }
 final class PanlioTests: XCTestCase {
@@ -85,6 +85,7 @@ final class PanlioTests: XCTestCase {
         XCTAssertEqual([p.imported.count,p.skipped,b.failed,b.total],v.counts)
         XCTAssertEqual(p.imported.count+p.skipped+b.failed,b.total)
         XCTAssertEqual(p.remaining,2)
+        XCTAssertEqual(b.withCopies(existing:[],suffix:"1").preview(existing:[],limit:100).imported.count,b.recipes.count)
         XCTAssertEqual(b.preview(existing:[],limit:100).imported.count,12)
         XCTAssertTrue(p.imported[0].ingredients[0].contains("½"))
     }
@@ -97,6 +98,26 @@ final class PanlioTests: XCTestCase {
             for line in r.ingredients { XCTAssertNotNil(IngredientParser.parse(line).item,line) }
         }
     }
+    func testLocalizedCatalogAndLegacySnapshot() throws {
+        let old = try Workspace().snapshot()
+        var object = try XCTUnwrap(JSONSerialization.jsonObject(with:old) as? [String:Any])
+        object.removeValue(forKey:"customItems")
+        let legacy = try JSONSerialization.data(withJSONObject:object)
+        XCTAssertTrue(try Workspace.decode(legacy).customItems.isEmpty)
+        for language in languages {
+            for recipe in Catalog.starters {
+                XCTAssertNotNil(recipe.titles?[language])
+                for raw in recipe.ingredients {
+                    let line = IngredientParser.parse(raw)
+                    XCTAssertNotNil(Catalog.shared.displayNames[language]?[line.name],raw)
+                    XCTAssertNotNil(Catalog.shared.unitNames[language]?[line.unit],raw)
+                }
+            }
+        }
+        XCTAssertTrue(Catalog.starters[0].matches("Knoblauch",language:"de"))
+        XCTAssertEqual(Catalog.stock("300 g 中筋面粉",metric:true,language:"zh-Hans").name,"flour")
+    }
+
     func testTC10Equipment() {
         var w = Workspace(); w.gear = Set(v.gear)
         XCTAssertFalse(w.suggestions.isEmpty)
@@ -138,7 +159,7 @@ final class PanlioTests: XCTestCase {
     }
     func testTC13Share() throws {
         var w = Workspace(); w.demo(0); w.revision = 8; w.stamp = 1700000000
-        w.lots["butter|ml"] = Lot(price:"3.49")
+        w.lots["olive oil|ml"] = Lot(price:"3.49")
         let s = ShareCardRenderer.text(w,week:0,hidePrices:true)
         XCTAssertTrue(s.contains("Panlio · r8") && s.contains("PRODUCE") && s.contains(timestamp(w.stamp)))
         XCTAssertFalse(s.contains(money(349)))
@@ -202,4 +223,75 @@ final class PanlioTests: XCTestCase {
             if key == "legal" { XCTAssertTrue(value.contains("24")) }
         }
     }
+
+    func testCulinaryUnits() {
+        for sample in v.culinary {
+            for i in 0...1 {
+                XCTAssertEqual(GroceryMergeEngine.rebuild(pair(sample,i == 1)).first?.label,sample[i+2],sample[0])
+            }
+        }
+        var w = Workspace()
+        w.demo(0)
+        let rows = w.rows(0)
+        let labels = rows.map(\.label)
+        XCTAssertEqual(rows.first { $0.name == "garlic" }?.label,"9 cloves")
+        XCTAssertEqual(rows.first { $0.name == "oregano" }?.label,"1 tsp")
+        XCTAssertEqual(rows.first { $0.name == "salt" }?.label,"1 ½ tsp")
+        XCTAssertEqual(rows.first { $0.name == "olive oil" }?.label,"5 tbsp")
+        for bad in ["4.9 ml","7.4 ml","73.9 ml","9 clove","2"] { XCTAssertFalse(labels.contains(bad)) }
+        XCTAssertTrue(Catalog.starters.prefix(3).allSatisfy { RecipeFilterEngine.tag($0,excluded:["milk"]) == .matched })
+    }
+
+    func testProRowPrice() throws {
+        XCTAssertEqual(PantryBudgetEngine.purchase(nil,lot:Lot(price:"4.50"),deduct:true).cost,450)
+        let row = try XCTUnwrap(GroceryMergeEngine.rebuild(pair(v.exact[0])).first)
+        for size in [""," \n"] {
+            let w = Workspace(lots:[row.id:Lot(size:size,price:"4.50")])
+            for pro in [false,true] {
+                let p = w.purchase(row,pro:pro)
+                XCTAssertTrue(p.priced)
+                XCTAssertEqual(p.packs,1)
+                XCTAssertEqual(p.cost,450)
+            }
+        }
+    }
+
+    func testKitchenRoundTrip() throws {
+        var w = Workspace()
+        w.demo(0)
+        w.meals["0/0/2"] = Meal(recipe:"panlio-1",scale:1,denominator:2)
+        w.customItems = [CustomGroceryItem(week:0,name:"Soap",qty:"2",price:"3.25")]
+        let copy = try Workspace.decode(w.snapshot())
+        XCTAssertEqual(copy,w)
+        XCTAssertEqual(copy.rows(0).first { $0.name == "garlic" }?.amount,Rational(7))
+        XCTAssertEqual(copy.purchase(try XCTUnwrap(copy.rows(0).last),pro:true).cost,325)
+        XCTAssertTrue(copy.rows(7).isEmpty)
+        let tomato = IngredientParser.parse("2 (14 oz) cans diced tomatoes")
+        XCTAssertEqual(tomato.name,"tomatoes")
+        XCTAssertEqual(tomato.pack,"14 oz")
+        XCTAssertEqual(tomato.unit,"can")
+        XCTAssertEqual(IngredientParser.parse("1/2 - 3/4 cup rice").high,Rational(3,4))
+        XCTAssertEqual(IngredientParser.parse("flour").stockDimension,"g")
+        for line in ["heavy whipping cream","shredded cheddar","shrimp paste"] {
+            XCTAssertEqual(RecipeFilterEngine.tag(Recipe(ingredients:[line]),excluded:["milk","shellfish"]),.excluded)
+        }
+        let r = try RecipeImporter.html(v.richHtml)
+        XCTAssertEqual(r.title,"Chef’s – ½ & °")
+        XCTAssertEqual([r.prepMinutes,r.cookMinutes,r.servings],[15,90,1])
+        XCTAssertEqual(r.ingredients,["1 cup milk"])
+        XCTAssertEqual(RecipeImporter.text("Bread\nPrep: 5\nCook: 10\n1 cup flour\nDirections:\nMix").ingredients,["1 cup flour"])
+        XCTAssertFalse(ShareCardRenderer.text(Workspace(),week:0,hidePrices:true).contains("1970"))
+    }
+
+    #if DEBUG
+    func testScreenshotFixture() {
+        for lang in ["en","de","zh-Hans"] {
+            let seed = Workspace.screenshot(week:0,language:lang)
+            XCTAssertEqual(seed.rows(0).filter { !seed.purchase($0,pro:true).priced }.count,2)
+            XCTAssertEqual(seed.cap,"60")
+            XCTAssertEqual(seed.lots["flour|g"]?.price,"3.49")
+            XCTAssertEqual(seed.weekMeals(0).count,3)
+        }
+    }
+    #endif
 }

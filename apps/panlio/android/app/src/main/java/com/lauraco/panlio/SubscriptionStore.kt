@@ -8,7 +8,7 @@ import androidx.compose.runtime.*
 import com.android.billingclient.api.*
 
 const val privacyURL="https://256btc.com/privacy/"
-const val termsURL="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+const val termsURL="https://play.google.com/about/play-terms/"
 enum class Tier {
     annual,monthly,lifetime;
     val id get()="com.lauraco.panlio.pro."+name
@@ -29,7 +29,22 @@ class SubscriptionStore(context:Context): PurchasesUpdatedListener {
     private val verified=mutableStateListOf<String>()
     private var connecting=false
     private var generation=0
-    var failed by mutableStateOf(false)
+    var fetching by mutableStateOf(true)
+        private set
+    var restoring by mutableStateOf(false)
+        private set
+    var restoreResult by mutableStateOf<String?>(null)
+        private set
+    private var failure by mutableStateOf(false)
+    var failed: Boolean
+        get() = failure
+        private set(value) {
+            failure = value
+            if (value) {
+                fetching = false
+                restoring = false
+            }
+        }
     var busy by mutableStateOf(false)
     val active get()=owned[once] ?: owned[subs]
     val pro get()=active!=null
@@ -53,12 +68,19 @@ class SubscriptionStore(context:Context): PurchasesUpdatedListener {
     val eligible get()=offer(Tier.annual)?.pricingPhases?.pricingPhaseList?.size==2
     fun price(tier:Tier):String? = if(tier==Tier.lifetime) products[tier]?.oneTimePurchaseOfferDetailsList?.firstOrNull()?.formattedPrice
         else offer(tier)?.pricingPhases?.pricingPhaseList?.lastOrNull()?.formattedPrice
+    fun restore() {
+        restoring = true
+        restoreResult = null
+        connect()
+    }
+
     fun connect() {
+        fetching = true
         if(client.isReady) { refresh(); return }
         if(connecting) return
         connecting=true
         client.startConnection(object:BillingClientStateListener {
-            override fun onBillingServiceDisconnected() { connecting=false; verified.clear() }
+            override fun onBillingServiceDisconnected() { connecting=false; verified.clear(); failed=true }
             override fun onBillingSetupFinished(result:BillingResult) {
                 connecting=false
                 if(result.responseCode==BillingClient.BillingResponseCode.OK) refresh() else failed=true
@@ -66,6 +88,7 @@ class SubscriptionStore(context:Context): PurchasesUpdatedListener {
         })
     }
     private fun refresh() {
+        var remaining = 2
         val ticket=++generation
         verified.clear()
         failed=false
@@ -79,6 +102,8 @@ class SubscriptionStore(context:Context): PurchasesUpdatedListener {
                         products.remove(tier)
                         details.productDetailsList.firstOrNull { it.productId==tier.id }?.let { products[tier]=it }
                     }
+                    remaining--
+                    if (remaining == 0) fetching = false
                 }
             }
             client.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(type).build()) { result,purchases ->
@@ -90,6 +115,10 @@ class SubscriptionStore(context:Context): PurchasesUpdatedListener {
                 prefs.edit().putString(type,tier?.name).apply()
                 if(type==subs) prefs.edit().putLong("last",System.currentTimeMillis()).apply()
                 verified.add(type)
+                if (restoring && verified.size == 2) {
+                    restoreResult = if (pro) "restored" else "none_restored"
+                    restoring = false
+                }
                 paid.filterNot { it.isAcknowledged }.forEach { p ->
                     client.acknowledgePurchase(AcknowledgePurchaseParams.newBuilder().setPurchaseToken(p.purchaseToken).build()) {
                         if(it.responseCode!=BillingClient.BillingResponseCode.OK) failed=true

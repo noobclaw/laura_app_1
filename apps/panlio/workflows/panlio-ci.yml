@@ -124,6 +124,7 @@ jobs:
         run: |
           set -euo pipefail
           id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for k,v in json.load(sys.stdin)["devices"].items() if "iOS" in k for d in v if d["name"].startswith("iPhone")))')
+          echo "PANLIO_SIM=$id" >> "$GITHUB_ENV"
           xcodebuild -project Panlio.xcodeproj -scheme Panlio -configuration Debug \
             -destination "platform=iOS Simulator,id=$id" -derivedDataPath Derived -resultBundlePath Panlio.xcresult \
             CODE_SIGNING_ALLOWED=NO TARGETED_DEVICE_FAMILY=1 test
@@ -131,6 +132,77 @@ jobs:
         run: |
           app=Derived/Build/Products/Debug-iphonesimulator/Panlio.app
           python3 verify_app.py "$app"
+      - name: Capture Real iOS Simulator Screenshots (Light/Dark + Multi-Locale)
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          app=Derived/Build/Products/Debug-iphonesimulator/Panlio.app
+          bundle=com.lauraco.panlio
+          mkdir -p sim_screenshots
+          prepare() {
+            xcrun simctl bootstatus "$1" -b || return 1
+            xcrun simctl install "$1" "$app" || return 1
+          }
+          capture() {
+            local device="$1" lang="$2" appearance="$3" screen="$4" file="$5"
+            local container launch pid
+            xcrun simctl terminate "$device" "$bundle" 2>/dev/null || true
+            xcrun simctl ui "$device" appearance "$appearance"
+            container=$(xcrun simctl get_app_container "$device" "$bundle" data)
+            local ready="$container/Documents/$file-$GITHUB_RUN_ATTEMPT.ready"
+            local args=("-UITEST_READY=$ready" "-UITEST_SCREEN=$screen" "-UITEST_LANG=$lang" "-UITEST_PRELOAD_DEMO=1")
+            if [[ "$file" == 01_* ]]; then
+              args+=("-UITEST_EXPORT_CARD=$container/Documents/share.png")
+            fi
+            launch=$(xcrun simctl launch "$device" "$bundle" "${args[@]}")
+            pid="${launch##*: }"
+            for attempt in {1..30}; do
+              if [[ -f "$ready" ]] && [[ "$(cat "$ready")" == "$lang" ]]; then break; fi
+              kill -0 "$pid"
+              sleep 1
+            done
+            test -f "$ready"
+            test "$(cat "$ready")" = "$lang"
+            sleep 2
+            kill -0 "$pid"
+            xcrun simctl io "$device" screenshot "sim_screenshots/$file.png"
+            if [[ "$file" == 01_* ]]; then
+              for attempt in {1..20}; do
+                [[ -s "$container/Documents/share.png" ]] && break
+                sleep 1
+              done
+              cp "$container/Documents/share.png" sim_screenshots/09_share_card_1080x1350.png
+            fi
+          }
+          prepare "$PANLIO_SIM"
+          capture "$PANLIO_SIM" en light plan_demo 01_en_light_plan_demo
+          capture "$PANLIO_SIM" en light grocery_list 02_en_light_grocery_list
+          capture "$PANLIO_SIM" en light recipes 03_en_light_recipes
+          capture "$PANLIO_SIM" en light pantry 04_en_light_pantry
+          capture "$PANLIO_SIM" en light paywall 05_en_light_paywall
+          capture "$PANLIO_SIM" en dark plan_demo 06_en_dark_plan_demo
+          se=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next((d["udid"] for k,v in json.load(sys.stdin)["devices"].items() if "iOS" in k for d in v if d["name"]=="iPhone SE (3rd generation)"),""))')
+          if [[ -z "$se" ]] || ! prepare "$se"; then se="$PANLIO_SIM"; fi
+          capture "$se" de light grocery_list 07_de_light_grocery_list
+          capture "$se" zh-Hans light plan_demo 08_zh_hans_light_plan_demo
+          python3 - <<'PY'
+          from pathlib import Path
+          import struct
+          images = sorted(Path("sim_screenshots").glob("*.png"))
+          assert len(images) == 9, images
+          for path in images:
+              png = path.read_bytes()
+              assert png.startswith(b"\x89PNG\r\n\x1a\n") and b"IEND" in png[-12:], path
+              size = struct.unpack(">II", png[16:24])
+              if path.name.startswith("09_"):
+                  assert size == (1080, 1350), size
+              print(path.name, size)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Panlio-iOS-Simulator-Screenshots
+          path: apps/panlio/ios/sim_screenshots
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:

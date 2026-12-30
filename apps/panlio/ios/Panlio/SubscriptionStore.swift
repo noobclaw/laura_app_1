@@ -17,6 +17,9 @@ let termsURL = URL(string:"https://www.apple.com/legal/internet-services/itunes/
     @Published private(set) var prices = [Tier:Product]()
     @Published private(set) var eligible = false
     @Published private(set) var loading = false
+    @Published private(set) var fetching = true
+    @Published private(set) var restoring = false
+    @Published private(set) var restoreResult: String?
     @Published var failed = false
     private let defaults: UserDefaults
     private var listener: Task<Void,Never>?
@@ -39,6 +42,9 @@ let termsURL = URL(string:"https://www.apple.com/legal/internet-services/itunes/
                 }
             }
         }
+        fetching = true
+        failed = false
+        defer { fetching = false }
         await refresh()
         do {
             let fetched = try await Product.products(for:Tier.allCases.map(\.id))
@@ -83,21 +89,33 @@ let termsURL = URL(string:"https://www.apple.com/legal/internet-services/itunes/
         await updateEligibility()
     }
     func buy(_ tier: Tier) async {
-        guard !loading, !pro, let product = prices[tier] else { return }
+        guard !loading, !restoring, !pro, let product = prices[tier] else { return }
         loading = true; failed = false
         defer { loading = false }
         await refresh()
         guard !pro else { return }
         do {
-            switch try await product.purchase() {
-            case .success(.verified(let t)): await refresh(); await t.finish()
+            let result = try await product.purchase()
+            switch result {
+            case .success(.verified(let transaction)):
+                await refresh()
+                await transaction.finish()
             case .userCancelled, .pending: break
             default: failed = true
             }
         } catch { failed = true }
     }
     func restorePurchases() async {
-        do { try await AppStore.sync(); await refresh(); failed = false }
+        guard !restoring && !loading else { return }
+        restoring = true
+        restoreResult = nil
+        defer { restoring = false }
+        do {
+            try await AppStore.sync()
+            await refresh()
+            failed = false
+            restoreResult = pro ? "restored" : "none_restored"
+        }
         catch { failed = true }
     }
     func showManageSubscriptions() async {

@@ -7,7 +7,9 @@ sealed interface Budget {
     data object OverBudget: Budget
     data class BudgetIncomplete(val unpricedCount:Int): Budget
 }
-data class Pack(val net:Rational?,val packs:Long,val cost:Long?,val surplus:Rational)
+data class Pack(val net:Rational?,val packs:Long,val cost:Long?,val surplus:Rational) {
+    val priced get() = cost != null
+}
 object PantryBudgetEngine {
     fun quantity(text:String,dimension:String,metric:Boolean):Rational? {
         val value=text.replace(',','.')
@@ -17,18 +19,28 @@ object PantryBudgetEngine {
     }
     fun normalized(lot:Lot,dimension:String,metric:Boolean)=lot.copy(
         qty=quantity(lot.qty,dimension,metric)?.toString().orEmpty(),
-        size=quantity(lot.size,dimension,metric)?.toString().orEmpty())
+        size=quantity(lot.size,dimension,metric)?.toString() ?: if (lot.size.isBlank()) "" else "?")
     fun purchase(need:Rational?,lot:Lot,deduct:Boolean,optimize:Boolean=true):Pack {
         val stock=if(deduct && lot.confirmed) Rational.parse(lot.qty) ?: Rational.zero else Rational.zero
-        if(need==null) return Pack(null,0,null,Rational.zero)
+        val usePack = optimize && lot.size.isNotBlank()
+        if (need==null) {
+            val cost = if (usePack) null else subtotal(lot.price,1)
+            return Pack(null,if (cost == null) 0L else 1L,cost,Rational.zero)
+        }
         val net=maxOf(need-stock,Rational.zero)
         if(net==Rational.zero) return Pack(net,0,0,Rational.zero)
         val size=Rational.parse(lot.size) ?: Rational.zero
         val ratio=net/size
-        val packs=if(ratio.valid) ratio.ceiling else if(optimize) 0L else 1L
-        val cents=Rational.parse(lot.price.replace(',','.'))?.times(Rational(100))?.times(Rational(packs))
-        val cost=cents?.takeIf { it.d==java.math.BigInteger.ONE && it.n.signum()>=0 && it.n<10000000000L.toBigInteger() && packs>0 }?.n?.toLong()
-        return Pack(net,packs,cost,if(optimize && ratio.valid) size*Rational(packs)-net else Rational.zero)
+        val packs = if (usePack) ratio.ceiling else 1L
+        val extra = if (usePack && ratio.valid) size*Rational(packs)-net else Rational.zero
+        return Pack(net,packs,subtotal(lot.price,packs),extra)
+    }
+    private fun subtotal(raw:String,packs:Long):Long? {
+        val price=Rational.parse(raw.replace(',','.')) ?: return null
+        val cents=price*Rational(100)*Rational(packs)
+        return cents.takeIf {
+            packs>0 && it.d==java.math.BigInteger.ONE && it.n.signum()>=0 && it.n<10000000000L.toBigInteger()
+        }?.n?.toLong()
     }
     fun budget(costs:List<Long?>,cap:Long):Budget {
         val missing=costs.count { it==null }

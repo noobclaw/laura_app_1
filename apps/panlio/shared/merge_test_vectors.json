@@ -136,5 +136,80 @@
     "com.lauraco.panlio.pro.annual",
     "com.lauraco.panlio.pro.monthly",
     "com.lauraco.panlio.pro.lifetime"
-  ]
+  ],
+  "culinary": [
+    [
+      "1 tsp salt",
+      "2 tsp salt",
+      "1 tbsp",
+      "1 tbsp"
+    ],
+    [
+      "1 tbsp oil",
+      "15 tbsp oil",
+      "1 cup",
+      "1 cup"
+    ],
+    [
+      "1 kg flour",
+      "500 g flour",
+      "1.5 kg",
+      "1.5 kg"
+    ],
+    [
+      "1 L water",
+      "500 ml water",
+      "6.3 cups",
+      "1.5 L"
+    ],
+    [
+      "8 oz beef",
+      "1 lb beef",
+      "1 ½ lb",
+      "680.389 g"
+    ],
+    [
+      "1 can beans",
+      "1 can beans",
+      "2 cans",
+      "2 cans"
+    ],
+    [
+      "1 bunch basil",
+      "1 bunch basil",
+      "2 bunches",
+      "2 bunches"
+    ],
+    [
+      "1 slice bread",
+      "5 slices bread",
+      "6 slices",
+      "6 slices"
+    ],
+    [
+      "1 lemon",
+      "1 lemon",
+      "2 whole",
+      "2 whole"
+    ],
+    [
+      "½ tsp salt",
+      "1 tsp salt",
+      "1 ½ tsp",
+      "1 ½ tsp"
+    ],
+    [
+      "¼ cup milk",
+      "¼ cup milk",
+      "½ cup",
+      "½ cup"
+    ],
+    [
+      "1 medium onion",
+      "1 medium onion",
+      "2 medium",
+      "2 medium"
+    ]
+  ],
+  "richHtml": "<h1 itemprop=\"name\">Advertisement</h1><section itemtype=\"https://schema.org/Recipe\"><h2 itemprop=\"name\">Chef&#8217;s &#8211; &frac12; &#x26; &deg;</h2><div itemprop=\"recipeIngredient\">1 cup milk</div><meta itemprop=\"prepTime\" content=\"PT15M\"><time itemprop=\"cookTime\" datetime=\"PT1H30M\"></time><div itemprop=\"recipeYield\">0</div><p itemprop=\"recipeInstructions\">Mix.</p></section><p itemprop=\"recipeIngredient\">milk powder</p>"
 }

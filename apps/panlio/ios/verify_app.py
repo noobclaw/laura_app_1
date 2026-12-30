@@ -14,6 +14,7 @@ def verify(app):
     assert info["UISupportedInterfaceOrientations"] == ["UIInterfaceOrientationPortrait"]
     assert len(json.loads((app / "starter_recipes.json").read_bytes())) == 36
     assert len(json.loads((app / "ingredient_catalog.json").read_bytes())["ingredients"]) >= 500
+    assert len(json.loads((app / "entities.json").read_bytes())) >= 2000
     manifest = plistlib.loads((app / "PrivacyInfo.xcprivacy").read_bytes())
     assert manifest["NSPrivacyTracking"] is False
     for name in ("inter500.ttf", "inter700.ttf"):
@@ -30,6 +31,8 @@ def verify(app):
             if keys is None:
                 keys = set(values)
             assert keys and set(values) == keys and all(values.values()), path
+            if filename == "Localizable.strings":
+                assert "%@" in values["trial"] and "24" in values["legal"], path
     print(f"Verified {app} (phone, portrait, assets, privacy, fonts and 10 locales)")
 
 if __name__ == "__main__":

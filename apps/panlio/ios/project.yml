@@ -4,6 +4,9 @@ options:
     iOS: "17.0"
   developmentLanguage: en
 settings:
+  configs:
+    Debug:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DEBUG"
   base:
     SWIFT_VERSION: "5.9"
     TARGETED_DEVICE_FAMILY: "1"
@@ -20,6 +23,8 @@ targets:
       - path: Panlio
         excludes: [Info.plist, PrivacyInfo.xcprivacy, '*.storekit']
       - path: Panlio/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: ../shared/entities.json
         buildPhase: resources
       - path: ../shared/starter_recipes.json
         buildPhase: resources

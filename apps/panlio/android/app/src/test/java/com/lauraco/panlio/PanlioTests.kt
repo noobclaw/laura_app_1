@@ -89,6 +89,7 @@ class PanlioTests {
         assertEquals(ints("counts"),listOf(p.imported.size,p.skipped,b.failed,b.total))
         assertEquals(b.total,p.imported.size+p.skipped+b.failed)
         assertEquals(2,p.remaining)
+        assertEquals(b.recipes.size,b.withCopies(emptyList(),"1").preview(emptyList(),100).imported.size)
         assertEquals(12,b.preview(emptyList(),100).imported.size)
         assertTrue("½" in p.imported.first().ingredients.first())
     }
@@ -101,6 +102,24 @@ class PanlioTests {
             r.ingredients.forEach { assertNotNull(it,IngredientParser.parse(it).item) }
         }
     }
+    @Test fun testLocalizedCatalogAndLegacySnapshot() {
+        val data=Json.parseToJsonElement(Workspace().snapshot().decodeToString()).jsonObject
+        val legacy=JsonObject(data-"customItems").toString().encodeToByteArray()
+        assertTrue(Workspace.decode(legacy).customItems.isEmpty())
+        for (language in languages) {
+            for (recipe in Data.starters) {
+                assertNotNull(recipe.titles?.get(language))
+                for (raw in recipe.ingredients) {
+                    val line=IngredientParser.parse(raw)
+                    assertNotNull(raw,Data.catalog.displayNames[language]?.get(line.name))
+                    assertNotNull(raw,Data.catalog.unitNames[language]?.get(line.unit))
+                }
+            }
+        }
+        assertTrue(Data.starters.first().titleIn("de").contains("Knoblauch"))
+        assertEquals("flour",Data.stock("300 g 中筋面粉",true,"zh-Hans").name)
+    }
+
     @Test fun testTC10Equipment() {
         val w=Workspace(gear=strings("gear").toSet())
         assertTrue(w.suggestions.isNotEmpty())
@@ -142,7 +161,7 @@ class PanlioTests {
         assertEquals(Budget.OverBudget,PantryBudgetEngine.budget(listOf(b[4].toLong()),cap))
     }
     @Test @GraphicsMode(GraphicsMode.Mode.NATIVE) fun testTC13Share() {
-        val w=Workspace(revision=8,stamp=1700000000,lots=mapOf("butter|ml" to Lot(price="3.49"))).demo(0)
+        val w=Workspace(revision=8,stamp=1700000000,lots=mapOf("olive oil|ml" to Lot(price="3.49"))).demo(0)
         val s=ShareCardRenderer.text(w,0,true)
         assertTrue("Panlio · r8" in s && "PRODUCE" in s && timestamp(w.stamp) in s)
         assertFalse(money(349) in s)
@@ -196,12 +215,66 @@ class PanlioTests {
         assertEquals("subscribe",Tier.monthly.cta(true))
         assertEquals("unlock",Tier.lifetime.cta(true))
         assertEquals("https://256btc.com/privacy/",privacyURL)
-        assertEquals("https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",termsURL)
+        assertEquals("https://play.google.com/about/play-terms/",termsURL)
         val app=RuntimeEnvironment.getApplication()
         listOf("legal","restore","manage","terms","privacy","free_plan").forEach { key ->
             val value=app.getString(stringIds.getValue(key))
             assertTrue(value.isNotBlank())
             if(key=="legal") assertTrue("24" in value)
         }
+    }
+
+    @Test fun testCulinaryUnits() {
+        for (sample in matrix("culinary")) {
+            for (i in 0..1) assertEquals(sample[i+2],GroceryMergeEngine.rebuild(pair(sample,i==1)).single().label)
+        }
+        val rows=Workspace().demo(0).rows(0)
+        val labels=rows.associate { it.name to it.label }
+        assertEquals("9 cloves",labels["garlic"])
+        assertEquals("1 tsp",labels["oregano"])
+        assertEquals("1 ½ tsp",labels["salt"])
+        assertEquals("5 tbsp",labels["olive oil"])
+        for (bad in listOf("4.9 ml","7.4 ml","73.9 ml","9 clove","2")) assertFalse(bad in labels.values)
+        assertTrue(Data.starters.take(3).all { RecipeFilterEngine.tag(it,setOf("milk"))==MatchState.Matched })
+    }
+
+    @Test fun testProRowPrice() {
+        assertEquals(450L,PantryBudgetEngine.purchase(null,Lot(price="4.50"),true).cost)
+        val row=GroceryMergeEngine.rebuild(pair(matrix("exact")[0])).single()
+        for (size in listOf(""," \n")) {
+            val w=Workspace(lots=mapOf(row.id to Lot(size=size,price="4.50")))
+            for (pro in listOf(true,false)) {
+                val p=w.purchase(row,pro)
+                assertTrue(p.priced)
+                assertEquals(1L,p.packs)
+                assertEquals(450L,p.cost)
+            }
+        }
+    }
+
+    @Test fun testKitchenRoundTrip() {
+        val initial=Workspace().demo(0)
+        val w=initial.copy(meals=initial.meals+("0/0/2" to Meal("panlio-1",1,2)),
+            customItems=listOf(CustomGroceryItem(0,"Soap","2",price="3.25")))
+        val copy=Workspace.decode(w.snapshot())
+        assertEquals(w,copy)
+        assertEquals(Rational(7),copy.rows(0).first { it.name=="garlic" }.amount)
+        assertEquals(325L,copy.purchase(copy.rows(0).last(),true).cost)
+        assertTrue(copy.rows(7).isEmpty())
+        val tomato=IngredientParser.parse("2 (14 oz) cans diced tomatoes")
+        assertEquals("tomatoes",tomato.name)
+        assertEquals("14 oz",tomato.pack)
+        assertEquals("can",tomato.unit)
+        assertEquals(Rational(3,4),IngredientParser.parse("1/2 - 3/4 cup rice").high)
+        assertEquals("g",IngredientParser.parse("flour").stockDimension)
+        for (line in listOf("heavy whipping cream","shredded cheddar","shrimp paste")) {
+            assertEquals(MatchState.Excluded,RecipeFilterEngine.tag(Recipe(ingredients=listOf(line)),setOf("milk","shellfish")))
+        }
+        val r=RecipeImporter.html(str("richHtml"))
+        assertEquals("Chef’s – ½ & °",r.title)
+        assertEquals(listOf(15,90,1),listOf(r.prepMinutes,r.cookMinutes,r.servings))
+        assertEquals(listOf("1 cup milk"),r.ingredients)
+        assertEquals(listOf("1 cup flour"),RecipeImporter.text("Bread\nPrep: 5\nCook: 10\n1 cup flour\nDirections:\nMix").ingredients)
+        assertFalse(ShareCardRenderer.text(Workspace(),0,true).contains("1970"))
     }
 }

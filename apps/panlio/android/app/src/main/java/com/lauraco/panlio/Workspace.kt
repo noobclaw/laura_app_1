@@ -6,17 +6,36 @@ import kotlinx.serialization.json.jsonObject
 import java.time.LocalDate
 import java.time.YearMonth
 
-@Serializable data class Meal(val recipe:String,val scale:Int=1)
+@Serializable data class Meal(val recipe:String, val scale:Int=1, val denominator:Int?=null) {
+    val portions get() = Rational(scale.toLong(), denominator?.toLong() ?: 1L) * Rational(1)
+    companion object { val halves = listOf(1,2,3,4,6,8) }
+}
+
+@Serializable data class CustomGroceryItem(
+    val week: Int, val name: String, val qty: String = "1", val unit: String = "each",
+    val aisle: String = "other", val price: String = "", val id: String = java.util.UUID.randomUUID().toString()
+) {
+    val valid get() = name.isNotBlank() && (Rational.parse(qty) ?: Rational.zero) > Rational.zero &&
+        aisle in Data.catalog.aisles && unit in Data.catalog.unitAliases.values
+    fun row(): GroceryRow {
+        val line = IngredientParser.parse("$qty $unit item")
+        return GroceryRow(name,line.dimension,line.amount,listOf(line),false,this)
+    }
+}
 @Serializable data class Workspace(
     val revision:Long=0,val stamp:Long=0,val recipes:List<Recipe> = emptyList(),
     val meals:Map<String,Meal> = emptyMap(),val template:Map<String,Meal> = emptyMap(),
     val lots:Map<String,Lot> = emptyMap(),val checked:Set<String> = emptySet(),val estimates:Set<String> = emptySet(),
     val gear:Set<String> = appliances.toSet(),val exclude:String="",val cap:String="",val language:String="en",
-    val strict:Boolean=false,val metric:Boolean=false,val deduct:Boolean=false
+    val strict:Boolean=false,val metric:Boolean=false,val deduct:Boolean=false,
+    val customItems:List<CustomGroceryItem> = emptyList()
 ) {
     val all get() = recipes + Data.starters
-    val exclusions get() = exclude.lowercase().split(',').map { Data.index[it.trim()]?.name ?: it.trim() }.filter { it.isNotEmpty() }.toSet()
-    val suggestions get() = all.filter { RecipeFilterEngine.allows(it,gear,exclusions,strict) }
+    val exclusions get() = exclude.lowercase().split(',').map { Data.canonical(it,language) }.filter { it.isNotEmpty() }.toSet()
+    val suggestions get():List<Recipe> {
+        val hidden=exclusions
+        return all.filter { RecipeFilterEngine.allows(it,gear,hidden,strict) }
+    }
     fun weekMeals(week:Int) = meals.filterKeys { it.startsWith(week.toString()+"/") }
     fun weekOffsets():List<Int> {
         val saved=meals.keys.mapNotNull { it.substringBefore('/').toIntOrNull() }
@@ -27,8 +46,14 @@ import java.time.YearMonth
     fun reuse(week:Int) = copy(meals=meals+template.mapKeys { "$week/"+it.key })
     fun rows(week:Int) = GroceryMergeEngine.rebuild(weekMeals(week).toSortedMap().values.flatMap { meal ->
         val r=all.firstOrNull { it.id==meal.recipe }
-        r?.ingredients?.map { IngredientParser.parse(it,metric,meal.scale,r.title) }.orEmpty()
-    },estimates)
+        r?.ingredients?.map { IngredientParser.parse(it,metric,meal.scale,r.title,meal.denominator ?: 1) }.orEmpty()
+    },estimates) + customItems.filter { it.week == week }.map { it.row() }
+
+    fun deleteRecipe(id: String) = copy(
+        recipes = recipes.filterNot { it.id == id },
+        meals = meals.filterValues { it.recipe != id },
+        template = template.filterValues { it.recipe != id }
+    )
     fun available(week:Int,first:Int=monday):Workspace {
         if(week<=first || lots.values.none { it.confirmed }) return this
         val projected=lots.toMutableMap()
@@ -45,9 +70,9 @@ import java.time.YearMonth
         return copy(lots=projected)
     }
     fun purchase(row:GroceryRow,pro:Boolean):Pack {
-        val original=lots[row.id] ?: Lot()
+        val original=lots[row.id] ?: Lot(price=row.custom?.price.orEmpty())
         val lot=PantryBudgetEngine.normalized(original,row.dimension,metric)
-        return PantryBudgetEngine.purchase(row.amount,lot,pro && deduct,pro || original.size.isNotBlank())
+        return PantryBudgetEngine.purchase(row.amount,lot,pro && deduct,original.size.isNotBlank())
     }
     fun coverage(row:GroceryRow):Double {
         val lot=lots[row.id] ?: return 0.0
@@ -63,11 +88,13 @@ import java.time.YearMonth
         fun delta(a:Set<String>,b:Set<String>)=(a-b).sorted().map { "− "+it }+(b-a).sorted().map { "+ "+it }
         fun planned(w:Workspace):Set<String> {
             val titles=w.all.associate { it.id to it.title }
-            return w.meals.map { (key,meal) -> key+" · "+titles[meal.recipe]+" ×"+meal.scale }.toSet()
+            return w.meals.map { (key,meal) -> key+" · "+titles[meal.recipe]+" ×"+meal.portions }.toSet()
         }
         val result=mutableListOf<String>()
         result+=(recipes-other.recipes.toSet()).map { "− "+it.title }
         result+=(other.recipes-recipes.toSet()).map { "+ "+it.title }
+        fun items(w: Workspace) = w.customItems.map { it.name+" "+it.qty+" "+it.unit }.toSet()
+        result += delta(items(this),items(other))
         result+=delta(planned(this),planned(other))
         (lots.keys+other.lots.keys).sorted().forEach { key ->
             val a=lots[key]
@@ -81,6 +108,7 @@ import java.time.YearMonth
         return result
     }
     fun merge(other:Workspace)=copy(revision=maxOf(revision,other.revision),recipes=(recipes+other.recipes).distinctBy { it.id },
+        customItems=(customItems+other.customItems).distinctBy { it.id },
         meals=other.meals+meals,lots=other.lots+lots,template=other.template+template,checked=checked+other.checked)
     companion object {
         val monday get()=LocalDate.now().with(java.time.DayOfWeek.MONDAY).toEpochDay().toInt()
@@ -93,7 +121,8 @@ import java.time.YearMonth
             require(w.template.keys.all { it.matches(Regex("""[0-6]/[0-2]""")) })
             val ids=w.all.map { it.id }.toSet()
             require(w.revision in 0..Long.MAX_VALUE-1000000 && ids.size==w.all.size && w.recipes.all { it.valid } && appliances.containsAll(w.gear))
-            require((w.meals.values+w.template.values).all { it.recipe in ids && it.scale in listOf(1,2,4,6) })
+            require((w.meals.values+w.template.values).all { it.recipe in ids && it.scale in listOf(1,2,3,4,6) && (it.denominator ?: 1) in 1..2 })
+            require(w.customItems.all { it.valid } && w.customItems.distinctBy { it.id }.size == w.customItems.size)
             return w
         }
     }

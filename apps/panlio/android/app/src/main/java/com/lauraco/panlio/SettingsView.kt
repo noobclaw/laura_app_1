@@ -14,19 +14,22 @@ import androidx.compose.ui.unit.sp
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import kotlinx.coroutines.*
 
 @Composable fun Brand() {
     Box(Modifier.fillMaxWidth(),contentAlignment=Alignment.Center) {
-        Image(painterResource(R.mipmap.ic_launcher),"Panlio",Modifier.size(88.dp).clip(RoundedCornerShape(24.dp)))
+        Image(painterResource(R.drawable.panlio_brand),"Panlio",Modifier.size(88.dp).shadow(7.dp,RoundedCornerShape(24.dp)).clip(RoundedCornerShape(24.dp)))
     }
 }
 @Composable fun Kitchen.SettingsView() {
     var choose by remember { mutableStateOf(false) }
     val scope=rememberCoroutineScope()
-    val open=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { path ->
+    val openBackup=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { path ->
         if(path!=null) scope.launch {
             try { pending=withContext(Dispatchers.IO) { Workspace.decode(bytes(path)) } }
             catch(e:Exception) { if(isActive) error="failed" }
@@ -53,13 +56,13 @@ import kotlinx.coroutines.*
     LegalLinks()
     Text(t("units"))
     Strip {
-        Pill("US 236.6 ml",!w.metric) { update(w.copy(metric=false)) }
-        Pill(t("metric")+" 250 ml",w.metric) { update(w.copy(metric=true)) }
+        Pill(t("us_cup"),!w.metric) { update(w.copy(metric=false)) }
+        Pill(t("metric"),w.metric) { update(w.copy(metric=true)) }
     }
-    Filters()
+    Pill(t("filters")) { page="filters" }
     StoreControls()
-    Pill(t("backup")+" · .mealpack") { save.launch("Panlio-"+w.revision+".mealpack") }
-    Pill(t("load_backup")+" · .mealpack") { open.launch(arrayOf("*/*")) }
+    Pill(t("backup")) { save.launch("Panlio-"+w.revision+".mealpack") }
+    Pill(t("load_backup")) { openBackup.launch(arrayOf("*/*")) }
     val other=pending
     if(other!=null) Tile {
         Heading(t(if(w.conflict(other)) "conflict" else "preview"))
@@ -74,7 +77,7 @@ import kotlinx.coroutines.*
         Pill(lock("merge")) { if(gate(Action.merge) && update(w.merge(other))) pending=null }
         Pill(t("cancel")) { pending=null }
     }
-    Pill(t("rate")) { review() }
+    Pill(t("rate")) { link("https://play.google.com/store/apps/details?id="+activity.packageName) }
 }
 @Composable fun Kitchen.LegalLinks() {
     Row {
@@ -83,36 +86,73 @@ import kotlinx.coroutines.*
     }
 }
 @Composable fun Kitchen.StoreControls() {
-    Pill(t("restore")) { store.connect() }
-    Pill(t("manage")) { runCatching { store.manage(activity) }.onFailure { error="failed" } }
-    if(store.failed) Text(t("failed"),color=honey)
+    if (store.restoring) CircularProgressIndicator()
+    else store.restoreResult?.let { Text(t(it),color=sage) }
+    TextButton(onClick={ store.restore() },enabled=!store.restoring && !store.busy) { Text(t("restore")) }
+    TextButton(onClick={ runCatching { store.manage(activity) }.onFailure { error="failed" } }) { Text(t("manage")) }
+    if (store.failed) Text(t("failed"),color=honey)
 }
+
 @Composable fun Kitchen.PaywallView() {
     var selected by remember { mutableStateOf(Tier.annual) }
-    LaunchedEffect(Unit) { store.connect() }
-    Brand()
-    Text("Panlio Pro",fontFamily=FontFamily.Serif,fontSize=32.sp,fontWeight=FontWeight.Bold)
-    wall?.takeIf { it!="settings" }?.let { Heading(t(it)) }
-    Text(t("pitch"))
-    Tier.entries.forEach { tier ->
-        val price=store.price(tier) ?: "…"
-        Box(Modifier.clickable { selected=tier }) {
-            Tile(selected==tier) {
-                Row(verticalAlignment=Alignment.CenterVertically) {
-                    Text((if(selected==tier) "● " else "○ ")+t(tier.name),Modifier.weight(1f),fontWeight=FontWeight.Bold)
-                    Text(price,fontWeight=FontWeight.Bold,fontSize=if(tier==Tier.annual) 23.sp else 17.sp)
+    Column(Modifier.fillMaxWidth(),horizontalAlignment=Alignment.CenterHorizontally,
+        verticalArrangement=Arrangement.spacedBy(10.dp)) {
+        Brand()
+        Text("Panlio Pro",fontFamily=FontFamily.Serif,fontSize=34.sp,fontWeight=FontWeight.Bold)
+        Column {
+            listOf("templates","auto_stock","unlimited").forEach { key ->
+                Text("✓  "+t(key),fontSize=15.sp)
+            }
+        }
+        val active = store.active
+        when {
+            active != null -> {
+                Badge("Panlio Pro · "+t(active.name),sage)
+                if (active != Tier.lifetime) Text(t("active"))
+            }
+            store.fetching || (!store.ready && !store.failed && !store.busy) -> CircularProgressIndicator()
+            store.failed || Tier.entries.any { store.price(it) == null } -> {
+                Text(t("store_error"))
+                Pill(t("retry")) { store.connect() }
+            }
+            else -> {
+                Tier.entries.forEach { tier ->
+                    PriceCard(tier,store.price(tier).orEmpty(),tier == selected) { selected = tier }
                 }
-                if(tier==Tier.annual && store.eligible) Text(t("trial")+" "+price+" · "+t("annual"),color=sage)
+                MainButton(t(selected.cta(store.eligible)),store.ready && !store.restoring) {
+                    store.buy(activity,selected)
+                }
+            }
+        }
+        if (!store.pro) TextButton(onClick={ wall=null }) { Text(t("free_plan")) }
+        Text(t("legal"),fontSize=13.sp,lineHeight=18.sp)
+        StoreControls()
+        LegalLinks()
+    }
+}
+
+@Composable private fun Kitchen.PriceCard(tier: Tier, price: String, selected: Boolean, choose: () -> Unit) {
+    val period = when (tier) {
+        Tier.annual -> "per_year"
+        Tier.monthly -> "per_month"
+        Tier.lifetime -> "once"
+    }
+    Box(Modifier.clickable(onClick=choose)) {
+        Tile(selected) {
+            Row(verticalAlignment=Alignment.CenterVertically) {
+                Icon(if (selected) Icons.Outlined.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
+                    null,tint=if (selected) terra else muted)
+                Column(Modifier.weight(1f).padding(horizontal=8.dp)) {
+                    Text(t(tier.name),fontWeight=FontWeight.Bold)
+                    if (tier == Tier.annual && store.eligible) {
+                        Text(String.format(t("trial"),price),color=MaterialTheme.colorScheme.primary,fontSize=13.sp)
+                    } else if (tier == Tier.lifetime) Text(t("no_renew"),fontSize=13.sp)
+                }
+                Column(horizontalAlignment=Alignment.End) {
+                    Text(price,fontWeight=FontWeight.Bold,fontSize=22.sp)
+                    Text(t(period),fontSize=13.sp)
+                }
             }
         }
     }
-    if(store.pro) Text(t("active"))
-    val price=store.price(selected)
-    MainButton(t(selected.cta(store.eligible))+" · "+(price ?: "…")+" · "+t(selected.name),price!=null && !store.pro && store.ready) {
-        store.buy(activity,selected)
-    }
-    TextButton(onClick={ wall=null }) { Text(t("free_plan")) }
-    Text(t("legal"),fontSize=13.sp,lineHeight=18.sp)
-    StoreControls()
-    LegalLinks()
 }

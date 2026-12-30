@@ -1,71 +1,138 @@
 import SwiftUI
+
+let staples = ["olive oil","kosher salt","garlic","flour","eggs","rice","butter","onion"]
+
 struct PantryView: View {
     @EnvironmentObject var k: Kitchen
     @State private var input = ""
     var body: some View {
         Text(k.t("pantry")).font(.largeTitle.bold())
         HStack {
-            TextField(k.t("ingredients"),text:$input)
-            Button("＋") {
-                let item = IngredientParser.parse(input,metric:k.w.metric)
-                let id = item.name+"|"+item.dimension
-                if k.w.lots[id] == nil { k.w.lots[id] = Lot(qty:item.amount?.description ?? "") }
-                input = ""
-            }.disabled(input.trim.isEmpty)
+            TextField(k.t("ingredients"),text:$input).onSubmit { add(input) }
+            Button { add(input) } label: { RoundIcon(symbol:"plus") }.disabled(input.trim.isEmpty)
         }
-        ForEach(k.w.lots.keys.sorted(),id:\.self) { key in
-            DisclosureGroup {
-                LotEditor(key:key)
-                Button(k.t("remove_item"),role:.destructive) { k.w.lots[key] = nil }
-            } label: {
-                VStack(alignment:.leading) {
-                    Text(key.replacingOccurrences(of:"|",with:" · ").capitalized).bold()
-                    let lot = k.w.lots[key] ?? Lot()
-                    Text(lot.qty+" "+k.t(lot.confirmed ? "confirmed" : "unconfirmed")).foregroundStyle(lot.confirmed ? Ceramic.sage : Ceramic.honey)
-                    if lot.confirmedDate > 0 { Text(timestamp(lot.confirmedDate)).font(.caption) }
+        let keys = k.w.lots.keys.filter { !(k.w.lots[$0]?.qty ?? "").isEmpty && !$0.hasPrefix("custom|") }
+        if keys.isEmpty { Text(k.t("pantry_hint")).ceramic() }
+        ScrollView(.horizontal,showsIndicators:false) {
+            HStack {
+                ForEach(staples,id:\.self) { name in
+                    Button { add(name) } label: { Text("+ "+k.ingredient(name)).chip() }
                 }
-            }.ceramic()
+            }
         }
+        if !k.feedback.isEmpty { Text(k.t(k.feedback)).badge() }
+        let groups = Dictionary(grouping:keys) { key in Catalog.index[key.components(separatedBy:"|")[0]]?.aisle ?? "other" }
+        ForEach(Catalog.shared.aisles,id:\.self) { aisle in
+            if let ids = groups[aisle] {
+                Text(k.t(aisle)).font(.title3.bold())
+                VStack(alignment:.leading,spacing:10) {
+                    ForEach(ids.sorted(),id:\.self) { id in
+                        if let lot = k.w.lots[id] { stock(id,lot) }
+                    }
+                }.ceramic().rowStyle()
+            }
+        }
+    }
+    func add(_ raw: String) {
+        guard !raw.trim.isEmpty else { return }
+        let item = Catalog.stock(raw,metric:k.w.metric,language:k.w.language)
+        let id = item.name+"|"+item.stockDimension
+        var lot = k.w.lots[id] ?? Lot()
+        if let amount = item.amount {
+            let current = PantryBudgetEngine.quantity(lot.qty,dimension:item.dimension,metric:k.w.metric) ?? .zero
+            lot.qty = (amount+current).description
+        }
+        lot.confirmed = true
+        lot.confirmedDate = now()
+        input = ""
+        k.showLot(id,initial:lot)
+    }
+    func stock(_ id: String,_ lot: Lot) -> some View {
+        let parts = id.components(separatedBy:"|")
+        let dim = parts.last ?? "each"
+        let qty = PantryBudgetEngine.quantity(lot.qty,dimension:dim,metric:k.w.metric)
+        return Button { k.showLot(id) } label: {
+            VStack(alignment:.leading,spacing:6) {
+                HStack {
+                    Text(k.ingredient(parts[0])).font(Ceramic.bold)
+                    Spacer()
+                    Text(qty.map { CulinaryUnitFormatter.format($0,dimension:dim,metric:k.w.metric,language:k.w.language) } ?? lot.qty)
+                }
+                Text(k.t(lot.confirmed ? "confirmed" : "unconfirmed") + (lot.confirmedDate > 0 ? " · "+timestamp(lot.confirmedDate) : ""))
+                    .font(.caption).foregroundStyle(lot.confirmed ? Ceramic.sage : Ceramic.honey)
+                if let row = k.rows.first(where:{ $0.id == id || (k.preview && id == "flour|g" && $0.custom != nil) }) {
+                    Equation(row:row,lot:lot,deduct:k.pro && k.w.deduct)
+                }
+            }
+        }.rowStyle()
     }
 }
+
+struct Equation: View {
+    @EnvironmentObject var k: Kitchen
+    let row: Row
+    let lot: Lot
+    let deduct: Bool
+    var body: some View {
+        let normalized = PantryBudgetEngine.normalized(lot,dimension:row.dimension,metric:k.w.metric)
+        let p = PantryBudgetEngine.purchase(row.amount,lot:normalized,deduct:deduct)
+        let stock = Rational.parse(normalized.qty) ?? .zero
+        let onHand = format(stock)
+        let packed = Rational.parse(normalized.size).map { "\(p.packs) × "+format($0)+" "+k.t("pack_short") }
+        let buy = packed ?? p.net.map(format) ?? "—"
+        let sign = deduct && lot.confirmed ? " − " : " · "
+        let need = k.t("required")+" "+row.formatted(k.w.language)
+        let pantry = k.t("pantry")+" "+onHand
+        let purchase = k.t("need")+" "+buy
+        Text(need+sign+pantry+" → "+purchase).badge()
+    }
+    func format(_ amount: Rational) -> String {
+        CulinaryUnitFormatter.format(amount,dimension:row.dimension,units:Set(row.lines.map(\.unit)),metric:k.w.metric,language:k.w.language)
+    }
+}
+
 struct LotEditor: View {
     @EnvironmentObject var k: Kitchen
-    @EnvironmentObject var store: SubscriptionStore
     let key: String
-    var lot: Lot { k.w.lots[key] ?? Lot() }
-    func field(_ path: WritableKeyPath<Lot,String>) -> Binding<String> {
-        Binding(get:{ lot[keyPath:path] },set:{ value in
-            var x = lot; x[keyPath:path] = value
-            if path == \Lot.qty && x.confirmed { x.confirmedDate = now() }
-            k.w.lots[key] = x
-        })
-    }
+    @State var lot: Lot
+    var focused: FocusState<NumericField?>.Binding
     var body: some View {
         let dim = key.components(separatedBy:"|").last ?? ""
-        TextField(k.t("qty")+" · "+dim,text:field(\.qty))
-        Toggle(k.t(lot.confirmed ? "confirmed" : "unconfirmed"),isOn:Binding(get:{ lot.confirmed },set:{ flag in
-            var x = lot; x.confirmed = flag; x.confirmedDate = flag ? now() : 0; k.w.lots[key] = x
-        }))
-        TextField(k.t("pack")+" · "+dim,text:field(\.size))
-        TextField(k.t(!store.pro && lot.size.isEmpty ? "portion_price" : "price"),text:field(\.price)).keyboardType(.decimalPad)
-        if store.pro {
-            TextField(k.t("stores"),text:field(\.store))
-            TextField(k.t("zones"),text:field(\.zone))
+        let unit = Catalog.shared.unitNames[k.w.language]?[dim]?.components(separatedBy:"/").first ?? dim
+        Text(k.ingredient(key.components(separatedBy:"|")[0])).font(.title2.bold())
+        TextField(k.t("qty")+" · "+unit,text:$lot.qty)
+        Toggle(k.t(lot.confirmed ? "confirmed" : "unconfirmed"),isOn:$lot.confirmed)
+        TextField(k.t("pack")+" · "+unit,text:$lot.size)
+        TextField(k.t(lot.size.trim.isEmpty ? "portion_price" : "price"),text:$lot.price).keyboardType(.decimalPad).focused(focused,equals:.price)
+        if k.pro {
+            TextField(k.t("stores"),text:$lot.store)
+            TextField(k.t("zones"),text:$lot.zone)
         }
+        let normalized = PantryBudgetEngine.normalized(lot,dimension:dim,metric:k.w.metric)
+        let invalid = (!lot.qty.trim.isEmpty && normalized.qty.isEmpty) || normalized.size == "?" || normalized.size == "0"
+        if invalid { Text(k.t("invalid_qty")).badge(Ceramic.honey) }
         if let row = k.rows.first(where:{ $0.id == key }) {
-            let available = k.w.deduct ? (k.w.available(in:k.week).lots[key] ?? lot) : lot
-            let normalized = PantryBudgetEngine.normalized(available,dimension:dim,metric:k.w.metric)
-            let p = PantryBudgetEngine.purchase(row.amount,lot:normalized,deduct:k.w.deduct && store.pro)
-            if p.surplus > .zero {
-                Button(k.lock("surplus")+" · "+p.surplus.display+" "+dim) {
+            Equation(row:row,lot:lot,deduct:k.w.deduct && k.pro)
+            let p = PantryBudgetEngine.purchase(row.amount,lot:normalized,deduct:k.w.deduct && k.pro)
+            if k.week == Workspace.monday && p.surplus > .zero && !invalid {
+                Button(k.lock("surplus")) {
                     guard k.gate(.deduct) else { return }
-                    var x = lot
-                    let base = !k.w.deduct && x.confirmed ? Rational.parse(normalized.qty) ?? .zero : .zero
-                    x.qty = (base+p.surplus).description; x.confirmed = true; x.confirmedDate = now()
-                    k.w.lots[key] = x
-                    k.w.checked.insert("\(k.week)/"+row.signature)
+                    let base = !k.w.deduct && lot.confirmed ? Rational.parse(normalized.qty) ?? .zero : .zero
+                    lot.qty = (base+p.surplus).description
+                    lot.confirmed = true
+                    save(checked:"\(k.week)/"+row.signature)
                 }.disabled(k.w.checked.contains("\(k.week)/"+row.signature))
             }
         }
+        Button { save() } label: { Text(k.t("save")).primaryAction() }
+            .disabled(invalid || (k.newLot != nil && lot.qty.trim.isEmpty))
+        Button(k.t("remove_item"),role:.destructive) { k.w.lots[key] = nil; k.close() }
+    }
+    func save(checked: String? = nil) {
+        var next = k.w
+        lot.confirmedDate = lot.confirmed ? now() : 0
+        next.lots[key] = lot
+        if let checked { next.checked.insert(checked) }
+        if k.save(next) { k.feedback = "updated"; k.close() }
     }
 }

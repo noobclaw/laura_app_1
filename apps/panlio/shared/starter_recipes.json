@@ -9,1075 +9,1437 @@
     "equipment": [
       "oven"
     ],
-    "allergenTags": [
-      "milk"
-    ],
     "ingredients": [
       "800 g boneless chicken thighs",
       "1 medium onion",
       "1 lemon",
-      "3 tbsp butter",
+      "2 tbsp olive oil",
       "4 cloves garlic",
-      "¼ tsp paprika",
+      "1 tsp paprika",
       "½ tsp salt",
-      "2 tbsp chopped parsley"
+      "2 tbsp parsley"
     ],
     "directions": [
-      "Heat the oven to 205°C. Slice the onion into thin wedges and spread in a wide baking dish. Pat the boneless thighs dry.",
-      "Whisk the juice of half the lemon with the melted butter, minced garlic, paprika, salt and half the parsley. Coat the chicken and arrange in a single layer over the onion.",
-      "Roast 30–35 minutes, checking for 74°C in the thickest part. Spoon the juices over the chicken and finish with parsley and lemon wedges."
+      "Heat the oven to 205°C. Cut the onion into thin wedges and scatter over a shallow roasting pan with half the oil.",
+      "Grate the lemon zest and garlic into the remaining oil. Mix in paprika, salt and the juice of half the lemon. Rub over the thighs and lay them flat on the onions.",
+      "Roast for 30–35 minutes until the thickest piece reaches 74°C. Chop the parsley over the pan and spoon the lemony onion juices over each portion. Serve with the remaining lemon."
     ],
-    "adaptedFrom": "https://www.budgetbytes.com/garlic-butter-baked-chicken-thighs/"
+    "allergenTags": [],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Lemon Garlic Roast Chicken",
+      "de": "Zitronen-Knoblauch-Hähnchen",
+      "fr": "Poulet rôti à l’ail et au citron",
+      "es": "Pollo asado al limón y ajo",
+      "it": "Pollo arrosto al limone e aglio",
+      "pt-BR": "Frango assado com limão e alho",
+      "ja": "レモンガーリックローストチキン",
+      "ko": "레몬 마늘 오븐구이 치킨",
+      "zh-Hans": "柠檬蒜香烤鸡",
+      "zh-Hant": "檸檬蒜香烤雞"
+    }
   },
   {
     "id": "panlio-2",
     "title": "Mediterranean Chickpea Skillet",
     "category": "Dinner",
     "prepMinutes": 10,
-    "cookMinutes": 30,
+    "cookMinutes": 25,
     "servings": 4,
     "equipment": [
-      "stovetop"
-    ],
-    "allergenTags": [
-      "milk"
+      "stovetop",
+      "one_pot"
     ],
     "ingredients": [
       "½ cup chopped onion",
-      "2 tbsp olive oil",
+      "1 tbsp olive oil",
       "2 cloves garlic",
       "½ tsp oregano",
-      "1 cup rice",
-      "1 can chickpeas",
+      "2 cans chickpeas",
       "150 g frozen spinach",
-      "2 cups vegetable broth",
+      "1 cup vegetable broth",
       "1 lemon",
-      "75 g feta"
+      "2 tbsp parsley"
     ],
     "directions": [
-      "Soften the onion in the oil over medium heat for 4 minutes in a heavy lidded skillet. Stir in crushed garlic and oregano until fragrant.",
-      "Add rinsed long-grain rice, drained chickpeas, thawed and squeezed spinach, broth and 2 tbsp lemon juice. Bring to a simmer and cover tightly.",
-      "Cook on low for 18 minutes. Rest off heat for 8 minutes, then fluff and crumble feta over the rice. Serve with the remaining lemon."
+      "Soften onion in oil in a deep skillet over medium heat, about 5 minutes. Chop the garlic and add it with the oregano for the last minute.",
+      "Drain the chickpeas. Crush a cupful against the skillet with a spoon, then stir in the rest, the broth and spinach. Cover and simmer 12 minutes, breaking up the spinach.",
+      "Uncover and simmer until creamy, about 8 minutes. Stir in grated lemon zest, chopped parsley and enough lemon juice to brighten the beans."
     ],
-    "adaptedFrom": "https://www.budgetbytes.com/spinach-and-chickpea-rice-pilaf/"
+    "allergenTags": [],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Mediterranean Chickpea Skillet",
+      "de": "Mediterrane Kichererbsenpfanne",
+      "fr": "Poêlée méditerranéenne de pois chiches",
+      "es": "Garbanzos a la mediterránea",
+      "it": "Ceci in padella alla mediterranea",
+      "pt-BR": "Grão-de-bico à mediterrânea",
+      "ja": "ひよこ豆の地中海風ソテー",
+      "ko": "지중해식 병아리콩 볶음",
+      "zh-Hans": "地中海风味鹰嘴豆煎锅",
+      "zh-Hant": "地中海風味鷹嘴豆煎鍋"
+    }
   },
   {
     "id": "panlio-3",
     "title": "Roasted Tomato & Herb Pasta",
     "category": "Dinner",
     "prepMinutes": 10,
-    "cookMinutes": 35,
+    "cookMinutes": 30,
     "servings": 4,
     "equipment": [
       "oven",
       "stovetop"
     ],
-    "allergenTags": [
-      "milk",
-      "wheat"
-    ],
     "ingredients": [
       "600 g tomatoes",
       "1 medium onion",
-      "3 tbsp olive oil",
+      "2 tbsp olive oil",
       "3 cloves garlic",
       "½ tsp oregano",
-      "200 g feta",
       "350 g rotini",
       "1 tsp salt",
       "10 g basil"
     ],
     "directions": [
-      "Heat the oven to 205°C. Cut the tomatoes and onion into small dice. Toss with oil, crushed garlic and oregano in a shallow dish. Nestle the feta block in the middle.",
-      "Roast for 30–35 minutes until the tomato edges catch and the feta softens. Meanwhile boil the pasta in salted water until just tender, reserving a cup of the water.",
-      "Mash the feta and tomatoes together. Toss with the drained pasta, adding a splash of cooking water at a time until glossy. Tear the basil over each bowl."
+      "Heat the oven to 220°C. Quarter the tomatoes, slice the onion thinly and crush the garlic. Toss on a rimmed tray with oil, oregano and half the salt.",
+      "Roast for 25–30 minutes until the edges caramelize. Meanwhile boil rotini in water seasoned with the remaining salt until just tender. Reserve a mug of pasta water before draining.",
+      "Mash the tomatoes and garlic on the tray to catch the juices. Fold in rotini, a splash of pasta water and torn basil."
     ],
-    "adaptedFrom": "https://www.budgetbytes.com/feta-pasta/"
+    "allergenTags": [
+      "wheat"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Roasted Tomato & Herb Pasta",
+      "de": "Pasta mit Ofentomaten und Kräutern",
+      "fr": "Pâtes aux tomates rôties et aux herbes",
+      "es": "Pasta con tomate asado y hierbas",
+      "it": "Pasta con pomodori arrosto ed erbe",
+      "pt-BR": "Massa com tomates assados e ervas",
+      "ja": "ローストトマトとハーブのパスタ",
+      "ko": "구운 토마토 허브 파스타",
+      "zh-Hans": "烤番茄香草意面",
+      "zh-Hant": "烤番茄香草義大利麵"
+    }
   },
   {
     "id": "panlio-4",
-    "title": "Halibut in Clove Tomato Sauce",
-    "category": "Dinner",
-    "prepMinutes": 10,
-    "cookMinutes": 50,
-    "servings": 6,
+    "title": "Pear & Cardamom Porridge",
+    "category": "Breakfast",
+    "prepMinutes": 5,
+    "cookMinutes": 10,
+    "servings": 2,
     "equipment": [
-      "oven",
-      "stovetop"
-    ],
-    "allergenTags": [
-      "fish",
-      "milk",
-      "wheat"
+      "stovetop",
+      "one_pot"
     ],
     "ingredients": [
-      "2 lb halibut",
-      "2 cups tomatoes",
-      "1 cup water",
-      "1 slice onion",
-      "3 whole cloves",
-      "½ tablespoon sugar",
-      "3 tablespoons butter",
-      "3 tablespoons flour",
-      "¾ teaspoon salt",
-      "⅛ teaspoon pepper"
+      "1 pear",
+      "1 cup rolled oats",
+      "2 cups milk",
+      "¼ tsp cardamom",
+      "2 tbsp walnuts"
     ],
     "directions": [
-      "Simmer the tomatoes, water, onion, whole cloves and sugar for 20 minutes. Strain and discard the spices.",
-      "Stir flour into foaming butter for a minute. Whisk in tomato liquid, salt and pepper and simmer 8 minutes.",
-      "Arrange halibut portions in a shallow pan with half the sauce. Bake at 190°C until the centers reach 63°C, about 18–22 minutes. Serve with remaining hot sauce."
+      "Grate half the pear into a saucepan and slice the rest. Stir oats, milk and cardamom into the grated pear.",
+      "Bring to a gentle bubble and stir over low heat for 8–10 minutes. Divide into bowls and top with the sliced pear and crushed walnuts."
     ],
-    "adaptedFrom": "Fannie Merritt Farmer, Baked Halibut with Tomato Sauce · https://www.gutenberg.org/ebooks/65061"
+    "allergenTags": [
+      "milk",
+      "tree_nuts"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Pear & Cardamom Porridge",
+      "de": "Birnen-Kardamom-Porridge",
+      "fr": "Porridge poire et cardamome",
+      "es": "Avena con pera y cardamomo",
+      "it": "Porridge con pere e cardamomo",
+      "pt-BR": "Mingau de pera e cardamomo",
+      "ja": "洋梨とカルダモンのおかゆ",
+      "ko": "배 카다멈 오트밀",
+      "zh-Hans": "梨香豆蔻燕麦粥",
+      "zh-Hant": "梨香豆蔻燕麥粥"
+    }
   },
   {
     "id": "panlio-5",
-    "title": "Lemon Parsley Beef Loaf",
-    "category": "Dinner",
-    "prepMinutes": 15,
-    "cookMinutes": 55,
-    "servings": 6,
+    "title": "Crispy Lime Tofu Bowls",
+    "category": "Lunch",
+    "prepMinutes": 12,
+    "cookMinutes": 18,
+    "servings": 2,
     "equipment": [
-      "oven"
-    ],
-    "allergenTags": [
-      "eggs",
-      "milk"
+      "air_fryer"
     ],
     "ingredients": [
-      "2 lb ground beef",
-      "½ lemon, zest only",
-      "1 tablespoon finely chopped parsley",
-      "1 egg",
-      "½ teaspoon onion juice",
-      "2 tablespoons melted butter",
-      "1 pinch nutmeg",
-      "1 teaspoon salt",
-      "¼ teaspoon pepper"
+      "350 g tofu",
+      "1 tbsp cornstarch",
+      "2 tsp sesame oil",
+      "1 lime",
+      "1 tbsp soy sauce",
+      "200 g cabbage",
+      "1 carrot"
     ],
     "directions": [
-      "Heat the oven to 180°C. Beat the egg with lemon zest, parsley, onion juice, melted butter and seasonings.",
-      "Fold through the beef with a fork. Shape into a low loaf on a lined rimmed tray without packing the meat tight.",
-      "Roast until a thermometer in the center reads 71°C, about 55 minutes. Rest for 10 minutes before slicing."
+      "Press firm tofu dry and tear into small nuggets. Coat with cornstarch and half the oil. Air-fry in a single layer at 195°C for 15–18 minutes, shaking halfway.",
+      "Shred the cabbage and carrot. Whisk lime juice, soy sauce and remaining oil. Toss half with the slaw and drizzle the rest over the crisp tofu."
     ],
-    "adaptedFrom": "Fannie Merritt Farmer, Cannelon of Beef · https://www.gutenberg.org/ebooks/65061"
+    "allergenTags": [
+      "soy",
+      "sesame",
+      "wheat"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Crispy Lime Tofu Bowls",
+      "de": "Knusprige Limetten-Tofu-Bowl",
+      "fr": "Bol de tofu croustillant au citron vert",
+      "es": "Tofu crujiente con lima",
+      "it": "Tofu croccante al lime",
+      "pt-BR": "Tofu crocante com limão",
+      "ja": "カリカリ豆腐のライムサラダ",
+      "ko": "라임 두부 샐러드",
+      "zh-Hans": "青柠脆豆腐碗",
+      "zh-Hant": "萊姆脆豆腐碗"
+    }
   },
   {
     "id": "panlio-6",
-    "title": "Ham and Mushroom Peppers",
+    "title": "Paprika Salmon & Asparagus",
     "category": "Dinner",
-    "prepMinutes": 15,
-    "cookMinutes": 35,
-    "servings": 3,
+    "prepMinutes": 8,
+    "cookMinutes": 12,
+    "servings": 2,
     "equipment": [
-      "oven",
-      "stovetop"
-    ],
-    "allergenTags": [
-      "milk",
-      "wheat"
+      "air_fryer"
     ],
     "ingredients": [
-      "6 green peppers",
-      "1 onion, finely chopped",
-      "2 tablespoons butter",
-      "4 tablespoons chopped mushrooms",
-      "⅓ cup beef gravy",
-      "3 tablespoons bread crumbs",
-      "¼ tsp salt",
-      "⅛ tsp pepper",
-      "3 tablespoons bread crumbs",
-      "4 tablespoons cooked ham, finely chopped"
+      "300 g salmon",
+      "250 g asparagus",
+      "1 tsp smoked paprika",
+      "2 tsp olive oil",
+      "½ tsp salt",
+      "1 lemon"
     ],
     "directions": [
-      "Remove tops and seeds from peppers. Simmer the shells for 10 minutes and drain upside down. Heat the oven to 200°C.",
-      "Sweat the diced onion in half the butter. Stir in mushrooms and diced ham, then gravy and half the crumbs. Season lightly.",
-      "Divide among peppers, cover with remaining crumbs and dot with butter. Bake until browned and 74°C in the middle, about 20 minutes."
+      "Snap off woody ends. Rub two equal salmon fillets and the spears with oil, salt and paprika.",
+      "Air-fry the fish at 190°C for 5 minutes. Tuck spears alongside and cook another 5–7 minutes, until the center of each fillet reaches 63°C. Squeeze lemon over both."
     ],
-    "adaptedFrom": "Fannie Merritt Farmer, Stuffed Peppers I · https://www.gutenberg.org/ebooks/65061"
+    "allergenTags": [
+      "fish"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Paprika Salmon & Asparagus",
+      "de": "Paprikalachs mit Spargel",
+      "fr": "Saumon au paprika et asperges",
+      "es": "Salmón al pimentón con espárragos",
+      "it": "Salmone alla paprika con asparagi",
+      "pt-BR": "Salmão com páprica e aspargos",
+      "ja": "パプリカ風味の鮭とアスパラ",
+      "ko": "파프리카 연어와 아스파라거스",
+      "zh-Hans": "甜椒粉烤三文鱼配芦笋",
+      "zh-Hant": "紅椒鮭魚佐蘆筍"
+    }
   },
   {
     "id": "panlio-7",
-    "title": "Golden Skillet Toast",
-    "category": "Breakfast",
-    "prepMinutes": 5,
-    "cookMinutes": 10,
+    "title": "Cumin Sweet Potato Tacos",
+    "category": "Budget Staples",
+    "prepMinutes": 10,
+    "cookMinutes": 20,
     "servings": 3,
     "equipment": [
-      "stovetop"
-    ],
-    "allergenTags": [
-      "eggs",
-      "milk",
-      "wheat"
+      "air_fryer"
     ],
     "ingredients": [
-      "3 eggs",
-      "½ teaspoon salt",
-      "2 tablespoons sugar",
-      "1 cup milk",
-      "6 slices bread",
-      "1 tbsp butter"
+      "450 g sweet potatoes",
+      "1 tbsp olive oil",
+      "1 tsp cumin",
+      "¼ tsp salt",
+      "6 corn tortillas",
+      "1 avocado",
+      "1 lime",
+      "3 tbsp salsa"
     ],
     "directions": [
-      "Whisk eggs, salt, sugar and milk in a pie dish. Dip the bread until the centers soften without falling apart.",
-      "Melt a little butter in a skillet over medium heat for each batch. Cook until golden on both sides and the custard reaches 71°C, about 3 minutes per side."
+      "Cut sweet potatoes into 1 cm cubes. Toss with oil, cumin and salt, then air-fry at 200°C for 16–20 minutes, shaking twice.",
+      "Mash avocado with lime juice. Warm tortillas in the empty basket for 30 seconds under a heatproof rack. Fill with avocado, browned potatoes and salsa."
     ],
-    "adaptedFrom": "Fannie Merritt Farmer, German Toast · https://www.gutenberg.org/ebooks/65061"
+    "allergenTags": [],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Cumin Sweet Potato Tacos",
+      "de": "Süßkartoffel-Tacos mit Kreuzkümmel",
+      "fr": "Tacos de patate douce au cumin",
+      "es": "Tacos de batata al comino",
+      "it": "Tacos di patate dolci al cumino",
+      "pt-BR": "Tacos de batata-doce com cominho",
+      "ja": "さつまいものクミンタコス",
+      "ko": "커민 고구마 타코",
+      "zh-Hans": "孜然红薯塔可",
+      "zh-Hant": "孜然地瓜塔可"
+    }
   },
   {
     "id": "panlio-8",
-    "title": "Sweet Milk Griddle Cakes",
-    "category": "Breakfast",
-    "prepMinutes": 8,
-    "cookMinutes": 15,
-    "servings": 6,
+    "title": "Crunchy Parmesan Cauliflower Pitas",
+    "category": "Lunch",
+    "prepMinutes": 12,
+    "cookMinutes": 16,
+    "servings": 2,
     "equipment": [
-      "stovetop"
-    ],
-    "allergenTags": [
-      "wheat",
-      "milk",
-      "eggs"
+      "air_fryer"
     ],
     "ingredients": [
-      "3 cups flour",
-      "1½ tablespoons baking powder",
-      "1 teaspoon salt",
-      "¼ cup sugar",
-      "2 cups milk",
-      "1 egg",
-      "2 tablespoons melted butter"
+      "400 g cauliflower",
+      "2 tbsp olive oil",
+      "40 g parmesan",
+      "2 pita",
+      "½ cup greek yogurt",
+      "1 tbsp dill",
+      "1 lemon"
     ],
     "directions": [
-      "Heat a griddle over medium heat. Sift flour, baking powder, salt and sugar into a wide bowl.",
-      "Whisk egg with milk. Stir into the dry mixture with melted butter just until no dry streaks remain.",
-      "Ladle quarter cups onto the nonstick griddle. Flip when bubbles leave open holes and cook until springy, about another minute."
+      "Toss small cauliflower florets with oil and finely grated parmesan. Air-fry at 190°C for 14–16 minutes, turning once, until crisp at the tips.",
+      "Mix yogurt with chopped dill and a squeeze of lemon. Split the pitas and pack with sauce and hot florets."
     ],
-    "adaptedFrom": "Fannie Merritt Farmer, Sweet Milk Griddle-cakes · https://www.gutenberg.org/ebooks/65061"
+    "allergenTags": [
+      "milk",
+      "wheat"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Crunchy Parmesan Cauliflower Pitas",
+      "de": "Blumenkohl-Pita mit Parmesan",
+      "fr": "Pita au chou-fleur et parmesan",
+      "es": "Pita de coliflor y parmesano",
+      "it": "Pita con cavolfiore e parmigiano",
+      "pt-BR": "Pão sírio com couve-flor e parmesão",
+      "ja": "カリフラワーとチーズのピタ",
+      "ko": "콜리플라워 치즈 피타",
+      "zh-Hans": "奶酪花椰菜皮塔饼",
+      "zh-Hant": "起司花椰菜口袋餅"
+    }
   },
   {
     "id": "panlio-9",
-    "title": "Hot Tin Popovers",
+    "title": "Banana Peanut Oat Bowl",
     "category": "Breakfast",
-    "prepMinutes": 10,
-    "cookMinutes": 32,
-    "servings": 6,
+    "prepMinutes": 3,
+    "cookMinutes": 4,
+    "servings": 1,
     "equipment": [
-      "oven"
-    ],
-    "allergenTags": [
-      "wheat",
-      "milk",
-      "eggs"
+      "microwave"
     ],
     "ingredients": [
-      "1 cup flour",
-      "¼ teaspoon salt",
-      "⅞ cup milk",
-      "2 eggs",
-      "1 tablespoon melted butter"
+      "½ cup oats",
+      "1 cup water",
+      "1 banana",
+      "1 tbsp peanut butter",
+      "¼ tsp cinnamon"
     ],
     "directions": [
-      "Preheat a six-cup metal popover tin at 220°C. Whisk flour and salt with gradual additions of milk until smooth.",
-      "Beat in eggs and half the butter for 2 minutes. Brush the hot cups with remaining butter and divide the batter evenly.",
-      "Bake for 20 minutes without opening the door. Reduce to 180°C and bake 12 minutes more until crisp and deeply golden."
+      "Mash half the banana in a large microwave-safe bowl. Stir in oats, water and cinnamon.",
+      "Microwave on high for 2 minutes, stir and heat in 30-second bursts until thick. Rest for a minute and swirl in peanut butter. Slice the remaining banana over the top."
     ],
-    "adaptedFrom": "Fannie Merritt Farmer, Pop-overs · https://www.gutenberg.org/ebooks/65061"
+    "allergenTags": [
+      "peanuts"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Banana Peanut Oat Bowl",
+      "de": "Bananen-Erdnuss-Haferbrei",
+      "fr": "Avoine banane et cacahuètes",
+      "es": "Avena con plátano y cacahuetes",
+      "it": "Avena con banana e arachidi",
+      "pt-BR": "Aveia com banana e amendoim",
+      "ja": "バナナとピーナッツのオーツ",
+      "ko": "바나나 땅콩 오트밀",
+      "zh-Hans": "香蕉花生燕麦碗",
+      "zh-Hant": "香蕉花生燕麥碗"
+    }
   },
   {
     "id": "panlio-10",
-    "title": "Blueberry Breakfast Muffins",
-    "category": "Breakfast",
-    "prepMinutes": 12,
-    "cookMinutes": 22,
-    "servings": 12,
+    "title": "Black Bean Jacket Potato",
+    "category": "Quick 20-Min",
+    "prepMinutes": 4,
+    "cookMinutes": 12,
+    "servings": 1,
     "equipment": [
-      "oven"
-    ],
-    "allergenTags": [
-      "milk",
-      "eggs",
-      "wheat"
+      "microwave"
     ],
     "ingredients": [
-      "¼ cup butter",
-      "⅓ cup sugar",
-      "1 egg",
-      "2⅔ cups flour",
-      "4 teaspoons baking powder",
-      "½ teaspoon salt",
-      "1 cup milk",
-      "1 cup blueberries"
+      "300 g potatoes",
+      "½ cup black beans, canned",
+      "2 tbsp salsa",
+      "30 g cheddar",
+      "1 tbsp cilantro"
     ],
     "directions": [
-      "Heat oven to 190°C and line 12 muffin wells. Toss berries with a quarter cup of the flour. Whisk the remaining flour with baking powder and salt.",
-      "Beat butter and sugar until fluffy, then beat in the egg. Fold in the flour mixture alternately with milk. Add berries with the last fold.",
-      "Divide among liners and bake 20–24 minutes until a pick comes out free of wet batter."
+      "Scrub one large potato, pierce all over and microwave on a plate for 5 minutes. Turn and heat for another 3–5 minutes until soft inside.",
+      "Split the potato and fluff the center. Pile on drained beans, salsa and grated cheddar. Microwave until steaming and melted, about 2 minutes. Finish with cilantro."
     ],
-    "adaptedFrom": "Fannie Merritt Farmer, Berry Muffins II · https://www.gutenberg.org/ebooks/65061"
+    "allergenTags": [
+      "milk"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Black Bean Jacket Potato",
+      "de": "Kartoffel mit schwarzen Bohnen",
+      "fr": "Pomme de terre aux haricots noirs",
+      "es": "Patata rellena de frijoles negros",
+      "it": "Patata ripiena di fagioli neri",
+      "pt-BR": "Batata recheada com feijão preto",
+      "ja": "黒いんげん豆のベイクドポテト",
+      "ko": "검은콩 통감자",
+      "zh-Hans": "黑豆焗土豆",
+      "zh-Hant": "黑豆焗馬鈴薯"
+    }
   },
   {
     "id": "panlio-11",
-    "title": "Leftover Porridge Muffins",
+    "title": "Spinach Feta Breakfast Cup",
     "category": "Breakfast",
-    "prepMinutes": 10,
-    "cookMinutes": 20,
-    "servings": 10,
+    "prepMinutes": 5,
+    "cookMinutes": 4,
+    "servings": 1,
     "equipment": [
-      "oven"
-    ],
-    "allergenTags": [
-      "wheat",
-      "milk",
-      "eggs"
+      "microwave"
     ],
     "ingredients": [
-      "1 cup cooked oatmeal",
-      "1½ cups flour",
-      "2 tablespoons sugar",
-      "4 teaspoons baking powder",
-      "½ teaspoon salt",
-      "½ cup milk",
-      "1 egg",
-      "2 tablespoons melted butter"
+      "2 eggs",
+      "30 g spinach",
+      "25 g feta",
+      "1 tbsp milk",
+      "1 pinch pepper"
     ],
     "directions": [
-      "Heat oven to 200°C. Loosen cold cooked oatmeal with milk, beating out any large clumps. Add egg and melted butter.",
-      "Combine flour, sugar, baking powder and salt. Fold wet into dry, stopping as soon as the flour disappears.",
-      "Scoop into 10 lined muffin wells. Bake 18–22 minutes until tops spring back when pressed."
+      "Chop spinach and microwave in a wide microwave-safe bowl for 30 seconds. Drain any liquid and beat in eggs, milk, pepper and crumbled feta.",
+      "Cover loosely and cook in 30-second bursts, stirring each time until set throughout and 71°C. Rest covered for 2 minutes before eating."
     ],
-    "adaptedFrom": "Fannie Merritt Farmer, Oatmeal Muffins · https://www.gutenberg.org/ebooks/65061"
+    "allergenTags": [
+      "eggs",
+      "milk"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Spinach Feta Breakfast Cup",
+      "de": "Spinat-Feta-Frühstücksbecher",
+      "fr": "Œufs en tasse aux épinards et à la feta",
+      "es": "Huevos con espinacas y feta",
+      "it": "Uova in tazza con spinaci e feta",
+      "pt-BR": "Ovos na caneca com espinafre e feta",
+      "ja": "ほうれん草とフェタの卵カップ",
+      "ko": "시금치 페타 달걀컵",
+      "zh-Hans": "菠菜菲达奶酪蛋杯",
+      "zh-Hant": "菠菜菲達起司蛋杯"
+    }
   },
   {
     "id": "panlio-12",
-    "title": "Cream Scone Squares",
-    "category": "Breakfast",
-    "prepMinutes": 15,
-    "cookMinutes": 15,
-    "servings": 8,
+    "title": "Smoky Chipotle Chicken Filling",
+    "category": "Batch Prep",
+    "prepMinutes": 10,
+    "cookMinutes": 255,
+    "servings": 6,
     "equipment": [
-      "oven"
-    ],
-    "allergenTags": [
-      "wheat",
-      "milk",
-      "eggs"
+      "slow_cooker",
+      "one_pot"
     ],
     "ingredients": [
-      "2 cups flour",
-      "4 teaspoons baking powder",
-      "2 teaspoons sugar",
-      "½ teaspoon salt",
-      "4 tablespoons butter",
-      "2 eggs",
-      "⅓ cup cream"
+      "900 g boneless chicken thighs",
+      "1 onion",
+      "2 tbsp chipotles",
+      "1 cup salsa",
+      "1 tsp cumin",
+      "1 lime",
+      "½ cup cilantro"
     ],
     "directions": [
-      "Set oven to 215°C. Sift flour, baking powder, sugar and salt. Rub in cold diced butter until crumbly.",
-      "Beat eggs and cream, reserving a spoonful for glazing. Mix into the crumbs with a fork to form a soft dough.",
-      "Pat 2 cm thick, cut into eight squares and brush with the reserved glaze. Bake on parchment about 15 minutes until golden."
+      "Slice onion and spread over the cooker base. Nestle chicken on top and cover with salsa, minced chipotles and cumin.",
+      "Cook covered on high for about 4 hours, until tender and at least 74°C inside. Shred with two forks. Stir back through the juices with lime and chopped cilantro."
     ],
-    "adaptedFrom": "Fannie Merritt Farmer, Cream Scones · https://www.gutenberg.org/ebooks/65061"
+    "allergenTags": [],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Smoky Chipotle Chicken Filling",
+      "de": "Chipotle-Hähnchenfüllung",
+      "fr": "Effiloché de poulet au chipotle",
+      "es": "Relleno de pollo al chipotle",
+      "it": "Ripieno di pollo al chipotle",
+      "pt-BR": "Recheio de frango com chipotle",
+      "ja": "チポトレ風味のほぐし鶏",
+      "ko": "치폴레 닭고기 속재료",
+      "zh-Hans": "烟熏辣椒鸡肉馅",
+      "zh-Hant": "煙燻辣椒雞肉餡"
+    }
   },
   {
     "id": "panlio-13",
-    "title": "Clove-Scented Tomato Macaroni",
+    "title": "Golden Coconut Lentils",
+    "category": "Budget Staples",
+    "prepMinutes": 10,
+    "cookMinutes": 240,
+    "servings": 6,
+    "equipment": [
+      "slow_cooker",
+      "one_pot"
+    ],
+    "ingredients": [
+      "2 cups red lentils",
+      "4 cups vegetable broth",
+      "1 can coconut milk",
+      "1 tbsp curry powder",
+      "2 tsp ginger",
+      "2 carrots",
+      "1 lime"
+    ],
+    "directions": [
+      "Rinse lentils until the water runs clear. Add to the slow cooker with broth, coconut milk, curry powder, grated ginger and diced carrots.",
+      "Cook on high for 3–4 hours, until the carrots yield to a fork. Whisk a ladleful smooth and stir back in. Add lime juice just before serving."
+    ],
+    "allergenTags": [],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Golden Coconut Lentils",
+      "de": "Goldenes Kokos-Linsen-Curry",
+      "fr": "Lentilles dorées au lait de coco",
+      "es": "Lentejas doradas con coco",
+      "it": "Lenticchie dorate al cocco",
+      "pt-BR": "Lentilhas douradas com coco",
+      "ja": "黄金のココナッツ豆カレー",
+      "ko": "코코넛 렌틸 카레",
+      "zh-Hans": "金黄椰香扁豆",
+      "zh-Hant": "金黃椰香扁豆"
+    }
+  },
+  {
+    "id": "panlio-14",
+    "title": "Rosemary Beef & Mushroom Ragù",
+    "category": "Batch Prep",
+    "prepMinutes": 15,
+    "cookMinutes": 480,
+    "servings": 6,
+    "equipment": [
+      "slow_cooker",
+      "one_pot"
+    ],
+    "ingredients": [
+      "900 g chuck roast",
+      "300 g mushrooms",
+      "1 onion",
+      "2 cans crushed tomatoes",
+      "2 sprigs rosemary",
+      "1 tsp salt",
+      "2 tbsp balsamic vinegar"
+    ],
+    "directions": [
+      "Cut beef into large cubes. Slice the mushrooms and onion and layer in the cooker. Add beef, tomatoes, rosemary and salt.",
+      "Cover and cook on low for about 8 hours, until the beef shreds easily and reaches at least 71°C. Remove stems, pull the meat apart and stir in vinegar to balance the rich sauce."
+    ],
+    "allergenTags": [],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Rosemary Beef & Mushroom Ragù",
+      "de": "Rinderragout mit Pilzen und Rosmarin",
+      "fr": "Ragoût de bœuf aux champignons et romarin",
+      "es": "Ragú de ternera con setas y romero",
+      "it": "Ragù di manzo con funghi e rosmarino",
+      "pt-BR": "Ragu de carne com cogumelos e alecrim",
+      "ja": "牛肉ときのこのローズマリー煮",
+      "ko": "로즈메리 소고기 버섯 라구",
+      "zh-Hans": "迷迭香蘑菇炖牛肉",
+      "zh-Hant": "迷迭香蘑菇燉牛肉"
+    }
+  },
+  {
+    "id": "panlio-15",
+    "title": "Ginger Chicken Congee",
+    "category": "Breakfast",
+    "prepMinutes": 10,
+    "cookMinutes": 50,
+    "servings": 4,
+    "equipment": [
+      "instant_pot",
+      "one_pot"
+    ],
+    "ingredients": [
+      "1 cup jasmine rice",
+      "7 cups chicken broth",
+      "300 g chicken breast",
+      "2 tbsp ginger",
+      "2 green onions",
+      "2 tsp sesame oil"
+    ],
+    "directions": [
+      "Rinse rice. Place in a large pressure cooker with broth, sliced ginger and chicken, keeping below the half-full line for grains.",
+      "Seal and pressure-cook on high for 20 minutes. Allow pressure to release naturally. Check chicken has reached 74°C, shred and stir into the rice to thicken. Finish with scallions and sesame oil."
+    ],
+    "allergenTags": [
+      "sesame"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Ginger Chicken Congee",
+      "de": "Reisbrei mit Ingwer und Huhn",
+      "fr": "Congee au poulet et gingembre",
+      "es": "Congee de pollo y jengibre",
+      "it": "Congee di pollo e zenzero",
+      "pt-BR": "Canja de frango com gengibre",
+      "ja": "鶏としょうがの中華がゆ",
+      "ko": "생강 닭죽",
+      "zh-Hans": "姜丝鸡肉粥",
+      "zh-Hant": "薑絲雞肉粥"
+    }
+  },
+  {
+    "id": "panlio-16",
+    "title": "Lemon Pea Risotto",
+    "category": "Dinner",
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "servings": 4,
+    "equipment": [
+      "instant_pot",
+      "one_pot"
+    ],
+    "ingredients": [
+      "1½ cups arborio rice",
+      "3½ cups vegetable broth",
+      "1 shallot",
+      "1 tbsp butter",
+      "1 cup frozen peas",
+      "1 lemon",
+      "50 g parmesan"
+    ],
+    "directions": [
+      "Soften minced shallot in butter on sauté for 3 minutes. Stir in rice for 1 minute, pour in broth and scrape the base clear.",
+      "Pressure-cook on high for 6 minutes. Rest 5 minutes and vent carefully according to the cooker instructions. Stir in peas and simmer on sauté until piping hot. Finish with zest, grated parmesan and lemon juice."
+    ],
+    "allergenTags": [
+      "milk"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Lemon Pea Risotto",
+      "de": "Zitronenrisotto mit Erbsen",
+      "fr": "Risotto citron et petits pois",
+      "es": "Risotto de limón y guisantes",
+      "it": "Risotto al limone e piselli",
+      "pt-BR": "Risoto de limão e ervilha",
+      "ja": "レモンとグリーンピースのリゾット",
+      "ko": "레몬 완두콩 리소토",
+      "zh-Hans": "柠檬豌豆烩饭",
+      "zh-Hant": "檸檬豌豆燉飯"
+    }
+  },
+  {
+    "id": "panlio-17",
+    "title": "Coriander Carrot Quinoa",
+    "category": "Batch Prep",
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "servings": 4,
+    "equipment": [
+      "instant_pot",
+      "one_pot"
+    ],
+    "ingredients": [
+      "1½ cups quinoa",
+      "1½ cups vegetable broth",
+      "2 carrots",
+      "1 tsp coriander",
+      "1 can chickpeas",
+      "1 orange",
+      "2 tbsp olive oil"
+    ],
+    "directions": [
+      "Rinse quinoa thoroughly and drain. Combine with broth, grated carrots and ground coriander in the pressure cooker.",
+      "Seal and cook on high for 1 minute. Let pressure release naturally for 15 minutes before venting. Fluff with drained chickpeas, grated orange zest, orange segments and oil."
+    ],
+    "allergenTags": [],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Coriander Carrot Quinoa",
+      "de": "Karotten-Quinoa mit Koriander",
+      "fr": "Quinoa aux carottes et à la coriandre",
+      "es": "Quinoa con zanahoria y cilantro",
+      "it": "Quinoa con carote e coriandolo",
+      "pt-BR": "Quinoa com cenoura e coentro",
+      "ja": "にんじんとコリアンダーのキヌア",
+      "ko": "고수 당근 퀴노아",
+      "zh-Hans": "芫荽胡萝卜藜麦",
+      "zh-Hant": "芫荽紅蘿蔔藜麥"
+    }
+  },
+  {
+    "id": "panlio-18",
+    "title": "Mango Coconut Lassi",
+    "category": "Breakfast",
+    "prepMinutes": 5,
+    "cookMinutes": 0,
+    "servings": 2,
+    "equipment": [
+      "blender"
+    ],
+    "ingredients": [
+      "1 mango",
+      "1 cup greek yogurt",
+      "½ cup coconut milk",
+      "1 lime",
+      "¼ tsp cardamom"
+    ],
+    "directions": [
+      "Peel and cube the mango, reserving a few pieces for the glasses. Put the rest in the blender with yogurt and coconut milk.",
+      "Blend until velvety. Pulse in cardamom and a squeeze of lime. Pour over the reserved mango."
+    ],
+    "allergenTags": [
+      "milk"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Mango Coconut Lassi",
+      "de": "Mango-Kokos-Lassi",
+      "fr": "Lassi mangue et coco",
+      "es": "Lassi de mango y coco",
+      "it": "Lassi al mango e cocco",
+      "pt-BR": "Lassi de manga e coco",
+      "ja": "マンゴーココナッツラッシー",
+      "ko": "망고 코코넛 라씨",
+      "zh-Hans": "芒果椰香酸奶饮",
+      "zh-Hant": "芒果椰香優格飲"
+    }
+  },
+  {
+    "id": "panlio-19",
+    "title": "Cucumber White Bean Gazpacho",
     "category": "Lunch",
+    "prepMinutes": 12,
+    "cookMinutes": 0,
+    "servings": 2,
+    "equipment": [
+      "blender"
+    ],
+    "ingredients": [
+      "1 cucumber",
+      "1 can cannellini beans",
+      "1 cup cold water",
+      "2 tbsp olive oil",
+      "1 tbsp red wine vinegar",
+      "2 tbsp dill",
+      "½ tsp salt"
+    ],
+    "directions": [
+      "Dice a quarter of the cucumber for garnish. Roughly chop the rest and blend with rinsed beans, water, vinegar, salt and half the dill.",
+      "Stream in oil while blending until the soup looks glossy. Pour into chilled bowls and finish with diced cucumber and the remaining dill."
+    ],
+    "allergenTags": [],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Cucumber White Bean Gazpacho",
+      "de": "Gurken-Gazpacho mit weißen Bohnen",
+      "fr": "Gaspacho concombre et haricots blancs",
+      "es": "Gazpacho de pepino y alubias",
+      "it": "Gazpacho di cetrioli e cannellini",
+      "pt-BR": "Gaspacho de pepino e feijão branco",
+      "ja": "きゅうりと白いんげん豆の冷製スープ",
+      "ko": "오이 흰콩 가스파초",
+      "zh-Hans": "黄瓜白豆冷汤",
+      "zh-Hant": "小黃瓜白豆冷湯"
+    }
+  },
+  {
+    "id": "panlio-20",
+    "title": "Blueberry Almond Breakfast Shake",
+    "category": "Breakfast",
+    "prepMinutes": 5,
+    "cookMinutes": 0,
+    "servings": 2,
+    "equipment": [
+      "blender"
+    ],
+    "ingredients": [
+      "1 cup blueberries",
+      "1 banana",
+      "2 tbsp almond butter",
+      "1½ cups oat milk",
+      "½ cup rolled oats"
+    ],
+    "directions": [
+      "Blend the oats with oat milk for 30 seconds. Let stand for 2 minutes so the flakes soften.",
+      "Add blueberries, peeled banana and almond butter. Blend again until completely smooth and divide between two tall glasses."
+    ],
+    "allergenTags": [
+      "tree_nuts"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Blueberry Almond Breakfast Shake",
+      "de": "Heidelbeer-Mandel-Shake",
+      "fr": "Smoothie myrtilles et amandes",
+      "es": "Batido de arándanos y almendras",
+      "it": "Frullato di mirtilli e mandorle",
+      "pt-BR": "Vitamina de mirtilo e amêndoas",
+      "ja": "ブルーベリーとアーモンドのシェイク",
+      "ko": "블루베리 아몬드 셰이크",
+      "zh-Hans": "蓝莓杏仁奶昔",
+      "zh-Hant": "藍莓杏仁奶昔"
+    }
+  },
+  {
+    "id": "panlio-21",
+    "title": "Chili Lime Shrimp & Corn",
+    "category": "Quick 20-Min",
+    "prepMinutes": 8,
+    "cookMinutes": 12,
+    "servings": 2,
+    "equipment": [
+      "grill"
+    ],
+    "ingredients": [
+      "300 g shrimp",
+      "2 ears corn",
+      "1 lime",
+      "1 tbsp olive oil",
+      "½ tsp chili powder",
+      "¼ tsp salt",
+      "2 tbsp cilantro"
+    ],
+    "directions": [
+      "Heat a grill to medium-high. Brush husked corn with half the oil and grill for 10–12 minutes, turning until spotted gold.",
+      "Toss peeled shrimp with remaining oil, chili powder, salt and grated lime zest. Grill in a basket for the last 4–6 minutes, turning until pearly and opaque. Finish with lime juice and cilantro."
+    ],
+    "allergenTags": [
+      "shellfish"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Chili Lime Shrimp & Corn",
+      "de": "Chili-Limetten-Garnelen mit Mais",
+      "fr": "Crevettes piment et citron vert au maïs",
+      "es": "Gambas con chile, lima y maíz",
+      "it": "Gamberi al lime con peperoncino e mais",
+      "pt-BR": "Camarão com pimenta, limão e milho",
+      "ja": "えびとコーンのチリライム焼き",
+      "ko": "칠리 라임 새우와 옥수수",
+      "zh-Hans": "青柠辣虾配玉米",
+      "zh-Hant": "萊姆辣蝦佐玉米"
+    }
+  },
+  {
+    "id": "panlio-22",
+    "title": "Peach & Halloumi Flatbreads",
+    "category": "Lunch",
+    "prepMinutes": 8,
+    "cookMinutes": 9,
+    "servings": 2,
+    "equipment": [
+      "grill"
+    ],
+    "ingredients": [
+      "2 peaches",
+      "180 g halloumi",
+      "2 flatbread",
+      "2 tsp olive oil",
+      "40 g arugula",
+      "1 tbsp balsamic vinegar"
+    ],
+    "directions": [
+      "Halve and pit the peaches. Slice halloumi thickly and brush both with oil. Grill on medium-high for 2–3 minutes per side, until striped.",
+      "Warm flatbreads on the grill for a minute. Top with sliced peaches, golden halloumi and arugula. Drizzle with vinegar."
+    ],
+    "allergenTags": [
+      "milk",
+      "wheat"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Peach & Halloumi Flatbreads",
+      "de": "Fladenbrot mit Pfirsich und Halloumi",
+      "fr": "Pain plat pêche et halloumi",
+      "es": "Pan plano con melocotón y halloumi",
+      "it": "Focaccia con pesche e halloumi",
+      "pt-BR": "Pão com pêssego e halloumi",
+      "ja": "桃とハルーミの平焼きパン",
+      "ko": "복숭아 할루미 플랫브레드",
+      "zh-Hans": "蜜桃哈罗米薄饼",
+      "zh-Hant": "蜜桃哈洛米薄餅"
+    }
+  },
+  {
+    "id": "panlio-23",
+    "title": "Sesame Scallion Steak Lettuce Wraps",
+    "category": "Dinner",
+    "prepMinutes": 15,
+    "cookMinutes": 14,
+    "servings": 4,
+    "equipment": [
+      "grill"
+    ],
+    "ingredients": [
+      "500 g flank steak",
+      "2 tbsp soy sauce",
+      "1 tbsp sesame oil",
+      "2 tsp ginger",
+      "1 lettuce",
+      "3 green onions",
+      "1 lime"
+    ],
+    "directions": [
+      "Whisk soy, oil, grated ginger and lime juice. Set half aside in a clean bowl and rub the remainder over steak.",
+      "Grill over high heat for 5–7 minutes per side to 63°C in the center. Rest for at least 3 minutes. Slice thinly across the grain and serve in lettuce leaves with chopped scallions and reserved dressing."
+    ],
+    "allergenTags": [
+      "soy",
+      "wheat",
+      "sesame"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Sesame Scallion Steak Lettuce Wraps",
+      "de": "Salatwraps mit Sesamsteak",
+      "fr": "Bouchées de laitue au bœuf et sésame",
+      "es": "Rollitos de lechuga con ternera y sésamo",
+      "it": "Involtini di lattuga con manzo al sesamo",
+      "pt-BR": "Trouxinhas de alface com carne e gergelim",
+      "ja": "牛ステーキのごまねぎレタス包み",
+      "ko": "참깨 쪽파 스테이크 쌈",
+      "zh-Hans": "芝麻香葱牛排生菜卷",
+      "zh-Hant": "芝麻青蔥牛排生菜捲"
+    }
+  },
+  {
+    "id": "panlio-24",
+    "title": "Skillet Tomato Eggs",
+    "category": "Quick 20-Min",
     "prepMinutes": 5,
     "cookMinutes": 15,
     "servings": 2,
     "equipment": [
-      "stovetop"
-    ],
-    "allergenTags": [
-      "wheat",
-      "milk"
-    ],
-    "ingredients": [
-      "¾ cup macaroni",
-      "2 quarts boiling salted water",
-      "½ onion",
-      "2 whole cloves",
-      "1½ cups tomato sauce",
-      "½ cup grated cheese",
-      "2 tablespoons wine",
-      "½ tablespoon butter"
-    ],
-    "directions": [
-      "Stud the onion with the whole cloves. Add to boiling salted water with the butter and macaroni. Cook until just tender.",
-      "Discard the studded onion and drain. Warm tomato sauce with wine for 3 minutes, then toss through pasta. Fold in the cheese off heat."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, Macaroni à l’Italienne · https://www.gutenberg.org/ebooks/65061"
-  },
-  {
-    "id": "panlio-14",
-    "title": "Curried Eggs in Milk Sauce",
-    "category": "Lunch",
-    "prepMinutes": 5,
-    "cookMinutes": 10,
-    "servings": 2,
-    "equipment": [
-      "stovetop"
-    ],
-    "allergenTags": [
-      "eggs",
-      "milk",
-      "wheat"
-    ],
-    "ingredients": [
-      "3 hard-boiled eggs",
-      "2 tablespoons butter",
-      "2 tablespoons flour",
-      "¼ teaspoon salt",
-      "½ teaspoon curry powder",
-      "⅛ teaspoon pepper",
-      "1 cup hot milk"
-    ],
-    "directions": [
-      "Peel and quarter the hard-boiled eggs. Melt butter over medium heat and stir in flour, curry powder, salt and pepper for a minute.",
-      "Whisk in warm milk in stages. Simmer, stirring, until it coats a spoon. Lower the egg quarters into the sauce and heat through."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, Curried Eggs I · https://www.gutenberg.org/ebooks/65061"
-  },
-  {
-    "id": "panlio-15",
-    "title": "Mushroom Soup with White Wine",
-    "category": "Lunch",
-    "prepMinutes": 10,
-    "cookMinutes": 30,
-    "servings": 5,
-    "equipment": [
-      "stovetop"
-    ],
-    "allergenTags": [
-      "milk",
-      "wheat"
-    ],
-    "ingredients": [
-      "½ lb mushrooms",
-      "4 cups chicken broth",
-      "1 slice onion",
-      "¼ cup butter",
-      "¼ cup flour",
-      "1 cup cream",
-      "¼ tsp salt",
-      "⅛ tsp pepper",
-      "2 tablespoons white wine"
-    ],
-    "directions": [
-      "Finely chop mushrooms and simmer with broth and onion for 20 minutes. Press through a coarse sieve, retaining the liquid.",
-      "Cook butter and flour together until foamy. Whisk in mushroom broth a ladle at a time and simmer 5 minutes.",
-      "Stir in cream and wine. Warm gently, taste and adjust the salt and pepper."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, Cream of Mushroom Soup · https://www.gutenberg.org/ebooks/65061"
-  },
-  {
-    "id": "panlio-16",
-    "title": "Leek and Celery Potato Soup",
-    "category": "Lunch",
-    "prepMinutes": 15,
-    "cookMinutes": 40,
-    "servings": 5,
-    "equipment": [
-      "stovetop"
-    ],
-    "allergenTags": [
-      "milk",
-      "wheat"
-    ],
-    "ingredients": [
-      "1 bunch leeks",
-      "1 cup celery",
-      "2½ tablespoons butter",
-      "1 quart milk",
-      "2½ cups potatoes",
-      "2 tablespoons butter",
-      "2 tablespoons flour",
-      "¼ tsp salt",
-      "⅛ tsp pepper",
-      "1 pinch cayenne"
-    ],
-    "directions": [
-      "Split and rinse leeks thoroughly. Slice thinly with celery and sweat in 2½ tablespoons butter for 10 minutes.",
-      "Add milk and gently poach over low heat. Meanwhile simmer diced potatoes in water for 10 minutes, then drain.",
-      "In a second pot stir flour into the remaining melted butter. Gradually add the leek mixture and potatoes. Simmer until tender, then season with salt, pepper and cayenne."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, Leek and Potato Soup · https://www.gutenberg.org/ebooks/65061"
-  },
-  {
-    "id": "panlio-17",
-    "title": "Salt Pork Corn Chowder",
-    "category": "Lunch",
-    "prepMinutes": 15,
-    "cookMinutes": 30,
-    "servings": 6,
-    "equipment": [
-      "stovetop"
-    ],
-    "allergenTags": [
-      "milk",
-      "wheat"
-    ],
-    "ingredients": [
-      "1 can corn",
-      "4 cups potatoes, cut in ¼-inch slices",
-      "60 g salt pork",
-      "1 sliced onion",
-      "4 cups scalded milk",
-      "8 crackers",
-      "3 tablespoons butter",
-      "¼ tsp salt",
-      "⅛ tsp pepper",
-      "2 cups water"
-    ],
-    "directions": [
-      "Render diced pork until crisp, then soften sliced onion in the fat for 5 minutes.",
-      "Add thin potato slices and water. Cover and simmer until a knife slips through the potato, about 15 minutes.",
-      "Add drained corn and hot milk. Heat through gently and season. Float butter and broken crackers on top just before serving."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, Corn Chowder · https://www.gutenberg.org/ebooks/65061"
-  },
-  {
-    "id": "panlio-18",
-    "title": "Swiss Cream Eggs",
-    "category": "Lunch",
-    "prepMinutes": 5,
-    "cookMinutes": 10,
-    "servings": 2,
-    "equipment": [
-      "stovetop"
-    ],
-    "allergenTags": [
-      "eggs",
-      "milk"
+      "stovetop",
+      "one_pot"
     ],
     "ingredients": [
       "4 eggs",
-      "½ cup cream",
-      "1 tablespoon butter",
+      "1 can crushed tomatoes",
+      "1 tbsp olive oil",
+      "1 tsp cumin",
+      "½ tsp smoked paprika",
       "¼ tsp salt",
-      "⅛ tsp pepper",
-      "1 pinch cayenne",
-      "2 tablespoons grated cheese"
+      "2 tbsp parsley"
     ],
     "directions": [
-      "Melt butter in a small skillet and bring cream to a gentle simmer. Crack in the eggs one by one.",
-      "Season with salt, pepper and cayenne. As whites begin to set, sprinkle over cheese. Cover and cook gently until both whites and yolks are firm."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, Eggs à la Suisse · https://www.gutenberg.org/ebooks/65061"
-  },
-  {
-    "id": "panlio-19",
-    "title": "Soft Curd Scrambled Eggs",
-    "category": "Quick 20-Min",
-    "prepMinutes": 3,
-    "cookMinutes": 6,
-    "servings": 3,
-    "equipment": [
-      "stovetop"
+      "Warm cumin and paprika in oil over medium heat for 30 seconds. Add tomatoes and salt and bubble for 6 minutes until a spoon leaves a trail.",
+      "Make four hollows and crack an egg into each. Cover and cook gently for 6–8 minutes until both yolks and whites are firm. Shower with parsley."
     ],
     "allergenTags": [
-      "eggs",
-      "milk"
+      "eggs"
     ],
-    "ingredients": [
-      "5 eggs",
-      "½ cup milk",
-      "½ teaspoon salt",
-      "⅛ teaspoon pepper",
-      "2 tablespoons butter"
-    ],
-    "directions": [
-      "Whisk eggs with milk, salt and pepper until the whites disperse. Warm butter over medium-low heat until foamy.",
-      "Pour in the eggs. Draw a spatula across the base in slow sweeps, folding until set throughout at 71°C. Transfer immediately to warm plates."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, Scrambled Eggs · https://www.gutenberg.org/ebooks/65061"
-  },
-  {
-    "id": "panlio-20",
-    "title": "Folded French Omelets",
-    "category": "Quick 20-Min",
-    "prepMinutes": 4,
-    "cookMinutes": 6,
-    "servings": 2,
-    "equipment": [
-      "stovetop"
-    ],
-    "allergenTags": [
-      "eggs",
-      "milk"
-    ],
-    "ingredients": [
-      "4 eggs",
-      "4 tablespoons milk",
-      "½ teaspoon salt",
-      "½ teaspoon pepper",
-      "2 tablespoons butter"
-    ],
-    "directions": [
-      "Blend eggs with milk, salt and pepper. Heat half the butter in a small skillet until it just foams.",
-      "Pour in half the mixture and lift the edges so liquid runs underneath. When set throughout, fold in thirds and slide onto a plate. Repeat with remaining butter and eggs."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, French Omelet · https://www.gutenberg.org/ebooks/65061"
-  },
-  {
-    "id": "panlio-21",
-    "title": "Classic French Vinaigrette",
-    "category": "Quick 20-Min",
-    "prepMinutes": 5,
-    "cookMinutes": 0,
-    "servings": 4,
-    "equipment": [],
-    "allergenTags": [],
-    "ingredients": [
-      "½ teaspoon salt",
-      "¼ teaspoon pepper",
-      "2 tablespoons vinegar",
-      "4 tablespoons olive oil"
-    ],
-    "directions": [
-      "Dissolve the salt in vinegar in a small jar. Grind in the pepper.",
-      "Pour in the olive oil, seal tightly and shake until cloudy. Dress dry greens immediately or shake again before serving."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, French Dressing · https://www.gutenberg.org/ebooks/65061"
-  },
-  {
-    "id": "panlio-22",
-    "title": "Butter-Glazed Beets",
-    "category": "Quick 20-Min",
-    "prepMinutes": 4,
-    "cookMinutes": 6,
-    "servings": 4,
-    "equipment": [
-      "stovetop"
-    ],
-    "allergenTags": [
-      "milk"
-    ],
-    "ingredients": [
-      "4 cooked beets",
-      "3 tablespoons butter",
-      "1½ tablespoons sugar",
-      "½ teaspoon salt"
-    ],
-    "directions": [
-      "Peel the cooked beets and cut into 6 mm slices. Melt butter in a wide skillet.",
-      "Turn the slices in butter, scatter sugar and salt over the top and heat until the glaze clings to both sides."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, Sugared Beets · https://www.gutenberg.org/ebooks/65061"
-  },
-  {
-    "id": "panlio-23",
-    "title": "Parsley Lemon Table Butter",
-    "category": "Quick 20-Min",
-    "prepMinutes": 8,
-    "cookMinutes": 0,
-    "servings": 6,
-    "equipment": [],
-    "allergenTags": [
-      "milk"
-    ],
-    "ingredients": [
-      "¼ cup butter",
-      "½ teaspoon salt",
-      "⅛ teaspoon pepper",
-      "½ tablespoon finely chopped parsley",
-      "¾ tablespoon lemon juice"
-    ],
-    "directions": [
-      "Mash softened butter against the side of a bowl until smooth. Work in salt, pepper and finely minced parsley.",
-      "Beat in lemon juice a few drops at a time to avoid separating. Spoon over hot vegetables or chill in a parchment roll."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, Maître d’Hôtel Butter · https://www.gutenberg.org/ebooks/65061"
-  },
-  {
-    "id": "panlio-24",
-    "title": "Frothy Breakfast Cocoa",
-    "category": "Quick 20-Min",
-    "prepMinutes": 3,
-    "cookMinutes": 7,
-    "servings": 4,
-    "equipment": [
-      "stovetop"
-    ],
-    "allergenTags": [
-      "milk"
-    ],
-    "ingredients": [
-      "1½ tablespoons cocoa powder",
-      "2 tablespoons sugar",
-      "2 cups boiling water",
-      "2 cups milk",
-      "1 pinch salt"
-    ],
-    "directions": [
-      "Heat milk just until steaming. Whisk cocoa, sugar and salt with half a cup of the boiling water to a smooth paste.",
-      "Whisk in remaining water and boil for one minute. Add hot milk off the heat and whisk briskly for two minutes to foam."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, Breakfast Cocoa · https://www.gutenberg.org/ebooks/65061"
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Skillet Tomato Eggs",
+      "de": "Eier in Tomatensauce",
+      "fr": "Œufs à la tomate",
+      "es": "Huevos con tomate",
+      "it": "Uova al pomodoro",
+      "pt-BR": "Ovos com tomate",
+      "ja": "トマトの落とし卵",
+      "ko": "토마토 달걀 팬구이",
+      "zh-Hans": "番茄煎蛋锅",
+      "zh-Hant": "番茄煎蛋鍋"
+    }
   },
   {
     "id": "panlio-25",
-    "title": "Tomato Stock Pilaf",
-    "category": "Budget Staples",
-    "prepMinutes": 5,
-    "cookMinutes": 25,
+    "title": "Brown Butter Mushroom Orzo",
+    "category": "Dinner",
+    "prepMinutes": 8,
+    "cookMinutes": 20,
+    "servings": 3,
+    "equipment": [
+      "stovetop",
+      "one_pot"
+    ],
+    "ingredients": [
+      "250 g mushrooms",
+      "2 tbsp butter",
+      "1 cup orzo",
+      "2½ cups vegetable broth",
+      "2 sprigs thyme",
+      "1 lemon"
+    ],
+    "directions": [
+      "Slice mushrooms. Heat butter in a wide pan until nutty, then brown mushrooms over medium-high heat for 6 minutes.",
+      "Stir in orzo and stripped thyme leaves. Add broth and simmer uncovered for 10–12 minutes, stirring often until creamy and tender. Grate lemon zest over the top."
+    ],
+    "allergenTags": [
+      "milk",
+      "wheat"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Brown Butter Mushroom Orzo",
+      "de": "Pilz-Orzo mit brauner Butter",
+      "fr": "Orzo aux champignons et beurre noisette",
+      "es": "Orzo con setas y mantequilla tostada",
+      "it": "Risoni con funghi e burro nocciola",
+      "pt-BR": "Orzo com cogumelos e manteiga dourada",
+      "ja": "焦がしバターときのこのオルゾ",
+      "ko": "갈색 버터 버섯 오르조",
+      "zh-Hans": "焦香黄油蘑菇米粒面",
+      "zh-Hant": "焦化奶油蘑菇米粒麵"
+    }
+  },
+  {
+    "id": "panlio-26",
+    "title": "Peanut Cucumber Rice Noodles",
+    "category": "Quick 20-Min",
+    "prepMinutes": 10,
+    "cookMinutes": 6,
     "servings": 2,
     "equipment": [
       "stovetop"
     ],
-    "allergenTags": [
-      "milk"
-    ],
     "ingredients": [
-      "½ cup washed rice",
-      "¾ cup tomatoes, stewed and strained",
-      "1 cup beef stock, highly seasoned",
-      "3 tablespoons butter"
+      "160 g rice noodles",
+      "1 cucumber",
+      "3 tbsp peanut butter",
+      "1 lime",
+      "1 tbsp soy sauce",
+      "1 tsp chili oil",
+      "2 tbsp peanuts"
     ],
     "directions": [
-      "Bring strained stewed tomatoes and beef stock to a simmer in a heavy saucepan. Stir in rinsed rice.",
-      "Cover and cook on low until tender, 20–25 minutes. Fluff with a fork, working in the butter. Leave uncovered for a minute to release steam."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, Turkish Pilaf II · https://www.gutenberg.org/ebooks/65061"
-  },
-  {
-    "id": "panlio-26",
-    "title": "Split Pea and Salt Pork Soup",
-    "category": "Budget Staples",
-    "prepMinutes": 10,
-    "cookMinutes": 180,
-    "servings": 8,
-    "equipment": [
-      "stovetop"
+      "Cook the noodles in boiling water according to the packet. Save a little hot water and rinse the noodles cold.",
+      "Whisk peanut butter with lime juice, soy sauce, chili oil and a spoonful of hot water until pourable. Toss with noodles and ribbons of cucumber. Scatter with crushed peanuts."
     ],
     "allergenTags": [
-      "milk",
+      "peanuts",
+      "soy",
       "wheat"
     ],
-    "ingredients": [
-      "1 cup dried split peas",
-      "2½ quarts cold water",
-      "1 pint milk",
-      "½ onion",
-      "3 tablespoons butter",
-      "2 tablespoons flour",
-      "1½ teaspoons salt",
-      "⅛ teaspoon pepper",
-      "100 g salt pork"
-    ],
-    "directions": [
-      "Rinse the peas. Combine with water, diced pork and onion. Simmer gently until the peas collapse, about 3 hours, stirring more frequently near the end.",
-      "Mash to a coarse purée. In a small pan stir flour into melted butter and cook 2 minutes. Whisk in milk gradually.",
-      "Add the milk mixture to the peas. Simmer until thickened and season after tasting the broth."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, Split Pea Soup · https://www.gutenberg.org/ebooks/65061"
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Peanut Cucumber Rice Noodles",
+      "de": "Reisnudeln mit Gurke und Erdnüssen",
+      "fr": "Nouilles de riz au concombre et cacahuètes",
+      "es": "Fideos de arroz con pepino y cacahuetes",
+      "it": "Spaghetti di riso con cetrioli e arachidi",
+      "pt-BR": "Macarrão de arroz com pepino e amendoim",
+      "ja": "きゅうりとピーナッツの米麺",
+      "ko": "땅콩 오이 쌀국수",
+      "zh-Hans": "花生黄瓜拌米粉",
+      "zh-Hant": "花生小黃瓜拌米粉"
+    }
   },
   {
     "id": "panlio-27",
-    "title": "Parsley Potato Soup",
-    "category": "Budget Staples",
+    "title": "Sheet Pan Harissa Chicken & Carrots",
+    "category": "Dinner",
     "prepMinutes": 10,
-    "cookMinutes": 25,
+    "cookMinutes": 35,
     "servings": 4,
     "equipment": [
-      "stovetop"
-    ],
-    "allergenTags": [
-      "milk",
-      "wheat"
+      "oven"
     ],
     "ingredients": [
-      "3 potatoes",
-      "1 quart milk",
-      "2 slices onion",
-      "3 tablespoons butter",
-      "2 tablespoons flour",
-      "1½ teaspoons salt",
-      "¼ teaspoon celery salt",
-      "⅛ teaspoon pepper",
-      "1 pinch cayenne",
-      "1 teaspoon chopped parsley"
+      "750 g boneless chicken thighs",
+      "500 g carrots",
+      "2 tbsp harissa",
+      "1 tbsp olive oil",
+      "1 orange",
+      "½ tsp salt"
     ],
     "directions": [
-      "Simmer peeled potato chunks in water until soft. Drain and push through a ricer. Warm the milk with onion and discard the onion.",
-      "Cook flour in half the butter for 2 minutes with salt, celery salt, pepper and cayenne. Whisk in the warm milk.",
-      "Stir in potatoes and simmer for 2 minutes. Finish with remaining butter and chopped parsley."
+      "Heat oven to 210°C. Cut carrots into slender batons. Toss them with half the oil and salt and arrange around the edge of a sheet pan.",
+      "Mix orange zest with harissa and the remaining oil and salt. Coat chicken and lay in the center. Roast for 30–35 minutes to 74°C inside. Squeeze orange over the pan."
     ],
-    "adaptedFrom": "Fannie Merritt Farmer, Potato Soup · https://www.gutenberg.org/ebooks/65061"
+    "allergenTags": [],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Sheet Pan Harissa Chicken & Carrots",
+      "de": "Harissa-Hähnchen mit Karotten",
+      "fr": "Poulet rôti à la harissa et aux carottes",
+      "es": "Pollo con harissa y zanahorias",
+      "it": "Pollo con harissa e carote",
+      "pt-BR": "Frango com harissa e cenouras",
+      "ja": "ハリッサチキンとにんじんのロースト",
+      "ko": "하리사 치킨과 당근 구이",
+      "zh-Hans": "辣酱烤鸡配胡萝卜",
+      "zh-Hant": "辣醬烤雞佐紅蘿蔔"
+    }
   },
   {
     "id": "panlio-28",
-    "title": "Spiced Tomato Soup",
-    "category": "Budget Staples",
-    "prepMinutes": 8,
-    "cookMinutes": 28,
-    "servings": 4,
-    "equipment": [
-      "stovetop"
-    ],
-    "allergenTags": [
-      "milk",
-      "wheat"
-    ],
-    "ingredients": [
-      "1 can tomatoes",
-      "1 pint water",
-      "12 peppercorns",
-      "1 bay leaf",
-      "4 whole cloves",
-      "2 teaspoons sugar",
-      "1 teaspoon salt",
-      "⅛ teaspoon baking soda",
-      "2 tablespoons butter",
-      "3 tablespoons flour",
-      "1 slice onion"
-    ],
-    "directions": [
-      "Simmer tomatoes, water, peppercorns, bay, cloves, onion and sugar for 20 minutes. Pass through a sieve.",
-      "Stir in salt and soda in a deep pot, allowing the foam to subside. Cook butter and flour together until pale gold.",
-      "Whisk in the strained tomatoes a little at a time and simmer until smooth, about 5 minutes."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, Tomato Soup · https://www.gutenberg.org/ebooks/65061"
-  },
-  {
-    "id": "panlio-29",
-    "title": "Crisp Corn Fritters",
-    "category": "Budget Staples",
+    "title": "Cheddar Broccoli Egg Squares",
+    "category": "Batch Prep",
     "prepMinutes": 10,
-    "cookMinutes": 12,
-    "servings": 4,
-    "equipment": [
-      "stovetop"
-    ],
-    "allergenTags": [
-      "wheat",
-      "eggs"
-    ],
-    "ingredients": [
-      "1 can corn",
-      "1 cup flour",
-      "1 teaspoon baking powder",
-      "2 teaspoons salt",
-      "¼ teaspoon paprika",
-      "2 eggs",
-      "¼ cup vegetable oil"
-    ],
-    "directions": [
-      "Drain and coarsely chop the corn, keeping a little liquid. Toss with flour, baking powder, salt and paprika.",
-      "Separate eggs. Beat yolks into the corn, loosening with reserved liquid as needed. Whip whites to firm peaks and fold through.",
-      "Shallow-fry small flattened spoonfuls in hot oil about 3 minutes per side until crisp and cooked through. Drain on a rack."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, Corn Fritters · https://www.gutenberg.org/ebooks/65061"
-  },
-  {
-    "id": "panlio-30",
-    "title": "Slow Baked Lemon Rice Pudding",
-    "category": "Budget Staples",
-    "prepMinutes": 10,
-    "cookMinutes": 180,
+    "cookMinutes": 25,
     "servings": 6,
     "equipment": [
       "oven"
     ],
-    "allergenTags": [
-      "milk"
-    ],
     "ingredients": [
-      "4 cups milk",
-      "⅓ cup rice",
-      "½ teaspoon salt",
-      "⅓ cup sugar",
-      "½ lemon, zest only"
+      "8 eggs",
+      "200 g broccoli",
+      "100 g cheddar",
+      "½ cup milk",
+      "1 tsp olive oil",
+      "¼ tsp pepper"
     ],
     "directions": [
-      "Heat oven to 140°C. Rinse rice and combine with milk, salt, sugar and finely grated lemon zest in a deep baking dish.",
-      "Bake for about 3 hours. Stir every 20 minutes for the first hour to distribute the rice, then leave the golden skin intact. Remove when creamy and tender."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, Rice Pudding · https://www.gutenberg.org/ebooks/65061"
-  },
-  {
-    "id": "panlio-31",
-    "title": "Flaky Baking Powder Biscuits",
-    "category": "Batch Prep",
-    "prepMinutes": 12,
-    "cookMinutes": 14,
-    "servings": 10,
-    "equipment": [
-      "oven"
-    ],
-    "allergenTags": [
-      "wheat",
-      "milk"
-    ],
-    "ingredients": [
-      "2 cups flour",
-      "4 teaspoons baking powder",
-      "1 teaspoon salt",
-      "1 tablespoon lard",
-      "6 tbsp milk",
-      "6 tbsp water",
-      "1 tablespoon butter"
-    ],
-    "directions": [
-      "Heat oven to 220°C. Sift flour with salt and baking powder twice. Pinch in cold butter and lard until pea-sized.",
-      "Stir milk and water together and add gradually until a soft dough forms. Pat 1.5 cm thick and cut straight down with a round cutter.",
-      "Set on parchment and bake 12–15 minutes until risen and golden at the edges."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, Baking Powder Biscuit I · https://www.gutenberg.org/ebooks/65061"
-  },
-  {
-    "id": "panlio-32",
-    "title": "Golden Cornbread Squares",
-    "category": "Batch Prep",
-    "prepMinutes": 8,
-    "cookMinutes": 20,
-    "servings": 9,
-    "equipment": [
-      "oven"
-    ],
-    "allergenTags": [
-      "wheat",
-      "milk",
-      "eggs"
-    ],
-    "ingredients": [
-      "¾ cup corn meal",
-      "1¼ cups flour",
-      "¼ cup sugar",
-      "5 teaspoons baking powder",
-      "½ teaspoon salt",
-      "1 cup milk",
-      "1 egg",
-      "2 tablespoons melted butter"
-    ],
-    "directions": [
-      "Heat oven to 210°C and line a shallow 20 cm square pan. Whisk cornmeal, flour, sugar, baking powder and salt.",
-      "Beat milk, egg and melted butter together. Fold into dry ingredients, spread in pan and bake for 20 minutes until the middle springs back. Cool before slicing."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, Golden Corn Cake · https://www.gutenberg.org/ebooks/65061"
-  },
-  {
-    "id": "panlio-33",
-    "title": "Buttered Tomato Sauce",
-    "category": "Batch Prep",
-    "prepMinutes": 5,
-    "cookMinutes": 22,
-    "servings": 4,
-    "equipment": [
-      "stovetop"
-    ],
-    "allergenTags": [
-      "milk",
-      "wheat"
-    ],
-    "ingredients": [
-      "1¾ cups tomatoes",
-      "1 slice onion",
-      "3 tablespoons butter",
-      "3 tablespoons flour",
-      "¼ teaspoon salt",
-      "⅛ teaspoon pepper"
-    ],
-    "directions": [
-      "Simmer chopped tomatoes with onion for 15 minutes and press through a sieve.",
-      "Cook flour in butter with salt and pepper until nut brown. Whisk in tomato purée in three additions. Simmer until velvety, stirring along the bottom."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, Tomato Sauce I (without Stock) · https://www.gutenberg.org/ebooks/65061"
-  },
-  {
-    "id": "panlio-34",
-    "title": "Turnip and Root Vegetable Soup",
-    "category": "Batch Prep",
-    "prepMinutes": 15,
-    "cookMinutes": 72,
-    "servings": 4,
-    "equipment": [
-      "stovetop"
-    ],
-    "allergenTags": [
-      "milk"
-    ],
-    "ingredients": [
-      "⅓ cup carrot",
-      "⅓ cup turnip",
-      "½ cup celery",
-      "1½ cups potato",
-      "½ onion",
-      "1 quart water",
-      "5 tablespoons butter",
-      "½ tablespoon finely chopped parsley",
-      "¼ tsp salt",
-      "⅛ tsp pepper"
-    ],
-    "directions": [
-      "Dice vegetables evenly. Sweat everything except potatoes in 4 tablespoons butter for 10 minutes. Add potatoes, cover and cook 2 minutes.",
-      "Add water and simmer for an hour until the roots crush easily. Mash some against the pan to thicken. Season and stir in the last butter and parsley."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, Vegetable Soup · https://www.gutenberg.org/ebooks/65061"
-  },
-  {
-    "id": "panlio-35",
-    "title": "Rolled Oat Tea Biscuits",
-    "category": "Batch Prep",
-    "prepMinutes": 15,
-    "cookMinutes": 12,
-    "servings": 12,
-    "equipment": [
-      "oven"
+      "Heat oven to 185°C. Oil a 20 cm square baking dish. Chop broccoli very finely and grate cheddar into the dish.",
+      "Whisk eggs with milk and pepper. Pour evenly over the broccoli. Bake 22–25 minutes until firm and 74°C in the middle. Rest 5 minutes before cutting."
     ],
     "allergenTags": [
       "eggs",
-      "milk",
-      "wheat"
+      "milk"
     ],
-    "ingredients": [
-      "1 egg",
-      "¼ cup sugar",
-      "¼ cup thin cream",
-      "¼ cup milk",
-      "½ cup fine oatmeal",
-      "2 cups flour",
-      "2 teaspoons baking powder",
-      "1 teaspoon salt"
-    ],
-    "directions": [
-      "Heat oven to 180°C. Whisk egg until foamy, then beat in sugar, cream and milk.",
-      "Stir in finely ground oats, flour, baking powder and salt. Roll on a floured board to 5 mm and stamp into rounds.",
-      "Bake on lined trays until edges turn straw gold, 10–12 minutes. Cool on a wire rack for crisp edges."
-    ],
-    "adaptedFrom": "Fannie Merritt Farmer, Oatmeal Cookies · https://www.gutenberg.org/ebooks/65061"
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Cheddar Broccoli Egg Squares",
+      "de": "Brokkoli-Eier-Schnitten mit Cheddar",
+      "fr": "Carrés aux œufs, brocoli et cheddar",
+      "es": "Cuadrados de huevo con brócoli y cheddar",
+      "it": "Quadretti di frittata con broccoli e cheddar",
+      "pt-BR": "Quadrados de ovos com brócolis e cheddar",
+      "ja": "ブロッコリーとチェダーの卵焼き",
+      "ko": "브로콜리 체더 달걀 구이",
+      "zh-Hans": "西兰花切达蛋方",
+      "zh-Hant": "青花菜切達蛋方"
+    }
   },
   {
-    "id": "panlio-36",
-    "title": "Vanilla Bread Custard",
-    "category": "Batch Prep",
-    "prepMinutes": 20,
-    "cookMinutes": 60,
-    "servings": 8,
+    "id": "panlio-29",
+    "title": "Cinnamon Apple Tray Pancake",
+    "category": "Breakfast",
+    "prepMinutes": 10,
+    "cookMinutes": 20,
+    "servings": 4,
     "equipment": [
-      "oven",
-      "stovetop"
+      "oven"
+    ],
+    "ingredients": [
+      "1 cup flour",
+      "1 cup milk",
+      "3 eggs",
+      "1 apple",
+      "2 tbsp butter",
+      "1 tsp cinnamon",
+      "2 tbsp maple syrup"
+    ],
+    "directions": [
+      "Heat oven to 220°C with a 25 cm ovenproof skillet inside. Whisk flour, milk, eggs and cinnamon smooth. Slice the apple paper-thin.",
+      "Carefully melt butter in the hot skillet, pour in batter and fan apple slices on top. Bake 18–20 minutes until puffed and set at 71°C or above. Serve with maple syrup."
     ],
     "allergenTags": [
       "wheat",
       "milk",
       "eggs"
     ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Cinnamon Apple Tray Pancake",
+      "de": "Apfel-Zimt-Ofenpfannkuchen",
+      "fr": "Crêpe au four pomme et cannelle",
+      "es": "Tortita al horno de manzana y canela",
+      "it": "Pancake al forno con mele e cannella",
+      "pt-BR": "Panqueca de forno com maçã e canela",
+      "ja": "りんごとシナモンのパンケーキ",
+      "ko": "시나몬 사과 팬케이크",
+      "zh-Hans": "肉桂苹果烤松饼",
+      "zh-Hant": "肉桂蘋果烤鬆餅"
+    }
+  },
+  {
+    "id": "panlio-30",
+    "title": "Crisp Chickpea Tahini Toasts",
+    "category": "Lunch",
+    "prepMinutes": 8,
+    "cookMinutes": 10,
+    "servings": 2,
+    "equipment": [
+      "oven"
+    ],
     "ingredients": [
-      "2 cups bread crumbs",
-      "1 quart scalded milk",
-      "⅓ cup sugar",
-      "¼ cup melted butter",
-      "2 eggs",
-      "½ teaspoon salt",
-      "1 teaspoon vanilla"
+      "1 can chickpeas",
+      "4 slices sourdough",
+      "2 tbsp tahini",
+      "1 lemon",
+      "1 tsp cumin",
+      "1 tbsp olive oil",
+      "¼ tsp salt"
     ],
     "directions": [
-      "Heat milk just to steaming, pour over soft crumbs and leave until lukewarm. Set oven to 160°C.",
-      "Whisk sugar, melted butter, eggs, salt and vanilla into the softened crumbs. Pour into a shallow baking dish.",
-      "Bake about an hour until set at 71°C in the middle. Rest for 10 minutes before spooning into bowls."
+      "Heat oven to 215°C. Mash drained chickpeas with tahini, cumin, salt and enough lemon juice to bind, leaving some beans whole.",
+      "Spread on bread and roughen the tops with a fork. Drizzle with oil and bake on a tray for 10 minutes until crisp at the edges."
     ],
-    "adaptedFrom": "Fannie Merritt Farmer, Bread Pudding · https://www.gutenberg.org/ebooks/65061"
+    "allergenTags": [
+      "wheat",
+      "sesame"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Crisp Chickpea Tahini Toasts",
+      "de": "Kichererbsen-Tahin-Toast",
+      "fr": "Tartines aux pois chiches et tahini",
+      "es": "Tostadas de garbanzos y tahini",
+      "it": "Crostini con ceci e tahina",
+      "pt-BR": "Torradas com grão-de-bico e tahine",
+      "ja": "ひよこ豆と練りごまのトースト",
+      "ko": "병아리콩 타히니 토스트",
+      "zh-Hans": "鹰嘴豆芝麻酱吐司",
+      "zh-Hant": "鷹嘴豆芝麻醬吐司"
+    }
+  },
+  {
+    "id": "panlio-31",
+    "title": "Garlic Sesame Edamame Rice",
+    "category": "Quick 20-Min",
+    "prepMinutes": 5,
+    "cookMinutes": 10,
+    "servings": 2,
+    "equipment": [
+      "stovetop",
+      "one_pot"
+    ],
+    "ingredients": [
+      "2 cups rice, cooked",
+      "1 cup edamame",
+      "2 cloves garlic",
+      "1 tbsp sesame oil",
+      "1 tbsp tamari",
+      "1 tbsp sesame seeds",
+      "2 green onions"
+    ],
+    "directions": [
+      "Cook shelled edamame in a covered skillet with a splash of water according to the packet. Uncover and evaporate remaining moisture.",
+      "Add oil and minced garlic. Stir in rice and tamari, pressing against the hot pan until sizzling and heated to 74°C. Finish with sliced scallions and sesame seeds."
+    ],
+    "allergenTags": [
+      "soy",
+      "sesame"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Garlic Sesame Edamame Rice",
+      "de": "Sesamreis mit Knoblauch und Edamame",
+      "fr": "Riz à l’ail, sésame et edamame",
+      "es": "Arroz con ajo, sésamo y edamame",
+      "it": "Riso con aglio, sesamo ed edamame",
+      "pt-BR": "Arroz com alho, gergelim e edamame",
+      "ja": "枝豆とごまのガーリックライス",
+      "ko": "마늘 참깨 풋콩밥",
+      "zh-Hans": "蒜香芝麻毛豆饭",
+      "zh-Hant": "蒜香芝麻毛豆飯"
+    }
+  },
+  {
+    "id": "panlio-32",
+    "title": "Sweet Corn Polenta with Basil",
+    "category": "Budget Staples",
+    "prepMinutes": 5,
+    "cookMinutes": 25,
+    "servings": 4,
+    "equipment": [
+      "stovetop",
+      "one_pot"
+    ],
+    "ingredients": [
+      "1 cup polenta",
+      "4 cups vegetable broth",
+      "1 cup frozen corn",
+      "40 g parmesan",
+      "10 g basil",
+      "1 tbsp butter"
+    ],
+    "directions": [
+      "Bring broth to a simmer. Whisk in fine polenta in a thin stream, reduce heat and stir often for about 18 minutes.",
+      "Fold in corn and cook for 7 more minutes until hot and the grains are soft. Stir in butter and grated parmesan off the heat. Tear basil over each bowl."
+    ],
+    "allergenTags": [
+      "milk"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Sweet Corn Polenta with Basil",
+      "de": "Maispolenta mit Basilikum",
+      "fr": "Polenta au maïs doux et basilic",
+      "es": "Polenta de maíz dulce y albahaca",
+      "it": "Polenta al mais dolce e basilico",
+      "pt-BR": "Polenta com milho e manjericão",
+      "ja": "スイートコーンとバジルのポレンタ",
+      "ko": "옥수수 바질 폴렌타",
+      "zh-Hans": "罗勒甜玉米粥",
+      "zh-Hant": "羅勒甜玉米粥"
+    }
+  },
+  {
+    "id": "panlio-33",
+    "title": "Tuna Capers & Lemon Spaghetti",
+    "category": "Quick 20-Min",
+    "prepMinutes": 5,
+    "cookMinutes": 15,
+    "servings": 2,
+    "equipment": [
+      "stovetop",
+      "one_pot"
+    ],
+    "ingredients": [
+      "180 g spaghetti",
+      "1 can canned tuna",
+      "1 tbsp capers",
+      "1 lemon",
+      "2 tbsp olive oil",
+      "2 tbsp parsley"
+    ],
+    "directions": [
+      "Cook spaghetti in boiling water until al dente. Save half a cup of pasta water and drain.",
+      "Return the pot to low heat. Warm capers, lemon zest and drained tuna in the oil. Add pasta and enough cooking water to coat the strands. Finish with parsley and lemon juice."
+    ],
+    "allergenTags": [
+      "wheat",
+      "fish"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Tuna Capers & Lemon Spaghetti",
+      "de": "Thunfischspaghetti mit Kapern und Zitrone",
+      "fr": "Spaghettis au thon, câpres et citron",
+      "es": "Espaguetis con atún, alcaparras y limón",
+      "it": "Spaghetti con tonno, capperi e limone",
+      "pt-BR": "Espaguete com atum, alcaparras e limão",
+      "ja": "ツナとケッパーのレモンパスタ",
+      "ko": "참치 케이퍼 레몬 스파게티",
+      "zh-Hans": "柠檬金枪鱼意面",
+      "zh-Hant": "檸檬鮪魚義大利麵"
+    }
+  },
+  {
+    "id": "panlio-34",
+    "title": "Red Lentil Tomato Soup",
+    "category": "Budget Staples",
+    "prepMinutes": 8,
+    "cookMinutes": 25,
+    "servings": 4,
+    "equipment": [
+      "stovetop",
+      "one_pot"
+    ],
+    "ingredients": [
+      "1 cup red lentils",
+      "1 onion",
+      "2 tbsp tomato paste",
+      "1 tsp cumin",
+      "4 cups vegetable broth",
+      "1 tbsp olive oil",
+      "1 lemon"
+    ],
+    "directions": [
+      "Dice onion and soften in oil over medium heat for 5 minutes. Stir in tomato paste and cumin until the paste darkens.",
+      "Add rinsed lentils and broth. Simmer for 18–20 minutes until the lentils collapse, whisk briefly to thicken and season with lemon juice."
+    ],
+    "allergenTags": [],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Red Lentil Tomato Soup",
+      "de": "Tomatensuppe mit roten Linsen",
+      "fr": "Soupe de lentilles corail et tomates",
+      "es": "Sopa de lentejas rojas y tomate",
+      "it": "Zuppa di lenticchie rosse e pomodoro",
+      "pt-BR": "Sopa de lentilha vermelha e tomate",
+      "ja": "赤レンズ豆のトマトスープ",
+      "ko": "붉은 렌틸 토마토 수프",
+      "zh-Hans": "红扁豆番茄汤",
+      "zh-Hant": "紅扁豆番茄湯"
+    }
+  },
+  {
+    "id": "panlio-35",
+    "title": "Miso Ginger Cod Parcels",
+    "category": "Dinner",
+    "prepMinutes": 10,
+    "cookMinutes": 16,
+    "servings": 2,
+    "equipment": [
+      "oven"
+    ],
+    "ingredients": [
+      "320 g cod",
+      "200 g bok choy",
+      "1 tbsp miso",
+      "1 tsp ginger",
+      "1 tbsp rice vinegar",
+      "1 tsp sesame oil"
+    ],
+    "directions": [
+      "Heat oven to 200°C. Divide sliced bok choy between two large sheets of baking parchment. Lay one cod fillet on each.",
+      "Mix miso, grated ginger, vinegar and sesame oil. Spread on cod and fold the edges to seal the parcels. Bake 14–16 minutes until the fish reaches 63°C. Open away from your face."
+    ],
+    "allergenTags": [
+      "fish",
+      "soy",
+      "sesame"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Miso Ginger Cod Parcels",
+      "de": "Kabeljaupäckchen mit Miso und Ingwer",
+      "fr": "Papillotes de cabillaud au miso et gingembre",
+      "es": "Bacalao en papillote con miso y jengibre",
+      "it": "Merluzzo al cartoccio con miso e zenzero",
+      "pt-BR": "Bacalhau em papillote com missô e gengibre",
+      "ja": "たらのしょうが味噌包み焼き",
+      "ko": "미소 생강 대구찜",
+      "zh-Hans": "味噌姜香纸包鳕鱼",
+      "zh-Hant": "味噌薑香紙包鱈魚"
+    }
+  },
+  {
+    "id": "panlio-36",
+    "title": "Roasted Pepper & Walnut Couscous",
+    "category": "Lunch",
+    "prepMinutes": 8,
+    "cookMinutes": 10,
+    "servings": 3,
+    "equipment": [
+      "stovetop",
+      "one_pot"
+    ],
+    "ingredients": [
+      "1 cup couscous",
+      "1 cup vegetable broth",
+      "150 g roasted peppers",
+      "40 g walnuts",
+      "½ cup parsley",
+      "1 tbsp red wine vinegar",
+      "2 tbsp olive oil"
+    ],
+    "directions": [
+      "Toast chopped walnuts in a dry saucepan for 3 minutes and tip onto a plate. Bring the broth to a boil in the same pan.",
+      "Stir in couscous, cover and take off the heat for 6 minutes. Fluff with a fork and fold in diced peppers, parsley, vinegar and oil. Top with walnuts."
+    ],
+    "allergenTags": [
+      "wheat",
+      "tree_nuts"
+    ],
+    "adaptedFrom": "Panlio",
+    "titles": {
+      "en": "Roasted Pepper & Walnut Couscous",
+      "de": "Couscous mit Röstpaprika und Walnüssen",
+      "fr": "Couscous aux poivrons grillés et noix",
+      "es": "Cuscús con pimientos asados y nueces",
+      "it": "Couscous con peperoni arrostiti e noci",
+      "pt-BR": "Cuscuz marroquino com pimentões e nozes",
+      "ja": "焼きパプリカとくるみのクスクス",
+      "ko": "구운 파프리카 호두 쿠스쿠스",
+      "zh-Hans": "烤甜椒核桃古斯米",
+      "zh-Hant": "烤甜椒核桃古斯米"
+    }
   }
 ]

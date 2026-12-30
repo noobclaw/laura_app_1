@@ -72,6 +72,13 @@ try {
         Check-KeySet $plistKeys @(Read-AppleKeys "$folder/InfoPlist.strings") "$folder/InfoPlist"
         $file = "$res/values$($entry.Value)/strings.xml"
         [xml]$xml = Read-Source $file
+        $apple = Read-Source "$folder/Localizable.strings"
+        Require-Panlio ($apple -match '(?m)^"trial" = ".*%@.*";') "$folder trial price placeholder"
+        Require-Panlio ($xml.SelectSingleNode('/resources/string[@name="trial"]').InnerText.Contains('%1$s')) "$file trial price placeholder"
+        foreach ($format in 'minutes','serves','more') {
+            Require-Panlio ($apple -match ('(?m)^"'+$format+'" = ".*\{n\}.*";')) "$folder missing quantity placeholder $format"
+            Require-Panlio ($xml.SelectSingleNode("/resources/string[@name='$format']").InnerText.Contains('{n}')) "$file missing quantity placeholder $format"
+        }
         $keys = foreach ($string in $xml.resources.string) {
             Require-Panlio (![string]::IsNullOrWhiteSpace($string.InnerText)) "empty entry $file"
             $string.name
@@ -101,7 +108,7 @@ try {
     Require-Panlio ($info.SelectSingleNode('//key[.="UIDeviceFamily"]/following-sibling::*[1]').InnerText -eq '1') 'UIDeviceFamily'
     Require-Panlio ($info.SelectSingleNode('//key[.="UISupportedInterfaceOrientations"]/following-sibling::*[1]').InnerText -eq 'UIInterfaceOrientationPortrait') 'portrait only'
     Require-Panlio ($info.SelectSingleNode('//key[.="ITSAppUsesNonExemptEncryption"]/following-sibling::*[1]').Name -eq 'false') 'encryption declaration'
-    Require-Panlio (@(Get-ChildItem "$ios/Assets.xcassets",$res -Recurse -File -Filter '*.png').Count -eq 22) 'icon count'
+    Require-Panlio (@(Get-ChildItem "$ios/Assets.xcassets",$res -Recurse -File -Filter '*.png').Count -eq 23) 'icon count'
     foreach ($set in 'AppIcon.appiconset','panlio_brand.imageset') {
         $dir = "$ios/Assets.xcassets/$set"
         $catalog = Read-Source "$dir/Contents.json" | ConvertFrom-Json
@@ -125,12 +132,15 @@ try {
             Require-Panlio ((Get-FileHash $dest).Hash -eq $hash) "font mismatch $dest"
         }
     }
-    Write-Output '22 PNG dimensions and opacity, 4 font hashes and permission allowlist passed'
+    Check-Png "$res/drawable-nodpi/panlio_brand.png" 288
+    Write-Output '23 PNG dimensions and opacity, 4 font hashes and permission allowlist passed'
     $sources = @(Get-ChildItem ios/Panlio,ios/PanlioTests,android/app/src,android/*.kts,android/app/*.kts -Recurse -File |
         Where-Object { $_.Extension -in '.swift','.kt','.kts','.strings','.xml','.plist' })
     foreach ($file in $sources) {
         $code = Read-Source $file.FullName
-        Require-Panlio ($code -notmatch '\$(?:19|3|49)\.99') "literal price in $file"
+        Require-Panlio ($code -notmatch '(?:\$(?![0-9](?:\D|$))\s*\d+|\$\d+[.,]\d{2}\b|[\u00a3\u20ac\u00a5\u20a9\u20b9]\s*\d+(?:[.,]\d+)?|\d+[.,]\d{2}\s*(?:USD|EUR|GBP|[$\u00a3\u20ac\u00a5\u20a9\u20b9]))') "literal price in $file"
+        Require-Panlio ($code -notmatch '(?:[" >]|^)\$\d(?:[" <]|$)' -or $file.Extension -eq '.swift') "literal dollar amount in $file"
+        Require-Panlio ($code -notmatch '"\$\d"') "single digit dollar price in $file"
         if ($file.Extension -eq '.xml') { [xml]$checkedXml = $code }
         if ($file.Extension -in '.kt','.kts','.swift') {
             Check-Delimiters $code $file.Name
@@ -142,6 +152,11 @@ try {
                 Require-Panlio ($baseKeys -ccontains $key) "unknown key $key in $file"
             }
         }
+    }
+    $app = Read-Source "$ios/PanlioApp.swift"
+    Require-Panlio ($app.Contains('var errorKey: String?') -and $app -notmatch '\bcatch\s*\{\s*error\s*=') 'Swift implicit error shadowing'
+    foreach ($path in 'shared/starter_recipes.json','shared/ingredient_catalog.json') {
+        Require-Panlio ((Read-Source $path) -notmatch '[$\u20ac\u00a3\u00a5]\s*\d') "literal price in $path"
     }
     $recipes = Read-Source shared/starter_recipes.json | ConvertFrom-Json
     $catalog = Read-Source shared/ingredient_catalog.json | ConvertFrom-Json
@@ -156,6 +171,32 @@ try {
             Require-Panlio ($gear -in 'stovetop','oven','air_fryer','microwave','slow_cooker','instant_pot','blender','grill','one_pot') "equipment $gear"
         }
     }
+    $minimum = @{stovetop=1;oven=1;air_fryer=4;microwave=3;slow_cooker=3;instant_pot=3;blender=3;grill=3;one_pot=6}
+    foreach ($gear in $minimum.Keys) {
+        $count = @($recipes | Where-Object { $_.equipment -contains $gear }).Count
+        Require-Panlio ($count -ge $minimum[$gear]) "not enough $gear recipes"
+    }
+    Require-Panlio (@($recipes.title | Sort-Object -Unique).Count -eq 36) 'unique recipe titles'
+    foreach ($r in $recipes) {
+        Check-KeySet @($locales.Keys) @($r.titles.PSObject.Properties.Name) "starter titles $($r.id)"
+        Require-Panlio ($r.adaptedFrom -eq 'Panlio' -and ($r.ingredients -join ' ') -notmatch 'salt pork|onion juice|table butter') "starter provenance $($r.id)"
+        Require-Panlio (@($r.ingredients | Sort-Object -Unique).Count -eq $r.ingredients.Count) "duplicate ingredient in $($r.id)"
+    }
+    Require-Panlio (@($recipes[0..2] | Where-Object { $_.allergenTags -contains 'milk' }).Count -eq 0) 'dairy in demo'
+    Require-Panlio (@($recipes | Where-Object { $_.allergenTags -notcontains 'milk' }).Count -ge 12) 'dairy-free count'
+    Require-Panlio (@($recipes | Where-Object { $_.allergenTags -notcontains 'wheat' -and ($_.ingredients -join ' ') -notmatch 'oat|barley|rye|miso|soy sauce|tamari' }).Count -ge 10) 'gluten-free candidates'
+    foreach ($tag in 'fish','shellfish','peanuts','tree_nuts','soy') {
+        Require-Panlio (@($recipes | Where-Object { $_.allergenTags -contains $tag }).Count -gt 0) "missing $tag recipe"
+    }
+    foreach ($lang in $locales.Keys) {
+        Check-KeySet @($catalog.unitNames.en.PSObject.Properties.Name) @($catalog.unitNames.$lang.PSObject.Properties.Name) "unit names $lang"
+        Check-KeySet @($catalog.displayNames.en.PSObject.Properties.Name) @($catalog.displayNames.$lang.PSObject.Properties.Name) "demo groceries $lang"
+    }
+    foreach ($unit in @($catalog.unitAliases.PSObject.Properties.Value | Sort-Object -Unique)) {
+        Require-Panlio ($unit -in $catalog.unitNames.en.PSObject.Properties.Name) "missing culinary unit $unit"
+    }
+    Require-Panlio ($vectors.culinary.Count -ge 10) 'culinary vectors'
+    Write-Output 'Modern recipe and equipment coverage, localized units and zero literal UI prices passed'
     $aliases = @($catalog.unitAliases.PSObject.Properties).Count
     Require-Panlio ($catalog.ingredients.Count -ge 500 -and $aliases -ge 150) 'catalog size'
     Require-Panlio (@($catalog.ingredients.name | Sort-Object -Unique).Count -eq $catalog.ingredients.Count) 'duplicate ingredients'
@@ -197,12 +238,21 @@ try {
     }
     foreach ($store in "$ios/SubscriptionStore.swift","$android/SubscriptionStore.kt") {
         $code = Read-Source $store
-        foreach ($url in 'https://256btc.com/privacy/','https://www.apple.com/legal/internet-services/itunes/dev/stdeula/') {
+        $terms = if ($store.EndsWith('.swift')) {
+            'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'
+        } else {
+            Require-Panlio (!$code.Contains('stdeula/')) 'Apple terms on Android'
+            'https://play.google.com/about/play-terms/'
+        }
+        foreach ($url in 'https://256btc.com/privacy/',$terms) {
             Require-Panlio ($code.Contains($url)) "missing legal link in $store"
         }
     }
     foreach ($test in 'ios/PanlioTests/PanlioTests.swift','android/app/src/test/java/com/lauraco/panlio/PanlioTests.kt') {
         $body = Read-Source $test
+        foreach ($name in 'testCulinaryUnits','testProRowPrice','testKitchenRoundTrip','testLocalizedCatalogAndLegacySnapshot') {
+            Require-Panlio ($body.Contains($name)) "$test missing $name"
+        }
         foreach ($n in 1..17) { Require-Panlio ($body.Contains(('testTC{0:D2}' -f $n))) "$test missing TC-$n" }
     }
     foreach ($file in 'workflows/panlio-ci.yml','workflows/panlio-testflight.yml') {
@@ -212,7 +262,7 @@ try {
         if ($file -like '*testflight*') {
             Require-Panlio ($source.Contains('$RUNNER_TEMP/archive.log') -and $source.Contains('cat "$1"') -and !$source.Contains('tail -40') -and $source.Contains('68157440')) 'archive diagnostics or size'
         } else {
-            foreach ($token in ':app:assembleDebug',':app:bundleRelease',':app:testDebugUnitTest',':app:lintDebug','assert actual == allowed','assert grants == allowed','META-INF/UPLOAD.RSA','swiftc -frontend -parse') {
+            foreach ($token in 'Panlio-iOS-Simulator-Screenshots','simctl io','simctl launch','09_share_card_1080x1350.png',':app:assembleDebug',':app:bundleRelease',':app:testDebugUnitTest',':app:lintDebug','assert actual == allowed','assert grants == allowed','META-INF/UPLOAD.RSA','swiftc -frontend -parse') {
                 Require-Panlio ($source.Contains($token)) "missing CI step $token"
             }
         }

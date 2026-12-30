@@ -6,6 +6,20 @@ enum ImportFailure: Error { case unreadable, blocked }
 struct Batch {
     var recipes = [Recipe]()
     var failed = 0
+    func withCopies(existing: [Recipe], suffix: String) -> Batch {
+        var used = Set(existing.map { $0.title.trim.lowercased() })
+        let copies = recipes.map { entry -> Recipe in
+            var result = entry
+            var number = 1
+            while !used.insert(result.title.trim.lowercased()).inserted {
+                result.id = UUID().uuidString
+                result.title = entry.title+" · "+suffix+" "+String(number)
+                number += 1
+            }
+            return result
+        }
+        return Batch(recipes:copies,failed:failed)
+    }
     var total: Int { recipes.count + failed }
     func preview(existing: [Recipe], limit: Int) -> (imported:[Recipe],skipped:Int,remaining:Int) {
         var known = Set(existing.map { $0.title.trim.lowercased() })
@@ -21,14 +35,51 @@ enum RecipeImporter {
         config.timeoutIntervalForResource = 8
         let session = URLSession(configuration:config)
         defer { session.invalidateAndCancel() }
-        let (data,response) = try await session.data(for:URLRequest(url:url,timeoutInterval:8))
+        var request = URLRequest(url:url,timeoutInterval:8)
+        request.setValue("Panlio/1.0 (iOS recipe importer)",forHTTPHeaderField:"User-Agent")
+        request.setValue("text/html",forHTTPHeaderField:"Accept")
+        let (data,response) = try await session.data(for:request)
         guard let http = response as? HTTPURLResponse, (200...299).contains(http.statusCode), data.count < 8000000 else { throw ImportFailure.blocked }
         return try html(String(decoding:data,as:UTF8.self))
     }
+    // WHATWG named character references, shared with Android.
+    static let entities: [String:String] = bundled("entities")
     static func clean(_ s: String) -> String {
-        s.replacingOccurrences(of:"<[^>]+>",with:" ",options:.regularExpression)
-            .replacingOccurrences(of:"&amp;",with:"&").replacingOccurrences(of:"&quot;",with:"\"")
-            .replacingOccurrences(of:"&#39;",with:"'").replacingOccurrences(of:"&nbsp;",with:" ").trim
+        let plain = s.replacingOccurrences(of:"<[^>]+>",with:" ",options:.regularExpression)
+        guard plain.contains("&") else { return plain.trim }
+        let re = try! NSRegularExpression(pattern:#"&(#(?:[xX][0-9a-fA-F]+|\d+)|[a-zA-Z0-9]+);"#)
+        var result = "", cursor = plain.startIndex
+        for hit in re.matches(in:plain,range:NSRange(plain.startIndex...,in:plain)) {
+            guard let span = Range(hit.range,in:plain), let key = Range(hit.range(at:1),in:plain) else { continue }
+            result += plain[cursor..<span.lowerBound]
+            let name = String(plain[key])
+            let hex = name.lowercased().hasPrefix("#x")
+            if name.hasPrefix("#"), let code = UInt32(name.dropFirst(hex ? 2 : 1),radix:hex ? 16 : 10),
+               let scalar = UnicodeScalar(code) { result += String(scalar) }
+            else { result += entities[name] ?? String(plain[span]) }
+            cursor = span.upperBound
+        }
+        return (result + String(plain[cursor...])).replacingOccurrences(of:"\u{a0}",with:" ").trim
+    }
+    static func minutes(_ text: String?) -> Int {
+        guard let text else { return 0 }
+        if let m = text.match(#"PT(?:(\d{1,5})H)?(?:(\d{1,5})M)?"#).first {
+            return (Int(m[1]) ?? 0)*60 + (Int(m[2]) ?? 0)
+        }
+        return Int(text.match(#"\d{1,5}"#).first?.first ?? "") ?? 0
+    }
+
+    static func scope(_ page: String) -> String? {
+        guard let start = page.range(of:#"<[\w-]+\b[^>]*\bitemtype\s*=\s*["']https?://schema\.org/Recipe/?["'][^>]*>"#,options:[.regularExpression,.caseInsensitive]),
+              let tag = String(page[start]).match(#"^<([\w-]+)"#).first?[1] else { return nil }
+        let tokens = try! NSRegularExpression(pattern:"</?"+tag+"\\b[^>]*>",options:.caseInsensitive)
+        var depth = 1
+        for hit in tokens.matches(in:page,range:NSRange(start.upperBound...,in:page)) {
+            guard let span = Range(hit.range,in:page) else { continue }
+            depth += page[span].hasPrefix("</") ? -1 : 1
+            if depth == 0 { return String(page[start.upperBound..<span.lowerBound]) }
+        }
+        return nil
     }
     static func strings(_ value: Any?) -> [String] {
         if let s = value as? String { return s.components(separatedBy:.newlines).map(clean).filter { !$0.isEmpty } }
@@ -45,7 +96,8 @@ enum RecipeImporter {
         if schema && !strings(o["@type"]).contains(where: { $0.lowercased().split(separator:"/").last == "recipe" }) { return nil }
         let title = strings(o["name"] ?? o["title"]).first ?? ""
         let yieldText = String(describing:o["recipeYield"] ?? o["servings"] ?? 1)
-        let r = Recipe(title:title,servings:Int(yieldText.match("[0-9]+").first?.first ?? "") ?? 1,
+        let r = Recipe(title:title,prepMinutes:minutes(o["prepTime"] as? String),cookMinutes:minutes(o["cookTime"] as? String),
+                       servings:max(1,Int(yieldText.match("[0-9]+").first?.first ?? "") ?? 1),
                        ingredients:strings(o["recipeIngredient"] ?? o["ingredients"]),
                        directions:strings(o["recipeInstructions"] ?? o["directions"]))
         return r.valid ? r : nil
@@ -54,19 +106,17 @@ enum RecipeImporter {
         for m in s.match(#"<script\b[^>]*application/ld\+json[^>]*>(.*?)</script\s*>"#) {
             if let obj = try? JSONSerialization.jsonObject(with:Data(m[1].utf8)), let r = object(obj,schema:true) { return r }
         }
-        if s.lowercased().contains("schema.org/recipe") {
+        if let body = scope(s) {
             func props(_ key: String) -> [String] {
-                let pattern = #"<([\w-]+)\b([^>]*\bitemprop\s*=\s*["']"# + key + #"["'][^>]*)>"#
-                return s.match(pattern).compactMap { m in
-                    if let attr = m[2].match(#"\bcontent=["']([^"']+)["']"#).first { return clean(attr[1]) }
-                    guard let range = s.range(of:m[0]), let end = s[range.upperBound...].range(of:"</"+m[1]+">",options:.caseInsensitive) else { return nil }
-                    return clean(String(s[range.upperBound..<end.lowerBound]))
-                }
+                let prefix = #"<([\w-]+)\b([^>]*\bitemprop\s*=\s*["']"# + key + #"["'][^>]*)>"#
+                let attrs = body.match(prefix).compactMap { $0[2].match(#"\b(?:content|datetime)=["']([^"']+)["']"#).first?[1] }
+                if !attrs.isEmpty { return attrs.map(clean) }
+                return body.match(prefix + #"(.*?)</\1\s*>"#).map { clean($0[3]) }
             }
-            func contents(_ key: String) -> [String] {
-                s.match(#"<([\w-]+)\b[^>]*\bitemprop\s*=\s*["']"# + key + #"["'][^>]*>(.*?)</\1\s*>"#).map { clean($0[2]) }
-            }
-            let r = Recipe(title:props("name").first ?? "",ingredients:contents("recipeIngredient"),directions:contents("recipeInstructions"))
+            let count = props("recipeYield").first?.match("[0-9]+").first?.first ?? ""
+            let r = Recipe(title:props("name").first ?? "",prepMinutes:minutes(props("prepTime").first),
+                           cookMinutes:minutes(props("cookTime").first),servings:max(1,Int(count) ?? 1),
+                           ingredients:props("recipeIngredient"),directions:props("recipeInstructions"))
             if r.valid { return r }
         }
         throw ImportFailure.unreadable
@@ -77,7 +127,9 @@ enum RecipeImporter {
             let key = line.lowercased().trimmingCharacters(in:CharacterSet(charactersIn:": "))
             if ["ingredients","材料","食材","zutaten","ingrédients","ingredientes","ingredienti","재료"].contains(key) { section = 1 }
             else if ["directions","instructions","method","步骤","步驟","作り方","zubereitung","préparation","preparación","preparo","preparazione","조리법"].contains(key) { section = 2 }
-            else if key.hasPrefix("servings") || key.hasPrefix("serves") { r.servings = Int(line.match("[0-9]+").first?.first ?? "") ?? 1 }
+            else if key.hasPrefix("servings") || key.hasPrefix("serves") { r.servings = max(1,Int(line.match("[0-9]+").first?.first ?? "") ?? 1) }
+            else if key.hasPrefix("prep:") { r.prepMinutes = minutes(key) }
+            else if key.hasPrefix("cook:") { r.cookMinutes = minutes(key) }
             else if section == 2 { r.directions.append(line) }
             else if section == 0 && r.title.isEmpty { r.title = line.replacingOccurrences(of:"^Title: *",with:"",options:[.caseInsensitive,.regularExpression]) }
             else { r.ingredients.append(line) }
