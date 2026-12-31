@@ -1,0 +1,82 @@
+name: Native Android • framecut
+on:
+  push:
+    branches: [gp-coinnaut/framecut]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.repository == 'noobclaw/laura_app_1' && github.ref == 'refs/heads/gp-coinnaut/framecut'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      APP_DIR: apps/framecut/android
+      PACKAGE: com.coinnaut.framecut
+      SIGNING_NAME: key
+      STORE_FORMAT: p12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK 36 and set version
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "build-tools;35.0.0"
+          echo "ANDROID_VERSION_CODE=$((100 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+      - name: Configure upload signing
+        working-directory: apps/framecut/android
+        env:
+          STORE_BASE64: ${{ secrets.COINNAUT_ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.COINNAUT_ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.COINNAUT_ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.COINNAUT_ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          : "${STORE_BASE64:?}" "${STORE_PASSWORD:?}" "${KEY_ALIAS:?}" "${KEY_PASSWORD:?}"
+          store="coinnaut-upload.$STORE_FORMAT"
+          printf '%s' "$STORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$store"
+          test -s "$store"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            "$store" "$STORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > "$SIGNING_NAME.properties"
+      - name: Unit tests and signed release builds
+        working-directory: apps/framecut/android
+        run: ./gradlew testDebugUnitTest assembleRelease bundleRelease --no-daemon --stacktrace
+      - name: Remove signing files
+        if: always()
+        run: rm -f "$APP_DIR/$SIGNING_NAME.properties" "$APP_DIR/coinnaut-upload.$STORE_FORMAT"
+      - name: Verify signatures, manifests, unit tests and 16 KB ELF alignment
+        run: |
+          mkdir -p release/screenshots
+          cp "$APP_DIR/app/build/outputs/apk/release/app-release.apk" release/
+          cp "$APP_DIR/app/build/outputs/bundle/release/app-release.aab" release/
+          python3 "$APP_DIR/ci/verify.py"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Smoke test signed APK and capture four screens
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_5
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: python3 "$APP_DIR/ci/smoke.py"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coinnaut-framecut-aab
+          if-no-files-found: error
+          path: |
+            release/app-release.aab
+            release/app-release.apk
+            release/screenshots/*.png
