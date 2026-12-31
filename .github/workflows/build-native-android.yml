@@ -1,0 +1,177 @@
+name: CoinNaut pooldose Android
+on:
+  push:
+    branches: [gp-coinnaut/pooldose]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/gp-coinnaut/pooldose'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PROJECT: apps/pooldose/android
+      PKG: com.coinnaut.pooldose
+      ACTIVITY: com.laura.pooldose.MainActivity
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK 36 and set version
+        run: |
+          set -euo pipefail
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "build-tools;35.0.0"
+          echo "ANDROID_VERSION_CODE=$((100 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+      - name: Test and sign release
+        working-directory: apps/pooldose/android
+        env:
+          STORE_B64: ${{ secrets.COINNAUT_ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.COINNAUT_ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.COINNAUT_ANDROID_KEYSTORE_ALIAS || secrets.COINNAUT_ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.COINNAUT_ANDROID_KEYSTORE_KEY_PASSWORD || secrets.COINNAUT_ANDROID_KEY_PASSWORD }}
+          STORE_FORMAT: p12
+          SIGNING_NAME: key
+        run: |
+          set -euo pipefail
+          umask 077
+          store="coinnaut-upload.$STORE_FORMAT"
+          props="$SIGNING_NAME.properties"
+          trap 'rm -f "$store" "$props"' EXIT
+          : "${STORE_B64:?}" "${STORE_PASS:?}" "${KEY_ALIAS:?}" "${KEY_PASS:?}"
+          printf '%s' "$STORE_B64" | tr -d '[:space:]' | base64 --decode > "$store"
+          python3 - "$props" "$store" <<'PY'
+          import os, sys
+          from pathlib import Path
+          def escape(value):
+              return ''.join('\\u%04x' % ord(c) for c in value)
+          values = dict(storeFile=sys.argv[2], storePassword=os.environ['STORE_PASS'],
+                        keyAlias=os.environ['KEY_ALIAS'], keyPassword=os.environ['KEY_PASS'])
+          Path(sys.argv[1]).write_text(''.join(f'{k}={escape(v)}\n' for k,v in values.items()))
+          PY
+          unset STORE_B64 STORE_PASS KEY_ALIAS KEY_PASS
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest assembleRelease bundleRelease --no-daemon
+          test -s app/build/test-results/testDebugUnitTest/TEST-com.laura.pooldose.SubscriptionTest.xml
+      - name: Verify signatures, package, SDK, permissions and 16 KB ELF alignment
+        run: |
+          set -euo pipefail
+          mkdir -p release/screenshots
+          cp "$PROJECT/app/build/outputs/bundle/release/app-release.aab" release/
+          cp "$PROJECT/app/build/outputs/apk/release/app-release.apk" release/
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          jarsigner -verify -verbose -certs release/app-release.aab > "$RUNNER_TEMP/signature"
+          grep -F 'jar verified.' "$RUNNER_TEMP/signature"
+          grep -m1 -E 'CN=CoinNaut(,|$)' "$RUNNER_TEMP/signature"
+          if grep -F 'unsigned entries' "$RUNNER_TEMP/signature"; then exit 1; fi
+          "$tools/apksigner" verify --print-certs release/app-release.apk > "$RUNNER_TEMP/apk-cert"
+          grep -E 'certificate DN: .*CN=CoinNaut(,|$)' "$RUNNER_TEMP/apk-cert"
+          "$tools/aapt2" dump badging release/app-release.apk > "$RUNNER_TEMP/badging"
+          grep -F "package: name='$PKG' versionCode='$ANDROID_VERSION_CODE'" "$RUNNER_TEMP/badging"
+          grep -F "targetSdkVersion:'36'" "$RUNNER_TEMP/badging"
+          grep -F "compileSdkVersion='36'" "$RUNNER_TEMP/badging"
+          "$tools/aapt2" dump permissions release/app-release.apk > "$RUNNER_TEMP/perms"
+          grep -F 'com.android.vending.BILLING' "$RUNNER_TEMP/perms"
+          if grep -F 'android.permission.INTERNET' "$RUNNER_TEMP/perms"; then exit 1; fi
+          curl -fsSL --retry 3 https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar -o bundletool.jar
+          echo 'a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29  bundletool.jar' | sha256sum -c -
+          java -jar bundletool.jar dump manifest --bundle=release/app-release.aab > "$RUNNER_TEMP/manifest.xml"
+          python3 - <<'PY'
+          import os, subprocess, tempfile, xml.etree.ElementTree as ET, zipfile
+          from pathlib import Path
+          manifest = ET.parse(Path(os.environ['RUNNER_TEMP']) / 'manifest.xml').getroot()
+          android = '{http://schemas.android.com/apk/res/android}'
+          assert manifest.get('package') == os.environ['PKG']
+          assert manifest.get(android+'versionCode') == os.environ['ANDROID_VERSION_CODE']
+          assert manifest.find('uses-sdk').get(android+'targetSdkVersion') == '36'
+          perms = {n.get(android+'name') for n in manifest if n.tag.startswith('uses-permission')}
+          assert 'android.permission.INTERNET' not in perms and 'com.android.vending.BILLING' in perms
+          print('AAB and APK: target SDK 36, Billing, no INTERNET')
+          for archive in ('release/app-release.aab', 'release/app-release.apk'):
+              with zipfile.ZipFile(archive) as z, tempfile.TemporaryDirectory() as tmp:
+                  libs = [n for n in z.namelist() if n.endswith('.so')]
+                  path = Path(tmp) / 'lib.so'
+                  for name in libs:
+                      path.write_bytes(z.read(name))
+                      headers = subprocess.check_output(['readelf', '-lW', path], text=True)
+                      loads = [r.split() for r in headers.splitlines() if r.strip().startswith('LOAD ')]
+                      assert loads, name
+                      for row in loads:
+                          align = int(row[-1], 0)
+                          assert align >= 16384 and align & (align - 1) == 0, (name, row)
+                          assert (int(row[2], 0) - int(row[1], 0)) % 16384 == 0, (name, row)
+                  print(f'{archive}: 16 KB ELF check, {len(libs)} libraries, 0 bad')
+          PY
+      - name: Enable KVM and prepare device test
+        run: |
+          set -euo pipefail
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          cat > "$RUNNER_TEMP/smoke.py" <<'PY'
+          import os, re, subprocess, time, xml.etree.ElementTree as ET
+          from pathlib import Path
+          pkg = os.environ['PKG']
+          def adb(*args):
+              return subprocess.check_output(['adb', *args], timeout=90)
+          def locate(label):
+              for _ in range(5):
+                  adb('shell', 'uiautomator', 'dump', '/sdcard/window.xml')
+                  xml = ET.fromstring(adb('exec-out', 'cat', '/sdcard/window.xml'))
+                  for n in reversed(list(xml.iter('node'))):
+                      if n.get('package') == pkg and label in (n.get('text'), n.get('content-desc')):
+                          return [int(v) for v in re.findall(r'\d+', n.get('bounds'))]
+                  time.sleep(1)
+              raise RuntimeError(f'Missing UI element: {label}')
+          def tap(label):
+              x,y,r,b = locate(label)
+              adb('shell', 'input', 'tap', str((x+r)//2), str((y+b)//2))
+              time.sleep(2)
+          def capture(name):
+              assert pkg in adb('shell', 'dumpsys', 'activity', 'top').decode(errors='replace')
+              png = adb('exec-out', 'screencap', '-p')
+              assert png.startswith(b'\x89PNG') and len(png) > 10000
+              Path('release/screenshots', name + '.png').write_bytes(png)
+              print(name, len(png), 'bytes')
+          adb('install', '-r', 'release/app-release.apk')
+          adb('logcat', '-c')
+          adb('shell', 'am', 'start', '-W', '-n', pkg + '/' + os.environ['ACTIVITY'])
+          time.sleep(2)
+          locate('Dose')
+          capture('01_main')
+          tap('Calculator')
+          capture('02_tab2')
+          tap('Test Log')
+          capture('03_tab3')
+          tap('Dose')
+          tap('Settings')
+          locate('Language')
+          capture('04_settings')
+          log = adb('logcat', '-d', 'AndroidRuntime:E', '*:S')
+          if b'FATAL EXCEPTION' in log:
+              raise RuntimeError(log.decode(errors='replace'))
+          print('Smoke passed: 0 FATAL EXCEPTION')
+          PY
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: python3 "$RUNNER_TEMP/smoke.py"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coinnaut-pooldose-aab
+          path: |
+            release/app-release.aab
+            release/app-release.apk
+            release/screenshots/*.png
+          if-no-files-found: error
