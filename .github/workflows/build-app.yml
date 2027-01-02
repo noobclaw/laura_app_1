@@ -1,0 +1,257 @@
+name: Build App
+
+on:
+  push:
+    branches: ['gp-coinnaut/**']
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    if: github.repository == 'noobclaw/laura_app_1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      app_dir: ${{ steps.app.outputs.app_dir }}
+      slug: ${{ steps.app.outputs.slug }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Resolve APP_DIR
+        id: app
+        shell: bash
+        run: |
+          APP_DIR="apps/${GITHUB_REF_NAME#gp-coinnaut/}"
+          [[ "$APP_DIR" == "apps/echo-jot" ]] || exit 1
+          echo "app_dir=$APP_DIR" >> "$GITHUB_OUTPUT"
+          echo "slug=${APP_DIR##*/}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.44.4
+          cache: true
+
+      - name: Set up release signing
+        if: startsWith(github.ref_name, 'gp-coinnaut/')
+        working-directory: ${{ steps.app.outputs.app_dir }}
+        shell: bash
+        env:
+          COINNAUT_ANDROID_KEYSTORE_BASE64: ${{ secrets.COINNAUT_ANDROID_KEYSTORE_BASE64 }}
+          COINNAUT_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.COINNAUT_ANDROID_KEYSTORE_PASSWORD }}
+          COINNAUT_ANDROID_KEY_ALIAS: ${{ secrets.COINNAUT_ANDROID_KEY_ALIAS }}
+          COINNAUT_ANDROID_KEY_PASSWORD: ${{ secrets.COINNAUT_ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          for key in COINNAUT_ANDROID_KEYSTORE_BASE64 COINNAUT_ANDROID_KEYSTORE_PASSWORD \
+                     COINNAUT_ANDROID_KEY_ALIAS COINNAUT_ANDROID_KEY_PASSWORD; do
+            if [[ ! "${!key:-}" =~ [^[:space:]] ]]; then
+              echo "::error::Missing required signing secret $key"
+              exit 1
+            fi
+          done
+          if ! printf '%s' "$COINNAUT_ANDROID_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > android/upload-keystore.p12 \
+             || [[ ! -s android/upload-keystore.p12 ]]; then
+            echo "::error::Invalid or empty COINNAUT_ANDROID_KEYSTORE_BASE64"
+            exit 1
+          fi
+          keytool -list -keystore android/upload-keystore.p12 -storetype PKCS12 \
+            -storepass:env COINNAUT_ANDROID_KEYSTORE_PASSWORD -alias "$COINNAUT_ANDROID_KEY_ALIAS" >/dev/null
+          # Escape special characters for Java Properties.load(InputStream).
+          python3 - <<'PY'
+          import os
+          def prop(key):
+              raw = os.environ["COINNAUT_ANDROID_" + key].encode("utf-16-be")
+              return "".join("\\u" + raw[i:i+2].hex() for i in range(0, len(raw), 2))
+          with open("android/key.properties", "w") as out:
+              print("storeFile=upload-keystore.p12", file=out)
+              print("storePassword=" + prop("KEYSTORE_PASSWORD"), file=out)
+              print("keyAlias=" + prop("KEY_ALIAS"), file=out)
+              print("keyPassword=" + prop("KEY_PASSWORD"), file=out)
+          PY
+
+      - name: Ensure Android SDK 36
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses >/dev/null || true
+          if [[ ! -f "$ANDROID_HOME/platforms/android-36/android.jar" || ! -x "$ANDROID_HOME/build-tools/36.0.0/aapt2" ]]; then
+            "$sdkmanager" "platforms;android-36" "build-tools;36.0.0"
+          fi
+
+      - name: Prepare assets
+        working-directory: ${{ steps.app.outputs.app_dir }}
+        run: |
+          if [ -f prepare_assets.sh ]; then bash prepare_assets.sh; fi
+
+      - run: flutter pub get
+        working-directory: ${{ steps.app.outputs.app_dir }}
+
+      - run: flutter analyze
+        working-directory: ${{ steps.app.outputs.app_dir }}
+
+      - run: flutter test
+        working-directory: ${{ steps.app.outputs.app_dir }}
+
+      # versionName comes from pubspec; versionCode must rise every build for Play.
+      # An app opts into Dart obfuscation with a `.ci-obfuscate` marker file
+      # (2026-09-23, after a sibling's App Store 4.3(a) rejection: without it
+      # every app's snapshot carries the same template class names).
+      - working-directory: ${{ steps.app.outputs.app_dir }}
+        run: |
+          OBF=""
+          if [ -f .ci-obfuscate ]; then OBF="--obfuscate --split-debug-info=build/symbols"; fi
+          flutter build apk --release --target-platform=android-arm64,android-x64 --build-number=$((100 + GITHUB_RUN_NUMBER)) $OBF
+
+      - working-directory: ${{ steps.app.outputs.app_dir }}
+        run: |
+          OBF=""
+          if [ -f .ci-obfuscate ]; then OBF="--obfuscate --split-debug-info=build/symbols"; fi
+          flutter build appbundle --release --target-platform=android-arm64,android-x64 --build-number=$((100 + GITHUB_RUN_NUMBER)) $OBF
+
+      - name: Remove temporary signing material
+        if: always() && steps.app.outcome == 'success'
+        working-directory: ${{ steps.app.outputs.app_dir }}
+        run: rm -f android/key.properties android/upload-keystore.p12
+
+      - name: Verify shipped permissions & 2026 Play compliance
+        working-directory: ${{ steps.app.outputs.app_dir }}
+        shell: bash
+        env:
+          SLUG: ${{ steps.app.outputs.slug }}
+        run: |
+          set -euo pipefail
+          fail() { echo "::error::$1"; exit 1; }
+          aapt2="$ANDROID_HOME/build-tools/36.0.0/aapt2"
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          aab=build/app/outputs/bundle/release/app-release.aab
+          perms=$("$aapt2" dump permissions "$apk")
+          echo "$perms"
+          if grep -Fq 'android.permission.INTERNET' <<< "$perms"; then
+            fail "Offline APK requests INTERNET"
+          fi
+          grep -Fq "name='com.android.vending.BILLING'" <<< "$perms" || fail "Missing Play Billing permission"
+          badging=$("$aapt2" dump badging "$apk")
+          grep -F "package: name='com.coinnaut.${SLUG//-/}'" <<< "$badging" || fail "Wrong applicationId for $SLUG"
+          grep -Fq "versionCode='$((100 + GITHUB_RUN_NUMBER))'" <<< "$badging" || fail "Wrong Play versionCode"
+          grep -Fx "targetSdkVersion:'36'" <<< "$badging" || fail "Expected targetSdk 36"
+          min_sdk=$("$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest min-sdk "$apk")
+          echo "APK minSdk: $min_sdk"
+          [[ "$min_sdk" =~ ^[0-9]+$ && "$min_sdk" -ge 31 ]] || fail "Unexpected minSdk"
+          echo "Verified SDK 36, Play Billing permission and no INTERNET"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$apk" | grep -E 'certificate DN: (.*, *)?CN=CoinNaut(,|$)' || fail "Bad APK signature"
+          jarsigner -verify "$aab" | grep -F 'jar verified' || fail "Bad AAB signature"
+          cert=$(keytool -printcert -jarfile "$aab")
+          grep -E '^Owner: (.*, *)?CN=CoinNaut(,|$)' <<< "$cert" || fail "Expected CN=CoinNaut on the AAB"
+          if grep -qi 'Android Debug' <<< "$cert"; then
+            fail "Debug-signed AAB"
+          fi
+
+          python3 - "$aab" <<'PY'
+          import subprocess, sys, tempfile, zipfile
+          from pathlib import Path
+          with zipfile.ZipFile(sys.argv[1]) as bundle, tempfile.TemporaryDirectory() as tmp:
+              manifests = [p for p in bundle.namelist() if p.endswith("/manifest/AndroidManifest.xml")]
+              if not manifests or any(b"android.permission.INTERNET" in bundle.read(p) for p in manifests):
+                  sys.exit("::error::Missing manifest or unexpected INTERNET in AAB")
+              print("AAB manifests verified: no INTERNET permission")
+              lib = Path(tmp) / "lib.so"
+              libs = [f for f in bundle.infolist() if f.filename.endswith(".so")]
+              for abi in ("arm64-v8a", "x86_64"):
+                  if not any(f.filename.startswith(f"base/lib/{abi}/") for f in libs):
+                      sys.exit(f"::error::No shared libraries for {abi}")
+              for entry in libs:
+                  lib.write_bytes(bundle.read(entry))
+                  headers = subprocess.check_output(["readelf", "-lW", lib], text=True)
+                  loads = [line.split() for line in headers.splitlines() if line.lstrip().startswith("LOAD ")]
+                  if not loads:
+                      sys.exit(f"::error::No LOAD segments in {entry.filename}")
+                  for row in loads:
+                      align = int(row[-1], 0)
+                      if align < 0x4000 or align & (align - 1) or (int(row[2], 0) - int(row[1], 0)) % 0x4000:
+                          sys.exit(f"::error::{entry.filename} fails 16 KB alignment: {row}")
+                  print(f"{entry.filename}: {len(loads)} LOAD segments aligned to 16 KB or more")
+          PY
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.app.outputs.slug }}-apk
+          path: ${{ steps.app.outputs.app_dir }}/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
+      - name: Upload AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.app.outputs.slug }}-coinnaut-aab
+          path: ${{ steps.app.outputs.app_dir }}/build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+
+  # Machine acceptance gate: boot an Android emulator, install the freshly
+  # built APK, launch it, and fail the run if the app crashes on startup.
+  # `flutter analyze` + `flutter test` prove the code compiles and the logic is
+  # right — this proves the APK actually runs on a device. A screenshot of the
+  # home screen is uploaded so a human can eyeball that real UI rendered.
+  smoke-test:
+    needs: build-android
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      # Checked out only to read the app's applicationId from its Gradle file —
+      # deterministic, unlike hunting for aapt on the runner image.
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download APK
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.build-android.outputs.slug }}-apk
+
+      - name: Resolve package id
+        id: pkg
+        env:
+          APP_DIR: ${{ needs.build-android.outputs.app_dir }}
+        run: |
+          PKG=$(grep -oE 'applicationId *= *"[^"]+"' "$APP_DIR/android/app/build.gradle.kts" | sed 's/.*"\(.*\)"/\1/')
+          if [ -z "$PKG" ]; then
+            echo "::error::Could not resolve applicationId from $APP_DIR/android/app/build.gradle.kts"
+            exit 1
+          fi
+          echo "Package: $PKG"
+          echo "pkg=$PKG" >> "$GITHUB_OUTPUT"
+
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Boot emulator, install and launch the app
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          # NB: this action runs each script line as a separate `sh -c`, so all
+          # real logic lives in scripts/ci_smoke.sh — keep this a single line.
+          script: bash scripts/ci_smoke.sh '${{ steps.pkg.outputs.pkg }}'
+
+      - name: Upload smoke screenshots
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ needs.build-android.outputs.slug }}-smoke
+          path: smoke/*.png
+          if-no-files-found: error

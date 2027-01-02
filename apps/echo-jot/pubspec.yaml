@@ -1,0 +1,100 @@
+name: echo_jot
+description: "Offline voice notes — system on-device recognizer or a bundled whisper.cpp model; nothing leaves the phone."
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.2.1+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Locale-aware Material/Cupertino widgets; our own strings are localized
+  # inline via core/l10n.dart `tr()`.
+  flutter_localizations:
+    sdk: flutter
+  # Date names and patterns for the ten app languages (version pinned by
+  # flutter_localizations).
+  intl: any
+  # Play Billing / StoreKit for the single Pro unlock (core/purchase.dart).
+  # Billing goes through the store app's process — no INTERNET permission
+  # needed, so the zero-network claim holds.
+  in_app_purchase: ^3.2.0
+  in_app_purchase_android: ^0.5.2
+  # Explicit runtime permission flow for the microphone (grant / denied /
+  # permanently-denied → open settings).
+  permission_handler: ^11.3.1
+  # Notes live in a single JSON file in the app sandbox.
+  path_provider: ^2.1.6
+  # Native store-rating prompt (core/review_prompt.dart). Fires after the third
+  # completed core action, at most once per 90 days; the OS decides whether to
+  # show anything. No network of our own.
+  in_app_review: ^2.0.9
+  # The user can open the official privacy policy in their browser.
+  url_launcher: ^6.3.2
+  # System share sheet for text export (no INTERNET permission).
+  share_plus: ^13.2.0
+  # Whisper engine (M1, 2026-09-05): whisper.cpp via dart:ffi. MIT, compiles
+  # whisper.cpp v1.9.1 from source (podspec on iOS, CMake/NDK on Android),
+  # runs any local ggml model file — we ship ggml-base-q5_1.bin as an asset,
+  # so nothing is ever downloaded. Declares no INTERNET permission.
+  whisper_ggml: ^2.6.0
+  # 16 kHz mono WAV capture for the Whisper engine (same package autosnore
+  # uses for its PCM stream).
+  record: ^7.0.0
+
+  # NB: the system engine needs NO package — it goes through the OS
+  # SpeechRecognizer / SFSpeechRecognizer via the DictationBridge natives.
+  # whisper_flutter_new (GPL, runtime weight download) was rejected in 2026-07;
+  # whisper_ggml above is different: MIT and fed a local model path.
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  cupertino_icons: ^1.0.8
+
+# path_provider (via path_provider_android) pulls in the native `jni` package.
+# jni 1.0.1's android/build.gradle is incompatible with our AGP 9 / Gradle 9
+# toolchain (`Could not find method kotlin()`), while 1.0.0 builds cleanly — the
+# version the other factory apps ship.
+dependency_overrides:
+  jni: 1.0.0
+
+dev_dependencies:
+  integration_test:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+
+  # The "flutter_lints" package below contains a set of recommended lints to
+  # encourage good coding practices. The lint set provided by the package is
+  # activated in the `analysis_options.yaml` file located at the root of your
+  # package. See that file for information about deactivating specific lint
+  # rules and activating additional ones.
+  flutter_lints: ^6.0.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+
+  # Newsreader (SIL OFL 1.1, licence in fonts/) — display face of the 2026-12 redesign.
+  fonts:
+    - family: Newsreader
+      fonts:
+        - asset: fonts/Newsreader.ttf
+
+  # Whisper model weights (~57 MB, multilingual base, q5_1). NOT in git:
+  # prepare_assets.sh downloads it (sha256-pinned) before every build — run it
+  # once locally too, `flutter test` refuses to start with a missing asset.
+  # Swap the file name here and in WhisperEngine.modelAsset to change models.
+  assets:
+    - assets/models/ggml-base-q5_1.bin
