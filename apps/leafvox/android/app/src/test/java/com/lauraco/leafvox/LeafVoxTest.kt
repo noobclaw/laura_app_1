@@ -3,6 +3,7 @@ package com.lauraco.leafvox
 
 import android.graphics.BitmapFactory
 import android.speech.tts.Voice
+import com.android.billingclient.api.Purchase
 import java.util.Locale
 import kotlinx.serialization.json.Json
 import org.junit.Assert.*
@@ -84,7 +85,6 @@ class LeafVoxTest {
         assertFalse(Shelf(List(3) { document() }).canImportFree)
         assertTrue(document().copy(previewSeconds = 299).canPreview)
         assertFalse(document().copy(previewSeconds = 300).canPreview)
-        assertEquals("com.lauraco.leafvox.pro",StoreManager.PRODUCT_ID)
     }
     @Test fun tc09Png() {
         val image = ShareCardRenderer.bitmap(document(),true)
@@ -100,9 +100,46 @@ class LeafVoxTest {
         assertEquals(10,files.size)
         val keys = files.map { file ->
             val elements = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file).getElementsByTagName("string")
-            (0 until elements.length).map { elements.item(it).attributes.getNamedItem("name").nodeValue }.toSet()
+            val strings = (0 until elements.length).associate {
+                val node = elements.item(it)
+                node.attributes.getNamedItem("name").nodeValue to node.textContent
+            }
+            assertEquals(elements.length, strings.size)
+            val trial = strings.getValue("trial_then")
+            assertTrue(trial.contains("%1\$s"))
+            assertEquals(1, trial.count { it == '%' })
+            if (file.parentFile.name == "values") {
+                for (term in listOf("Monthly", "Lifetime", "One-time")) {
+                    assertFalse(strings.values.any { it.contains(term, ignoreCase = true) })
+                }
+            }
+            strings.keys
         }
         assertEquals(1,keys.distinct().size)
         assertTrue(keys.first().size >= 70)
+        assertTrue(keys.first().containsAll(listOf("yearly", "per_year", "auto_renew_terms", "manage_subscription", "terms")))
+    }
+    @Test fun tc11SubscriptionValidation() {
+        val expected = "com.lauraco.leafvox"
+        fun valid(
+            product: String = StoreManager.YEARLY_PRODUCT_ID,
+            state: Int = Purchase.PurchaseState.PURCHASED,
+            acknowledged: Boolean = true,
+            packageName: String = expected
+        ) = StoreManager.isValidSubscriptionPurchase(state, acknowledged, listOf(product), packageName, expected)
+
+        assertEquals("com.lauraco.leafvox.pro_yearly", StoreManager.YEARLY_PRODUCT_ID)
+        assertTrue(valid(StoreManager.YEARLY_PRODUCT_ID))
+        val monthly = "com.lauraco.leafvox.pro_monthly"
+        assertFalse(valid(monthly))
+        assertFalse(StoreManager.isValidSubscriptionPurchase(
+            Purchase.PurchaseState.PURCHASED, true, listOf(StoreManager.YEARLY_PRODUCT_ID, monthly), expected, expected))
+        assertFalse(valid(acknowledged = false))
+        assertFalse(valid(state = Purchase.PurchaseState.PENDING))
+        assertFalse(valid(state = Purchase.PurchaseState.UNSPECIFIED_STATE))
+        assertFalse(valid(packageName = "com.example.other"))
+        assertFalse(valid(product = "com.lauraco.leafvox.pro"))
+        assertFalse(StoreManager.isValidSubscriptionPurchase(
+            Purchase.PurchaseState.PURCHASED, true, emptyList(), expected, expected))
     }
 }

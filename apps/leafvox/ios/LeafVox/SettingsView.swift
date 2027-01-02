@@ -12,6 +12,7 @@ struct SettingsView: View {
                 NavigationLink { VoicesAndPaywallView() } label: {
                     VStack(alignment:.leading,spacing:9) {
                         Text(lib.t(store.pro ? "active_pro":"pro")).font(.editorial(26))
+                        Text(lib.t("yearly")).font(.inter(15,true))
                         Label(lib.t("voices"),systemImage:"waveform")
                     }.foregroundStyle(.white).padding(.vertical,10)
                 }.listRowBackground(Color.forest)
@@ -21,6 +22,7 @@ struct SettingsView: View {
                     ForEach(languages,id:\.self) { Text(languageName($0)).tag($0) }
                 }
                 Link(lib.t("privacy"),destination:privacyURL)
+                Link(lib.t("terms"),destination:termsURL)
             }
             Section(lib.t("defaults")) {
                 Toggle(lib.t("headers"),isOn:$lib.shelf.defaults.margins)
@@ -31,11 +33,13 @@ struct SettingsView: View {
             Section {
                 Button(lib.t("rate")) { requestReview() }
                 Button(lib.t("restore")) { Task { await store.restore() } }
+                    .disabled(store.restoring)
+                Button(lib.t("manage_subscription")) { Task { await store.manageSubscriptions() } }
                 LabeledContent(lib.t("about"),value:"LeafVox 1.0")
             }
         }.scrollContentBackground(.hidden).background(Color.paper).navigationTitle(lib.t("settings"))
             .toolbar(.visible,for:.navigationBar)
             .onChange(of:lib.shelf.defaults) { _,_ in lib.save() }
-            .alert(lib.t("error_message"),isPresented:$store.failed) {}
+            .modifier(StoreAlert())
     }
 }

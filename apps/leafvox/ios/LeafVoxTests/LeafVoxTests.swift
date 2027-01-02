@@ -104,7 +104,6 @@ final class LeafVoxTests: XCTestCase {
         XCTAssertTrue(own.canPreview)
         own.previewSeconds += 1
         XCTAssertFalse(own.canPreview)
-        XCTAssertEqual(StoreManager.productID,"com.lauraco.leafvox.pro")
     }
     @MainActor func testTC09PNG() async throws {
         var doc = Shelf.initial().current
@@ -131,8 +130,37 @@ final class LeafVoxTests: XCTestCase {
                 if name == "Localizable" {
                     lib.shelf.language = language
                     XCTAssertEqual(lib.t("library"),values["library"])
+                    XCTAssertEqual(try XCTUnwrap(values["trial_then"]).components(separatedBy:"%@").count,2)
+                    if language == "en" {
+                        for key in ["yearly","per_year","auto_renew_terms","manage_subscription","terms"] {
+                            XCTAssertNotNil(values[key])
+                        }
+                        for (key, value) in values {
+                            for term in ["Monthly", "Lifetime", "One-time"] {
+                                XCTAssertFalse(value.localizedCaseInsensitiveContains(term), "Unexpected \(term) in \(key)")
+                            }
+                        }
+                    }
                 }
             }
         }
+    }
+    func testTC11SubscriptionEntitlementValidation() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let future = now.addingTimeInterval(60)
+        func valid(_ id: String, _ expiration: Date?, revoked: Date? = nil, upgraded: Bool = false) -> Bool {
+            StoreManager.isEntitlementValid(productID: id, revoked: revoked, expiration: expiration,
+                                            isUpgraded: upgraded, now: now)
+        }
+        let yearly = StoreManager.yearlyProductID
+        XCTAssertEqual(yearly, "com.lauraco.leafvox.pro_yearly")
+        XCTAssertTrue(valid(yearly, future))
+        XCTAssertFalse(valid("com.lauraco.leafvox.pro_monthly", future))
+        XCTAssertFalse(valid(yearly, now.addingTimeInterval(-1)))
+        XCTAssertFalse(valid(yearly, now))
+        XCTAssertFalse(valid(yearly, nil))
+        XCTAssertFalse(valid(yearly, future, revoked: now))
+        XCTAssertFalse(valid(yearly, future, upgraded: true))
+        XCTAssertFalse(valid("com.lauraco.leafvox.pro", future))
     }
 }

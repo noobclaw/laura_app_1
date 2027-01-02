@@ -81,6 +81,10 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+    override fun onResume() {
+        super.onResume()
+        player.store.restore()
+    }
     override fun onStop() { player.save(); super.onStop() }
     fun review() {
         val manager = ReviewManagerFactory.create(this)
@@ -106,9 +110,14 @@ fun AppScreen(p: SpeechController, activity: MainActivity,dark: Boolean,toggleDa
         }
     }
     if (sharing) SharePanel(p.doc,activity) { sharing = false }
-    if (p.error != 0 || p.store.failed) {
-        fun close() { p.error = 0; p.store.failed = false }
-        AlertDialog(onDismissRequest = ::close,text = { Text(tr(if (p.error != 0) p.error else R.string.error_message)) },
+    val message = when {
+        p.error != 0 -> p.error
+        p.store.failed -> R.string.error_message
+        else -> p.store.statusRes
+    }
+    if (message != 0) {
+        fun close() { p.error = 0; p.store.failed = false; p.store.statusRes = 0 }
+        AlertDialog(onDismissRequest = ::close,text = { Text(tr(message)) },
             confirmButton = { TextButton(onClick = ::close) { Text(tr(R.string.done)) } })
     }
     LaunchedEffect(p.milestone) {

@@ -2,7 +2,6 @@ package com.lauraco.leafvox
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -34,11 +33,19 @@ import java.util.Locale
         }
     }
 }
-@Composable fun Privacy(activity: MainActivity) {
-    TextButton(onClick = {
-        runCatching { activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://256btc.com/privacy/"))) }
-    }) { Text(tr(R.string.privacy)) }
+@Composable private fun StoreLinks(store: StoreManager, activity: MainActivity, showManage: Boolean) {
+    fun open(url: String) {
+        runCatching { activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+            .onFailure { store.failed = true }
+    }
+    TextButton(onClick = store::restorePurchases, enabled = !store.restoring) { Text(tr(R.string.restore)) }
+    if (showManage) {
+        TextButton(onClick = { store.manageSubscriptions(activity) }) { Text(tr(R.string.manage_subscription)) }
+    }
+    TextButton(onClick = { open("https://256btc.com/privacy/") }) { Text(tr(R.string.privacy)) }
+    TextButton(onClick = { open("https://play.google.com/about/play-terms/") }) { Text(tr(R.string.terms)) }
 }
+
 @Composable fun SettingsView(p: SpeechController,activity: MainActivity,dark: Boolean,toggleDark: (Boolean)->Unit,
                             go: (Screen)->Unit,back: ()->Unit) {
     Column(Modifier.verticalScroll(rememberScrollState()).padding(18.dp),verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -47,13 +54,14 @@ import java.util.Locale
         Column(Modifier.fillMaxWidth().background(Forest,Round).clickable { go(Screen.Voices) }.padding(20.dp)) {
             CompositionLocalProvider(LocalContentColor provides Color.White) {
                 Heading(tr(if (p.store.pro) R.string.active_pro else R.string.pro),25)
+                Text(tr(R.string.yearly), fontWeight = FontWeight.Bold)
                 Text(tr(R.string.voices)+"  ›")
             }
         }
         Panel {
             LanguagePicker(tr(R.string.language),p.shelf.language,languages) { p.update(p.shelf.copy(language = it)) }
             HorizontalDivider()
-            Privacy(activity)
+            StoreLinks(p.store, activity, showManage = true)
         }
         Heading(tr(R.string.defaults),19)
         Panel {
@@ -65,13 +73,15 @@ import java.util.Locale
         }
         Panel {
             TextButton(onClick = activity::review) { Text(tr(R.string.rate)) }
-            TextButton(onClick = p.store::restore) { Text(tr(R.string.restore)) }
             Text(tr(R.string.about)+" · LeafVox 1.0")
         }
     }
 }
 @Composable fun VoicesAndPaywallView(p: SpeechController,activity: MainActivity,back: ()->Unit) {
     val store = p.store
+    LaunchedEffect(Unit) {
+        if (store.yearlyPrice == null && !store.pro) store.connect()
+    }
     Column(Modifier.verticalScroll(rememberScrollState()).padding(18.dp),verticalArrangement = Arrangement.spacedBy(14.dp)) {
         TextButton(onClick = back) { Text("‹ "+tr(R.string.back)) }
         Heading(tr(R.string.voices))
@@ -112,25 +122,46 @@ import java.util.Locale
                 Column(Modifier.fillMaxWidth().padding(22.dp),verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     Text("LeafVox",fontFamily = Serif,fontWeight = FontWeight.Bold,color = Color(0xFFFFCD83))
                     Heading(tr(if (store.pro) R.string.active_pro else R.string.pro),29)
-                    if (!store.pro) {
-                        Text(store.price ?: tr(R.string.not_available),fontSize = if (store.price == null) 17.sp else 34.sp,
-                            fontWeight = FontWeight.Bold,lineHeight = 40.sp)
-                        Text(tr(R.string.once),color = Color(0xFFFFCD83))
-                        Text(tr(R.string.compare),fontSize = 13.sp)
-                    }
                     HorizontalDivider(color = Color.White.copy(alpha = .24f))
                     listOf(R.string.unlimited,R.string.layout,R.string.clean).forEach { Text("✓   "+tr(it)) }
-                    if (!store.pro) {
-                        Button(onClick = { store.buy(activity) },enabled = store.price != null,modifier = Modifier.fillMaxWidth(),
-                            colors = ButtonDefaults.buttonColors(containerColor = Paper,contentColor = Emerald)) { Text(tr(R.string.unlock)) }
-                        Text(tr(R.string.preview),fontSize = 12.sp)
-                    }
+                    HorizontalDivider(color = Color.White.copy(alpha = .24f))
+                    AnnualSubscription(store, activity)
                 }
             }
         }
-        Row(Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.SpaceEvenly) {
-            TextButton(onClick = store::restore) { Text(tr(R.string.restore)) }
-            Privacy(activity)
+        Text(tr(R.string.auto_renew_terms), fontSize = 14.sp, lineHeight = 20.sp)
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            StoreLinks(store, activity, showManage = !store.pro)
+        }
+    }
+}
+
+@Composable private fun AnnualSubscription(store: StoreManager, activity: MainActivity) {
+    val price = store.yearlyPrice
+    val colors = ButtonDefaults.buttonColors(containerColor = Paper, contentColor = Emerald)
+    Text(tr(R.string.yearly), color = Color(0xFFFFCD83), fontWeight = FontWeight.Bold, fontSize = 18.sp)
+    when {
+        store.pro -> {
+            Button(onClick = { store.manageSubscriptions(activity) }, colors = colors) {
+                Text(tr(R.string.manage_subscription))
+            }
+        }
+        store.loadingProducts -> CircularProgressIndicator(color = Color.White)
+        price == null -> {
+            Text(tr(R.string.not_available))
+            Button(onClick = store::connect, colors = colors) { Text(tr(R.string.retry)) }
+        }
+        else -> {
+            Text(price + tr(R.string.per_year), fontWeight = FontWeight.Bold, fontSize = 23.sp, lineHeight = 28.sp)
+            if (store.yearlyHasFreeTrial) {
+                Text(tr(R.string.trial_then, price), fontSize = 14.sp, lineHeight = 20.sp)
+            }
+            Button(onClick = { store.buy(activity) }, enabled = !store.purchasing,
+                modifier = Modifier.fillMaxWidth(), colors = colors) {
+                if (store.purchasing) CircularProgressIndicator(Modifier.size(22.dp), color = Paper)
+                else Text(tr(if (store.yearlyHasFreeTrial) R.string.start_trial else R.string.subscribe))
+            }
+            Text(tr(R.string.preview), fontSize = 13.sp)
         }
     }
 }
