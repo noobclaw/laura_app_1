@@ -30,6 +30,7 @@ struct SettingsView: View {
             Text(k.t("metric")).tag(true)
         }.pickerStyle(.segmented)
         Button(k.t("filters")) { k.page = "filters" }
+        if store.pro { Text(k.t("active")).font(.footnote) }
         StoreControls()
         Button(k.t("backup")) {
             do { k.export(try k.w.snapshot(),"mealpack") } catch { k.errorKey = "failed" }

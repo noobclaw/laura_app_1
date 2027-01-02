@@ -2,11 +2,10 @@ import SwiftUI
 import StoreKit
 
 enum Tier: String, CaseIterable {
-    case annual, monthly, lifetime
-    var id: String { "com.lauraco.panlio.pro." + rawValue }
+    case annual
+    var id: String { "com.lauraco.panlio.pro.annual" }
     func cta(_ eligible: Bool) -> String {
-        if self == .lifetime { return "unlock" }
-        return self == .annual && eligible ? "trial_cta" : "subscribe"
+        eligible ? "trial_cta" : "subscribe"
     }
 }
 let privacyURL = URL(string:"https://256btc.com/privacy/")!
@@ -28,15 +27,16 @@ let termsURL = URL(string:"https://www.apple.com/legal/internet-services/itunes/
     var pro: Bool { active != nil }
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        if defaults.double(forKey:"until") > Date().timeIntervalSince1970 {
-            active = Tier(rawValue:defaults.string(forKey:"tier") ?? "")
+        if defaults.string(forKey:"tier") == Tier.annual.rawValue,
+           defaults.double(forKey:"until") > Date().timeIntervalSince1970 {
+            active = .annual
         }
     }
     func start() async {
         if listener == nil {
             listener = Task { [weak self] in
                 for await event in StoreKit.Transaction.updates {
-                    guard case let .verified(t) = event, Tier.allCases.contains(where:{ $0.id == t.productID }) else { continue }
+                    guard case let .verified(t) = event, t.productID == Tier.annual.id else { continue }
                     await self?.refresh()
                     await t.finish()
                 }
@@ -47,8 +47,12 @@ let termsURL = URL(string:"https://www.apple.com/legal/internet-services/itunes/
         defer { fetching = false }
         await refresh()
         do {
-            let fetched = try await Product.products(for:Tier.allCases.map(\.id))
-            for tier in Tier.allCases { prices[tier] = fetched.first { $0.id == tier.id } }
+            let fetched = try await Product.products(for:[Tier.annual.id])
+            prices[.annual] = fetched.first { product in
+                guard product.id == Tier.annual.id, product.type == .autoRenewable,
+                      let period = product.subscription?.subscriptionPeriod else { return false }
+                return period.unit == .year && period.value == 1
+            }
             await updateEligibility()
         } catch { failed = true }
     }
@@ -60,26 +64,26 @@ let termsURL = URL(string:"https://www.apple.com/legal/internet-services/itunes/
             eligible = await sub.isEligibleForIntroOffer
         }
     }
-    nonisolated static func valid(revoked: Date?, expiration: Date?, lifetime: Bool, now: Date = Date()) -> Bool {
-        revoked == nil && (lifetime || (expiration ?? .distantPast) > now)
+    nonisolated static func valid(revoked: Date?, expiration: Date?, now: Date = Date()) -> Bool {
+        guard revoked == nil, let expiration else { return false }
+        return expiration > now
     }
     func refresh() async {
         generation += 1
         let ticket = generation
-        var best: Tier?, end = Date.distantPast
+        var end = Date.distantPast
         for await event in StoreKit.Transaction.currentEntitlements {
-            guard case let .verified(t) = event, !t.isUpgraded,
-                  let tier = Tier.allCases.first(where:{ $0.id == t.productID }),
-                  Self.valid(revoked:t.revocationDate,expiration:t.expirationDate,lifetime:tier == .lifetime) else { continue }
-            let date = t.expirationDate ?? .distantFuture
-            if date > end { best = tier; end = date }
+            guard case let .verified(t) = event, t.productID == Tier.annual.id,
+                  !t.isUpgraded, let date = t.expirationDate,
+                  Self.valid(revoked:t.revocationDate,expiration:date) else { continue }
+            end = max(end,date)
         }
         guard ticket == generation else { return }
-        active = best
+        active = end > Date() ? .annual : nil
         defaults.set(end.timeIntervalSince1970,forKey:"until")
-        defaults.set(best?.rawValue,forKey:"tier")
+        defaults.set(active?.rawValue,forKey:"tier")
         expiry?.cancel()
-        if best != nil && best != .lifetime {
+        if pro {
             let delay = max(1,min(86400,end.timeIntervalSinceNow+1))
             expiry = Task { [weak self] in
                 do { try await Task.sleep(nanoseconds:UInt64(delay*1e9)) } catch { return }
@@ -97,7 +101,7 @@ let termsURL = URL(string:"https://www.apple.com/legal/internet-services/itunes/
         do {
             let result = try await product.purchase()
             switch result {
-            case .success(.verified(let transaction)):
+            case .success(.verified(let transaction)) where transaction.productID == Tier.annual.id:
                 await refresh()
                 await transaction.finish()
             case .userCancelled, .pending: break

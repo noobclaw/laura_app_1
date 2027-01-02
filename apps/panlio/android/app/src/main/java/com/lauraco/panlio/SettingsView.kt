@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -15,8 +14,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.*
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import kotlinx.coroutines.*
@@ -60,6 +57,7 @@ import kotlinx.coroutines.*
         Pill(t("metric"),w.metric) { update(w.copy(metric=true)) }
     }
     Pill(t("filters")) { page="filters" }
+    if (store.pro) Text(t("active"),fontSize=13.sp)
     StoreControls()
     Pill(t("backup")) { save.launch("Panlio-"+w.revision+".mealpack") }
     Pill(t("load_backup")) { openBackup.launch(arrayOf("*/*")) }
@@ -94,7 +92,6 @@ import kotlinx.coroutines.*
 }
 
 @Composable fun Kitchen.PaywallView() {
-    var selected by remember { mutableStateOf(Tier.annual) }
     Column(Modifier.fillMaxWidth(),horizontalAlignment=Alignment.CenterHorizontally,
         verticalArrangement=Arrangement.spacedBy(10.dp)) {
         Brand()
@@ -105,22 +102,21 @@ import kotlinx.coroutines.*
             }
         }
         val active = store.active
+        val price = store.price(Tier.entries.single())
         when {
             active != null -> {
                 Badge("Panlio Pro · "+t(active.name),sage)
-                if (active != Tier.lifetime) Text(t("active"))
+                Text(t("active"))
             }
             store.fetching || (!store.ready && !store.failed && !store.busy) -> CircularProgressIndicator()
-            store.failed || Tier.entries.any { store.price(it) == null } -> {
+            store.failed || price == null -> {
                 Text(t("store_error"))
                 Pill(t("retry")) { store.connect() }
             }
             else -> {
-                Tier.entries.forEach { tier ->
-                    PriceCard(tier,store.price(tier).orEmpty(),tier == selected) { selected = tier }
-                }
-                MainButton(t(selected.cta(store.eligible)),store.ready && !store.restoring) {
-                    store.buy(activity,selected)
+                AnnualPlan(price)
+                MainButton(t(Tier.annual.cta(store.eligible)),store.ready && !store.restoring) {
+                    store.buy(activity)
                 }
             }
         }
@@ -131,27 +127,18 @@ import kotlinx.coroutines.*
     }
 }
 
-@Composable private fun Kitchen.PriceCard(tier: Tier, price: String, selected: Boolean, choose: () -> Unit) {
-    val period = when (tier) {
-        Tier.annual -> "per_year"
-        Tier.monthly -> "per_month"
-        Tier.lifetime -> "once"
-    }
-    Box(Modifier.clickable(onClick=choose)) {
-        Tile(selected) {
+@Composable private fun Kitchen.AnnualPlan(price: String) {
+    Box(Modifier.shadow(4.dp,RoundedCornerShape(20.dp))) {
+        Tile(selected=true) {
             Row(verticalAlignment=Alignment.CenterVertically) {
-                Icon(if (selected) Icons.Outlined.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
-                    null,tint=if (selected) terra else muted)
-                Column(Modifier.weight(1f).padding(horizontal=8.dp)) {
-                    Text(t(tier.name),fontWeight=FontWeight.Bold)
-                    if (tier == Tier.annual && store.eligible) {
-                        Text(String.format(t("trial"),price),color=MaterialTheme.colorScheme.primary,fontSize=13.sp)
-                    } else if (tier == Tier.lifetime) Text(t("no_renew"),fontSize=13.sp)
-                }
+                Text(t(Tier.annual.name),Modifier.weight(1f),fontWeight=FontWeight.Bold)
                 Column(horizontalAlignment=Alignment.End) {
                     Text(price,fontWeight=FontWeight.Bold,fontSize=22.sp)
-                    Text(t(period),fontSize=13.sp)
+                    Text(t("per_year"),fontSize=13.sp)
                 }
+            }
+            if (store.eligible) {
+                Text(String.format(t("trial"),price),color=MaterialTheme.colorScheme.primary,fontSize=14.sp)
             }
         }
     }

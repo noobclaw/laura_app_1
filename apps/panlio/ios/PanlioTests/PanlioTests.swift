@@ -203,18 +203,21 @@ final class PanlioTests: XCTestCase {
         }
         var w = Workspace(); w.demo(14); w.saveTemplate(14); w.recipes = [RecipeImporter.text(v.ocr)]; w.checked = ["14/"+w.rows(14)[0].signature]
         let saved = try w.snapshot()
-        XCTAssertFalse(SubscriptionStore.valid(revoked:Date(),expiration:.distantFuture,lifetime:false))
-        XCTAssertFalse(SubscriptionStore.valid(revoked:nil,expiration:.distantPast,lifetime:false))
+        let now = Date()
+        XCTAssertTrue(SubscriptionStore.valid(revoked:nil,expiration:.distantFuture,now:now))
+        XCTAssertFalse(SubscriptionStore.valid(revoked:now,expiration:.distantFuture,now:now))
+        XCTAssertFalse(SubscriptionStore.valid(revoked:nil,expiration:.distantPast,now:now))
+        XCTAssertFalse(SubscriptionStore.valid(revoked:nil,expiration:now,now:now))
+        XCTAssertFalse(SubscriptionStore.valid(revoked:nil,expiration:nil,now:now))
         XCTAssertTrue(q.permits(.next,pro:false,existing:!w.weekMeals(14).isEmpty))
         XCTAssertFalse(q.permits(.next,pro:false)); XCTAssertFalse(q.permits(.save_week,pro:false))
         XCTAssertEqual(try Workspace.decode(saved),w)
     }
     func testTC17Store() {
+        XCTAssertEqual(v.products,["com.lauraco.panlio.pro.annual"])
         XCTAssertEqual(Tier.allCases.map(\.id),v.products)
         XCTAssertEqual(Tier.annual.cta(false),"subscribe")
         XCTAssertEqual(Tier.annual.cta(true),"trial_cta")
-        XCTAssertEqual(Tier.monthly.cta(true),"subscribe")
-        XCTAssertEqual(Tier.lifetime.cta(true),"unlock")
         XCTAssertEqual(privacyURL.absoluteString,"https://256btc.com/privacy/")
         XCTAssertEqual(termsURL.absoluteString,"https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")
         for key in ["legal","restore","manage","terms","privacy","free_plan"] {

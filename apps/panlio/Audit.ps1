@@ -138,6 +138,9 @@ try {
         Where-Object { $_.Extension -in '.swift','.kt','.kts','.strings','.xml','.plist' })
     foreach ($file in $sources) {
         $code = Read-Source $file.FullName
+        if ($file.Name -ne 'PanlioTests.kt') {
+            Require-Panlio ($code -notmatch 'pro\.(?:monthly|lifetime)\b') "retired product ID in $file"
+        }
         Require-Panlio ($code -notmatch '(?:\$(?![0-9](?:\D|$))\s*\d+|\$\d+[.,]\d{2}\b|[\u00a3\u20ac\u00a5\u20a9\u20b9]\s*\d+(?:[.,]\d+)?|\d+[.,]\d{2}\s*(?:USD|EUR|GBP|[$\u00a3\u20ac\u00a5\u20a9\u20b9]))') "literal price in $file"
         Require-Panlio ($code -notmatch '(?:[" >]|^)\$\d(?:[" <]|$)' -or $file.Extension -eq '.swift') "literal dollar amount in $file"
         Require-Panlio ($code -notmatch '"\$\d"') "single digit dollar price in $file"
@@ -224,10 +227,25 @@ try {
         Require-Panlio ($titles.Count -eq 12 -and ($counts -join ',') -eq ($vectors.counts -join ',')) 'archive accounting'
         Write-Output "Archive verified - $imported imported, $($counts[1]) skipped, $bad failed of $total"
     } finally { $archive.Dispose() }
-    $ids = @($config.products[0].productID) + @($config.subscriptionGroups[0].subscriptions.productID)
+    $annual = 'com.lauraco.panlio.pro.annual'
+    Require-Panlio ($config.products.Count -eq 0 -and $config.nonRenewingSubscriptions.Count -eq 0) 'only auto-renewable products allowed'
+    Require-Panlio ($config.subscriptionGroups.Count -eq 1 -and $config.subscriptionGroups[0].subscriptions.Count -eq 1) 'one subscription group and one plan required'
+    $plan = $config.subscriptionGroups[0].subscriptions[0]
+    Require-Panlio ($plan.type -ceq 'RecurringSubscription' -and $plan.recurringSubscriptionPeriod -ceq 'P1Y') 'annual subscription period'
+    $intro = $plan.introductoryOffer
+    Require-Panlio ($intro.paymentMode -ceq 'free' -and $intro.numberOfPeriods -eq 1 -and $intro.subscriptionPeriod -cin 'P1W','P7D') 'seven-day free trial'
+    Check-KeySet @($annual) $vectors.products 'annual-only billing fixture'
+    $ids = @($config.subscriptionGroups[0].subscriptions.productID)
     Check-KeySet $vectors.products $ids 'StoreKit product IDs'
     Write-Output "36 starters, $($catalog.ingredients.Count) ingredients, $aliases unit aliases, migration and billing fixtures"
     $android = "$main/java/com/lauraco/panlio"
+    foreach ($key in 'monthly','lifetime','per_month','once','unlock','no_renew') {
+        Require-Panlio ($baseKeys -notcontains $key) "retired paywall key $key"
+    }
+    $swiftStore = Read-Source "$ios/SubscriptionStore.swift"
+    $playStore = Read-Source "$android/SubscriptionStore.kt"
+    Require-Panlio ($swiftStore.Contains($annual) -and $swiftStore -match 'case\s+annual\s*\r?\n' -and $swiftStore -notmatch '\b(monthly|lifetime)\b') 'annual-only StoreKit tier'
+    Require-Panlio ($playStore.Contains($annual) -and $playStore -match 'enum class Tier\s*\{\s*annual\s*;' -and $playStore -notmatch '\b(monthly|lifetime|INAPP)\b') 'annual-only Play tier'
     $swiftWall = Read-Source "$ios/PaywallView.swift"
     $playWall = Read-Source "$android/SettingsView.kt"
     foreach ($token in 'Tier.annual','Tier.allCases','displayPrice','store.eligible','"legal"','"restore"','"manage"','"free_plan"','"terms"','"privacy"') {

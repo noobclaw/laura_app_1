@@ -24,7 +24,6 @@ struct StoreControls: View {
 struct PaywallView: View {
     @EnvironmentObject var k: Kitchen
     @EnvironmentObject var store: SubscriptionStore
-    @State private var selection = Tier.annual
     var body: some View {
         ScrollView {
             VStack(spacing:12) {
@@ -55,45 +54,35 @@ struct PaywallView: View {
     @ViewBuilder var offers: some View {
         if let active = store.active {
             Text("Panlio Pro · "+k.t(active.rawValue)).badge()
-            if active != .lifetime { Text(k.t("active")).multilineTextAlignment(.center) }
+            Text(k.t("active")).multilineTextAlignment(.center)
         } else if store.fetching {
             ProgressView()
-        } else if store.prices.count != Tier.allCases.count {
+        } else if store.prices.count == Tier.allCases.count, let price = store.prices[.annual]?.displayPrice {
+            annualPlan(price:price)
+            Button { Task { await store.buy(.annual) } } label: {
+                if store.loading { ProgressView() }
+                else { Text(k.t(Tier.annual.cta(store.eligible))).primaryAction() }
+            }.disabled(store.loading || store.restoring)
+        } else {
             Text(k.t("store_error")).multilineTextAlignment(.center)
             Button(k.t("retry")) { Task { await store.start() } }
-        } else {
-            ForEach(Tier.allCases,id:\.self) { tier in
-                if let price = store.prices[tier]?.displayPrice {
-                    plan(tier,price:price)
-                }
-            }
-            Button { Task { await store.buy(selection) } } label: {
-                if store.loading { ProgressView() }
-                else { Text(k.t(selection.cta(store.eligible))).primaryAction() }
-            }.disabled(store.loading || store.restoring)
         }
     }
 
-    func plan(_ tier: Tier,price: String) -> some View {
-        let period = tier == .annual ? "per_year" : (tier == .monthly ? "per_month" : "once")
-        return Button { selection = tier } label: {
+    private func annualPlan(price: String) -> some View {
+        VStack(alignment:.leading,spacing:8) {
             HStack {
-                Image(systemName:selection == tier ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(selection == tier ? Ceramic.terra : Ceramic.muted)
-                VStack(alignment:.leading,spacing:5) {
-                    Text(k.t(tier.rawValue)).font(Ceramic.bold)
-                    if tier == .annual && store.eligible {
-                        Text(String(format:k.t("trial"),price)).font(.caption).foregroundStyle(Ceramic.accent)
-                    } else if tier == .lifetime {
-                        Text(k.t("no_renew")).font(.caption)
-                    }
-                }
+                Text(k.t(Tier.annual.rawValue)).font(Ceramic.bold)
                 Spacer()
                 VStack(alignment:.trailing) {
                     Text(price).font(.title2.bold())
-                    Text(k.t(period)).font(.caption)
+                    Text(k.t("per_year")).font(.caption)
                 }
-            }.ceramic(selection == tier)
-        }.rowStyle().multilineTextAlignment(.leading)
+            }
+            if store.eligible {
+                Text(String(format:k.t("trial"),price)).font(.subheadline).foregroundStyle(Ceramic.accent)
+            }
+        }.ceramic(true)
+            .shadow(color:.black.opacity(0.08),radius:6,y:3)
     }
 }

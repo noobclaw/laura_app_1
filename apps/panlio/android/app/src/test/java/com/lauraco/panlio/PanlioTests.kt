@@ -1,6 +1,7 @@
 package com.lauraco.panlio
 
 import android.graphics.BitmapFactory
+import com.android.billingclient.api.Purchase
 import kotlinx.serialization.json.*
 import org.junit.Assert.*
 import org.junit.Before
@@ -193,6 +194,21 @@ class PanlioTests {
         store.close()
     }
     @Test fun testTC16Expiry() {
+        val expected = "com.lauraco.panlio"
+        val annual = listOf(Tier.annual.id)
+        fun valid(state: Int = Purchase.PurchaseState.PURCHASED, acknowledged: Boolean = true,
+                  products: List<String> = annual, packageName: String = expected) =
+            SubscriptionStore.isValidSubscriptionPurchase(state, acknowledged, products, packageName, expected)
+        assertTrue(valid())
+        assertFalse(valid(acknowledged=false))
+        assertFalse(valid(state=Purchase.PurchaseState.PENDING))
+        assertFalse(valid(state=Purchase.PurchaseState.UNSPECIFIED_STATE))
+        assertFalse(valid(packageName="com.example.other"))
+        assertFalse(valid(products=listOf("com.lauraco.panlio.pro.monthly")))
+        assertFalse(valid(products=listOf("com.lauraco.panlio.pro.lifetime")))
+        assertFalse(valid(products=emptyList()))
+        assertFalse(valid(products=annual + "other"))
+
         var q=Quota().committed(Action.web,0,false)
         assertEquals(0,q.web)
         listOf(Action.web,Action.scan,Action.bulk).forEachIndexed { i,a ->
@@ -209,11 +225,10 @@ class PanlioTests {
         assertEquals(w,Workspace.decode(saved))
     }
     @Test fun testTC17Store() {
+        assertEquals(listOf("com.lauraco.panlio.pro.annual"),strings("products"))
         assertEquals(strings("products"),Tier.entries.map { it.id })
         assertEquals("subscribe",Tier.annual.cta(false))
         assertEquals("trial_cta",Tier.annual.cta(true))
-        assertEquals("subscribe",Tier.monthly.cta(true))
-        assertEquals("unlock",Tier.lifetime.cta(true))
         assertEquals("https://256btc.com/privacy/",privacyURL)
         assertEquals("https://play.google.com/about/play-terms/",termsURL)
         val app=RuntimeEnvironment.getApplication()
