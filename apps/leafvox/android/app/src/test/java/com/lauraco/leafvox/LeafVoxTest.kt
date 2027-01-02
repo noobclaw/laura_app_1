@@ -85,9 +85,6 @@ class LeafVoxTest {
         assertFalse(Shelf(List(3) { document() }).canImportFree)
         assertTrue(document().copy(previewSeconds = 299).canPreview)
         assertFalse(document().copy(previewSeconds = 300).canPreview)
-        assertEquals("com.lauraco.leafvox.pro_yearly", StoreManager.YEARLY_PRODUCT_ID)
-        assertEquals("com.lauraco.leafvox.pro_monthly", StoreManager.MONTHLY_PRODUCT_ID)
-        assertEquals(SubscriptionPlan.entries.map { it.productId }.toSet(), StoreManager.PRODUCT_IDS)
     }
     @Test fun tc09Png() {
         val image = ShareCardRenderer.bitmap(document(),true)
@@ -111,11 +108,16 @@ class LeafVoxTest {
             val trial = strings.getValue("trial_then")
             assertTrue(trial.contains("%1\$s"))
             assertEquals(1, trial.count { it == '%' })
+            if (file.parentFile.name == "values") {
+                for (term in listOf("Monthly", "Lifetime", "One-time")) {
+                    assertFalse(strings.values.any { it.contains(term, ignoreCase = true) })
+                }
+            }
             strings.keys
         }
         assertEquals(1,keys.distinct().size)
         assertTrue(keys.first().size >= 70)
-        assertTrue(keys.first().containsAll(listOf("auto_renew_terms", "manage_subscription", "terms")))
+        assertTrue(keys.first().containsAll(listOf("yearly", "per_year", "auto_renew_terms", "manage_subscription", "terms")))
     }
     @Test fun tc11SubscriptionValidation() {
         val expected = "com.lauraco.leafvox"
@@ -126,8 +128,12 @@ class LeafVoxTest {
             packageName: String = expected
         ) = StoreManager.isValidSubscriptionPurchase(state, acknowledged, listOf(product), packageName, expected)
 
+        assertEquals("com.lauraco.leafvox.pro_yearly", StoreManager.YEARLY_PRODUCT_ID)
         assertTrue(valid(StoreManager.YEARLY_PRODUCT_ID))
-        assertTrue(valid(StoreManager.MONTHLY_PRODUCT_ID))
+        val monthly = "com.lauraco.leafvox.pro_monthly"
+        assertFalse(valid(monthly))
+        assertFalse(StoreManager.isValidSubscriptionPurchase(
+            Purchase.PurchaseState.PURCHASED, true, listOf(StoreManager.YEARLY_PRODUCT_ID, monthly), expected, expected))
         assertFalse(valid(acknowledged = false))
         assertFalse(valid(state = Purchase.PurchaseState.PENDING))
         assertFalse(valid(state = Purchase.PurchaseState.UNSPECIFIED_STATE))

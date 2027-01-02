@@ -12,6 +12,7 @@ struct SettingsView: View {
                 NavigationLink { VoicesAndPaywallView() } label: {
                     VStack(alignment:.leading,spacing:9) {
                         Text(lib.t(store.pro ? "active_pro":"pro")).font(.editorial(26))
+                        Text(lib.t("yearly")).font(.inter(15,true))
                         Label(lib.t("voices"),systemImage:"waveform")
                     }.foregroundStyle(.white).padding(.vertical,10)
                 }.listRowBackground(Color.forest)

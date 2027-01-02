@@ -23,7 +23,6 @@ struct VoicesAndPaywallView: View {
     @EnvironmentObject var studio: KokoroStudioEngine
     @EnvironmentObject var store: StoreManager
     @Environment(\.dismiss) var dismiss
-    @State private var selectedPlan: SubscriptionPlan = .yearly
     var eligible: Bool { player.doc.lockedLanguage.hasPrefix("en") && (store.pro || player.doc.canPreview) }
     var body: some View {
         ScrollView {
@@ -77,10 +76,7 @@ struct VoicesAndPaywallView: View {
             }.padding(18)
         }.background(Color.paper).navigationBarTitleDisplayMode(.inline)
             .toolbar { Button(lib.t("done")) { dismiss() } }
-            .task { if store.products.count < 2 { await store.loadProducts() } }
-            .onChange(of: Set(store.products.keys), initial: true) { _, plans in
-                if !plans.contains(selectedPlan), let onlyPlan = plans.first { selectedPlan = onlyPlan }
-            }
+            .task { if store.product == nil && !store.pro { await store.loadProducts() } }
             .modifier(StoreAlert())
     }
 
@@ -92,65 +88,34 @@ struct VoicesAndPaywallView: View {
             ForEach([lib.t("unlimited"),"Kokoro Studio",lib.t("layout")+" · "+lib.t("clean")],id:\.self) {
                 Label($0,systemImage:"checkmark").tint(.orange)
             }
-            if let plan = store.activePlan {
-                Text(lib.t(plan == .yearly ? "yearly" : "monthly")).font(.inter(18,true))
+            Divider().overlay(.white.opacity(0.3))
+            Text(lib.t("yearly")).font(.inter(18,true)).foregroundStyle(Color(hex:0xFFCD83))
+            if store.pro {
                 Button(lib.t("manage_subscription")) { Task { await store.manageSubscriptions() } }
                     .buttonStyle(.borderedProminent).tint(Color(hex:0xF7F4EC)).foregroundStyle(Color(hex:0x14453D))
-            } else if store.loadingProducts && store.products.isEmpty {
+            } else if store.loadingProducts {
                 ProgressView().tint(.white).frame(maxWidth:.infinity)
-            } else if store.products.isEmpty {
-                Text(lib.t("not_available"))
-                retryButton
-            } else {
-                ForEach(SubscriptionPlan.allCases, id: \.self) { plan in
-                    if let product = store.products[plan] { planCard(plan, product) }
+            } else if let product = store.product {
+                Text(product.displayPrice + lib.t("per_year")).font(.inter(23,true))
+                if store.eligibleForTrial {
+                    Text(String(format:lib.t("trial_then"),product.displayPrice)).font(.inter(14))
                 }
-                Button { Task { await store.buy(selectedPlan) } } label: {
+                Button { Task { await store.buy() } } label: {
                     Group {
                         if store.purchasing { ProgressView().tint(Color(hex:0x14453D)) }
-                        else if selectedPlan == .yearly && store.eligibleForTrial { Text(lib.t("start_trial")) }
-                        else { Text(lib.t("subscribe")) }
+                        else { Text(lib.t(store.eligibleForTrial ? "start_trial" : "subscribe")) }
                     }.font(.inter(16,true)).frame(maxWidth:.infinity).padding()
                         .foregroundStyle(Color(hex:0x14453D)).background(Color(hex:0xF7F4EC),in:Capsule())
-                }.disabled(store.purchasing || store.products[selectedPlan] == nil)
+                }.disabled(store.purchasing)
                 Text(lib.t("preview")).font(.inter(13))
-                if store.products.count < 2 { retryButton }
+            } else {
+                Text(lib.t("not_available"))
+                Button(lib.t("retry")) { Task { await store.loadProducts() } }
+                    .buttonStyle(.borderedProminent).tint(Color(hex:0xF7F4EC)).foregroundStyle(Color(hex:0x14453D))
             }
         }.frame(maxWidth:.infinity,alignment:.leading).padding(22).foregroundStyle(.white)
             .background(alignment:.topTrailing) { Etching().frame(width:133,height:180).opacity(0.65) }
             .background(Color.forest,in:RoundedRectangle(cornerRadius:24))
-    }
-
-    private var retryButton: some View {
-        Button(lib.t("retry")) { Task { await store.loadProducts() } }
-            .buttonStyle(.borderedProminent).tint(Color(hex:0xF7F4EC)).foregroundStyle(Color(hex:0x14453D))
-            .disabled(store.loadingProducts)
-    }
-
-    private func planCard(_ plan: SubscriptionPlan, _ product: Product) -> some View {
-        let annual = plan == .yearly
-        let selected = selectedPlan == plan
-        let gold = Color(hex:0xFFCD83)
-        return Button { selectedPlan = plan } label: {
-            VStack(alignment:.leading,spacing:8) {
-                HStack {
-                    Image(systemName:selected ? "checkmark.circle.fill" : "circle")
-                        .foregroundStyle(selected ? gold : .white)
-                    Text(lib.t(annual ? "yearly" : "monthly")).font(.inter(16,true))
-                    Spacer(minLength:0)
-                    if annual {
-                        Text(lib.t("best_value")).font(.inter(12,true)).padding(.horizontal,9).padding(.vertical,5)
-                            .foregroundStyle(Color(hex:0x14453D)).background(gold,in:Capsule())
-                    }
-                }
-                Text(product.displayPrice + lib.t(annual ? "per_year" : "per_month")).font(.inter(21,true))
-                if annual && store.eligibleForTrial {
-                    Text(String(format:lib.t("trial_then"),product.displayPrice)).font(.inter(14))
-                }
-            }.multilineTextAlignment(.leading).padding(13)
-                .background(.white.opacity(selected ? 0.12 : 0.04),in:RoundedRectangle(cornerRadius:15))
-                .overlay(RoundedRectangle(cornerRadius:15).stroke(selected ? gold : .white.opacity(0.4),lineWidth:selected ? 2 : 1))
-        }.buttonStyle(.plain).accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     func choice(_ icon: String,_ label: String,_ subtitle: String,_ selected: Bool) -> some View {

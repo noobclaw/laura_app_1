@@ -42,10 +42,7 @@
     <string name="subscribe">订阅</string>
     <string name="start_trial">开始免费试用</string>
     <string name="yearly">按年订阅</string>
-    <string name="monthly">按月订阅</string>
     <string name="per_year">/年</string>
-    <string name="per_month">/月</string>
-    <string name="best_value">最划算</string>
     <string name="trial_then">免费试用 7 天，之后每年 %1$s</string>
     <string name="manage_subscription">管理订阅</string>
     <string name="terms">使用条款</string>

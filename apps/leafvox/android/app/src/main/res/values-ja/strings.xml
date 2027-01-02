@@ -41,11 +41,8 @@
     <string name="unlock">LeafVox Pro を利用する</string>
     <string name="subscribe">登録する</string>
     <string name="start_trial">無料トライアルを開始</string>
-    <string name="yearly">年額プラン</string>
-    <string name="monthly">月額プラン</string>
+    <string name="yearly">年間サブスクリプション</string>
     <string name="per_year">/年</string>
-    <string name="per_month">/月</string>
-    <string name="best_value">一番お得</string>
     <string name="trial_then">7日間の無料トライアル後は年額%1$s</string>
     <string name="manage_subscription">サブスクリプションの管理</string>
     <string name="terms">利用規約</string>

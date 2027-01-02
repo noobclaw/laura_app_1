@@ -41,11 +41,8 @@
     <string name="unlock">Desbloquear LeafVox Pro</string>
     <string name="subscribe">Suscribirme</string>
     <string name="start_trial">Iniciar prueba gratuita</string>
-    <string name="yearly">Anual</string>
-    <string name="monthly">Mensual</string>
+    <string name="yearly">Suscripción anual</string>
     <string name="per_year">/año</string>
-    <string name="per_month">/mes</string>
-    <string name="best_value">Mejor precio</string>
     <string name="trial_then">7 días de prueba gratis y después %1$s/año</string>
     <string name="manage_subscription">Gestionar suscripción</string>
     <string name="terms">Términos de uso</string>

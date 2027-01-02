@@ -2,11 +2,6 @@ package com.lauraco.leafvox
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.semantics.Role
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -59,6 +54,7 @@ import java.util.Locale
         Column(Modifier.fillMaxWidth().background(Forest,Round).clickable { go(Screen.Voices) }.padding(20.dp)) {
             CompositionLocalProvider(LocalContentColor provides Color.White) {
                 Heading(tr(if (p.store.pro) R.string.active_pro else R.string.pro),25)
+                Text(tr(R.string.yearly), fontWeight = FontWeight.Bold)
                 Text(tr(R.string.voices)+"  ›")
             }
         }
@@ -84,7 +80,7 @@ import java.util.Locale
 @Composable fun VoicesAndPaywallView(p: SpeechController,activity: MainActivity,back: ()->Unit) {
     val store = p.store
     LaunchedEffect(Unit) {
-        if (store.yearlyPrice == null && store.monthlyPrice == null) store.connect()
+        if (store.yearlyPrice == null && !store.pro) store.connect()
     }
     Column(Modifier.verticalScroll(rememberScrollState()).padding(18.dp),verticalArrangement = Arrangement.spacedBy(14.dp)) {
         TextButton(onClick = back) { Text("‹ "+tr(R.string.back)) }
@@ -128,17 +124,8 @@ import java.util.Locale
                     Heading(tr(if (store.pro) R.string.active_pro else R.string.pro),29)
                     HorizontalDivider(color = Color.White.copy(alpha = .24f))
                     listOf(R.string.unlimited,R.string.layout,R.string.clean).forEach { Text("✓   "+tr(it)) }
-                    val active = store.activePlan
-                    if (active != null) {
-                        Text(tr(if (active == SubscriptionPlan.YEARLY) R.string.yearly else R.string.monthly),
-                            fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                        Button(onClick = { store.manageSubscriptions(activity) },
-                            colors = ButtonDefaults.buttonColors(containerColor = Paper, contentColor = Emerald)) {
-                            Text(tr(R.string.manage_subscription))
-                        }
-                    } else {
-                        SubscriptionOptions(store, activity)
-                    }
+                    HorizontalDivider(color = Color.White.copy(alpha = .24f))
+                    AnnualSubscription(store, activity)
                 }
             }
         }
@@ -149,73 +136,32 @@ import java.util.Locale
     }
 }
 
-@Composable private fun SubscriptionOptions(store: StoreManager, activity: MainActivity) {
-    var selectedPlan by rememberSaveable { mutableStateOf(SubscriptionPlan.YEARLY) }
-    val annual = store.yearlyPrice
-    val monthly = store.monthlyPrice
+@Composable private fun AnnualSubscription(store: StoreManager, activity: MainActivity) {
+    val price = store.yearlyPrice
     val colors = ButtonDefaults.buttonColors(containerColor = Paper, contentColor = Emerald)
-    if (annual == null && monthly == null) {
-        if (store.loadingProducts) {
-            CircularProgressIndicator(color = Color.White)
-        } else {
+    Text(tr(R.string.yearly), color = Color(0xFFFFCD83), fontWeight = FontWeight.Bold, fontSize = 18.sp)
+    when {
+        store.pro -> {
+            Button(onClick = { store.manageSubscriptions(activity) }, colors = colors) {
+                Text(tr(R.string.manage_subscription))
+            }
+        }
+        store.loadingProducts -> CircularProgressIndicator(color = Color.White)
+        price == null -> {
             Text(tr(R.string.not_available))
             Button(onClick = store::connect, colors = colors) { Text(tr(R.string.retry)) }
         }
-        return
-    }
-
-    val selected = when {
-        annual == null -> SubscriptionPlan.MONTHLY
-        monthly == null -> SubscriptionPlan.YEARLY
-        else -> selectedPlan
-    }
-    Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (annual != null) {
-            PlanCard(true, annual, store.yearlyHasFreeTrial, selected == SubscriptionPlan.YEARLY) {
-                selectedPlan = SubscriptionPlan.YEARLY
+        else -> {
+            Text(price + tr(R.string.per_year), fontWeight = FontWeight.Bold, fontSize = 23.sp, lineHeight = 28.sp)
+            if (store.yearlyHasFreeTrial) {
+                Text(tr(R.string.trial_then, price), fontSize = 14.sp, lineHeight = 20.sp)
             }
-        }
-        if (monthly != null) {
-            PlanCard(false, monthly, false, selected == SubscriptionPlan.MONTHLY) {
-                selectedPlan = SubscriptionPlan.MONTHLY
+            Button(onClick = { store.buy(activity) }, enabled = !store.purchasing,
+                modifier = Modifier.fillMaxWidth(), colors = colors) {
+                if (store.purchasing) CircularProgressIndicator(Modifier.size(22.dp), color = Paper)
+                else Text(tr(if (store.yearlyHasFreeTrial) R.string.start_trial else R.string.subscribe))
             }
+            Text(tr(R.string.preview), fontSize = 13.sp)
         }
-    }
-    Button(onClick = { store.buy(activity, selected) }, enabled = !store.purchasing,
-        modifier = Modifier.fillMaxWidth(), colors = colors) {
-        if (store.purchasing) CircularProgressIndicator(Modifier.size(22.dp), color = Paper)
-        else Text(tr(if (selected == SubscriptionPlan.YEARLY && store.yearlyHasFreeTrial)
-            R.string.start_trial else R.string.subscribe))
-    }
-    Text(tr(R.string.preview), fontSize = 13.sp)
-    if (annual == null || monthly == null) {
-        Button(onClick = store::connect, enabled = !store.loadingProducts, colors = colors) { Text(tr(R.string.retry)) }
-    }
-}
-
-@Composable private fun PlanCard(
-    annual: Boolean, price: String, trial: Boolean, selected: Boolean, select: () -> Unit
-) {
-    val gold = Color(0xFFFFCD83)
-    val shape = RoundedCornerShape(15.dp)
-    Column(Modifier.fillMaxWidth()
-        .background(Color.White.copy(alpha = if (selected) .12f else .04f), shape)
-        .border(if (selected) 2.dp else 1.dp, if (selected) gold else Color.White.copy(alpha = .4f), shape)
-        .selectable(selected = selected, role = Role.RadioButton, onClick = select)
-        .padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Icon(if (selected) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
-                contentDescription = null, tint = if (selected) gold else Color.White)
-            Text(tr(if (annual) R.string.yearly else R.string.monthly), Modifier.weight(1f),
-                fontWeight = FontWeight.Bold)
-            if (annual) {
-                Text(tr(R.string.best_value), Modifier.weight(1f, fill = false)
-                    .background(gold, Round).padding(horizontal = 9.dp, vertical = 5.dp),
-                    color = Emerald, fontWeight = FontWeight.Bold, fontSize = 12.sp, lineHeight = 15.sp)
-            }
-        }
-        Text(price + tr(if (annual) R.string.per_year else R.string.per_month),
-            fontWeight = FontWeight.Bold, fontSize = 21.sp, lineHeight = 26.sp)
-        if (trial) Text(tr(R.string.trial_then, price), fontSize = 14.sp, lineHeight = 20.sp)
     }
 }

@@ -2,24 +2,16 @@ import Combine
 import StoreKit
 import UIKit
 
-enum SubscriptionPlan: String, CaseIterable {
-    case yearly = "com.lauraco.leafvox.pro_yearly"
-    case monthly = "com.lauraco.leafvox.pro_monthly"
-}
-
 @MainActor final class StoreManager: ObservableObject {
     nonisolated static let yearlyProductID = "com.lauraco.leafvox.pro_yearly"
-    nonisolated static let monthlyProductID = "com.lauraco.leafvox.pro_monthly"
-    nonisolated static let productIDs = [yearlyProductID, monthlyProductID]
 
     nonisolated static func isEntitlementValid(productID: String, revoked: Date?, expiration: Date?,
                                                isUpgraded: Bool, now: Date = Date()) -> Bool {
-        productIDs.contains(productID) && revoked == nil && !isUpgraded && (expiration ?? .distantPast) > now
+        productID == yearlyProductID && revoked == nil && !isUpgraded && (expiration ?? .distantPast) > now
     }
 
-    @Published private(set) var products: [SubscriptionPlan: Product] = [:]
-    @Published private(set) var activePlan: SubscriptionPlan?
-    var pro: Bool { activePlan != nil }
+    @Published private(set) var product: Product?
+    @Published private(set) var pro = false
     @Published private(set) var eligibleForTrial = false
     @Published private(set) var loadingProducts = true
     @Published private(set) var purchasing = false
@@ -36,9 +28,9 @@ enum SubscriptionPlan: String, CaseIterable {
 
     init() {
         let expiration = defaults.double(forKey: expirationKey)
-        if expiration > Date().timeIntervalSince1970, let raw = defaults.string(forKey: planKey),
-           let plan = SubscriptionPlan(rawValue: raw) {
-            activePlan = plan
+        if defaults.string(forKey: planKey) == Self.yearlyProductID,
+           expiration > Date().timeIntervalSince1970 {
+            pro = true
             scheduleExpiry(Date(timeIntervalSince1970: expiration))
         }
     }
@@ -70,16 +62,16 @@ enum SubscriptionPlan: String, CaseIterable {
             }
         }
         guard version == refreshVersion else { return }
-        if let tx = newest, valid(tx), let expiration = tx.expirationDate,
-           let plan = SubscriptionPlan(rawValue: tx.productID) {
-            activePlan = plan
-            defaults.set(plan.rawValue, forKey: planKey)
+        if let tx = newest, valid(tx), let expiration = tx.expirationDate {
+            pro = true
+            eligibleForTrial = false
+            defaults.set(Self.yearlyProductID, forKey: planKey)
             defaults.set(expiration.timeIntervalSince1970, forKey: expirationKey)
             scheduleExpiry(expiration)
         } else {
             expiryTask?.cancel()
             expiryTask = nil
-            activePlan = nil
+            pro = false
             defaults.removeObject(forKey: planKey)
             defaults.removeObject(forKey: expirationKey)
         }
@@ -93,45 +85,37 @@ enum SubscriptionPlan: String, CaseIterable {
             loadingProducts = false
             fetchingProducts = false
         }
-        do {
-            let results = try await Product.products(for: Self.productIDs)
-            var available: [SubscriptionPlan: Product] = [:]
-            for product in results where product.type == .autoRenewable {
-                if let plan = SubscriptionPlan(rawValue: product.id) { available[plan] = product }
-            }
-            var trial = false
-            if let yearly = available[.yearly], let sub = yearly.subscription,
-               let offer = sub.introductoryOffer, offer.paymentMode == .freeTrial,
-               (offer.period.unit == .week && offer.period.value == 1) ||
-               (offer.period.unit == .day && offer.period.value == 7) {
-                trial = await sub.isEligibleForIntroOffer
-            }
-            products = available
-            eligibleForTrial = trial
-        } catch {
-            // A retry for a missing plan can fail while the other plan is still available.
-            if products.isEmpty { eligibleForTrial = false }
+        product = nil
+        eligibleForTrial = false
+        guard let products = try? await Product.products(for: [Self.yearlyProductID]),
+              let yearly = products.first(where: { $0.id == Self.yearlyProductID && $0.type == .autoRenewable }),
+              let sub = yearly.subscription,
+              sub.subscriptionPeriod.unit == .year, sub.subscriptionPeriod.value == 1 else { return }
+
+        if let offer = sub.introductoryOffer, offer.paymentMode == .freeTrial, offer.periodCount == 1,
+           (offer.period.unit == .week && offer.period.value == 1) ||
+           (offer.period.unit == .day && offer.period.value == 7) {
+            let eligible = await sub.isEligibleForIntroOffer
+            eligibleForTrial = eligible && !pro
         }
+        product = yearly
     }
 
     func observe() async {
         await refresh()
         await loadProducts()
         for await update in StoreKit.Transaction.updates {
-            guard case .verified(let tx) = update, Self.productIDs.contains(tx.productID) else { continue }
+            guard case .verified(let tx) = update, tx.productID == Self.yearlyProductID else { continue }
             // Revocations and upgrades also require a full reconciliation.
-            if valid(tx) { eligibleForTrial = false }
             await refresh()
             await tx.finish()
         }
     }
 
-    func buy(_ plan: SubscriptionPlan) async {
-        guard !purchasing else { return }
+    func buy() async {
+        guard !purchasing, !pro, let product else { return }
         purchasing = true
         defer { purchasing = false }
-        if products[plan] == nil { await loadProducts() }
-        guard let product = products[plan] else { failed = true; return }
         do {
             switch try await product.purchase() {
             case .success(.verified(let tx)):
