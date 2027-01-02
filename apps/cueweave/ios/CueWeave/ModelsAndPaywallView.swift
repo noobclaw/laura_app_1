@@ -5,73 +5,36 @@ import StoreKit
 struct ProCard: View {
     @EnvironmentObject var studio: Studio
     @EnvironmentObject var store: StoreManager
-    @State private var selectedPlan: SubscriptionPlan = .yearly
 
-    private var choice: SubscriptionPlan {
-        store.products[selectedPlan] != nil ? selectedPlan : (store.products[.yearly] != nil ? .yearly : .monthly)
-    }
-
-    private func planCard(_ plan: SubscriptionPlan) -> some View {
-        let yearly = plan == .yearly
-        let selected = choice == plan
-        let product = store.products[plan]
-        return Button { selectedPlan = plan } label: {
-            HStack(alignment: .top, spacing: 10) {
-                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                    .foregroundColor(selected ? .cinema : .muted)
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack {
-                        Text(studio.t(yearly ? "yearly" : "monthly")).font(.deck(16, true))
-                        if yearly && product != nil {
-                            Text(studio.t("best_value")).font(.deck(12, true)).foregroundColor(.obsidian)
-                                .padding(.horizontal, 9).padding(.vertical, 4).background(Color.amber, in: Capsule())
-                        }
-                    }
-                    if let product {
-                        Text(product.displayPrice + studio.t(yearly ? "per_year" : "per_month"))
-                            .font(.deck(21, true))
-                        if yearly && store.eligibleForTrial {
-                            Text(String(format: studio.t("trial_then"), product.displayPrice))
-                                .font(.deck(14)).foregroundColor(.amber)
-                        }
-                    } else {
-                        Text(studio.t("unavailable")).foregroundColor(.muted)
-                    }
-                }.frame(maxWidth: .infinity, alignment: .leading)
-            }.padding(14).panel(selected ? Color(rgb:0x281C1E) : .deck, border: selected ? .cinema : .edge)
-        }.buttonStyle(.plain).multilineTextAlignment(.leading)
-            .accessibilityAddTraits(selected ? .isSelected : [])
-            .disabled(product == nil || store.purchasing || store.restoring)
-    }
-
-    @ViewBuilder private var subscriptionOptions: some View {
-        if let plan = store.activePlan {
-            Label(studio.t("unlocked") + " · " + studio.t(plan == .yearly ? "yearly" : "monthly"),
-                  systemImage: "checkmark.seal.fill").foregroundColor(.amber)
+    @ViewBuilder private var annualOffer: some View {
+        if store.pro {
+            Label(studio.t("unlocked") + " · " + studio.t("yearly"), systemImage: "checkmark.seal.fill")
+                .foregroundColor(.amber)
             Button { Task { await store.manageSubscriptions() } } label: {
                 Text(studio.t("manage_subscription")).cta()
             }.buttonStyle(.plain)
-        } else if store.loadingProducts && store.products.isEmpty {
+        } else if store.loadingProducts {
             ProgressView().tint(.cinema).frame(maxWidth: .infinity)
-        } else if store.products.isEmpty {
-            Text(studio.t("store_error"))
-            Button(studio.t("retry")) { Task { await store.loadProducts() } }
-                .buttonStyle(.borderedProminent).tint(.cinema)
-        } else {
-            ForEach(SubscriptionPlan.allCases, id: \.self) { plan in planCard(plan) }
-            Button {
-                let plan = choice
-                Task { await store.buy(plan) }
-            } label: {
+        } else if let product = store.product {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(studio.t("yearly")).font(.deck(16, true))
+                Text(product.displayPrice + studio.t("per_year")).font(.deck(21, true))
+                if store.eligibleForTrial {
+                    Text(String(format: studio.t("trial_then"), product.displayPrice))
+                        .font(.deck(14)).foregroundColor(.amber)
+                }
+            }
+            Button { Task { await store.buy() } } label: {
                 if store.purchasing {
                     ProgressView().tint(.white).cta()
                 } else {
-                    Text(studio.t(choice == .yearly && store.eligibleForTrial ? "start_trial" : "subscribe")).cta()
+                    Text(studio.t(store.eligibleForTrial ? "start_trial" : "subscribe")).cta()
                 }
-            }.buttonStyle(.plain).disabled(store.purchasing || store.restoring || store.loadingProducts)
-            if store.products.count < 2 {
-                Button(studio.t("retry")) { Task { await store.loadProducts() } }.disabled(store.loadingProducts)
-            }
+            }.buttonStyle(.plain).disabled(store.purchasing || store.restoring)
+        } else {
+            Text(studio.t("store_error"))
+            Button(studio.t("retry")) { Task { await store.loadProducts() } }
+                .buttonStyle(.borderedProminent).tint(.cinema)
         }
     }
 
@@ -89,7 +52,22 @@ struct ProCard: View {
             }
             Divider()
             Text(studio.t("free_limit")).font(.deck(13)).foregroundColor(.muted)
-            subscriptionOptions
+            annualOffer
+            Text(studio.t("auto_renew_terms")).font(.deck(13)).foregroundColor(.muted)
+                .fixedSize(horizontal: false, vertical: true)
+            VStack(spacing: 0) {
+                Button(studio.t("restore")) { Task { await store.restore() } }
+                    .disabled(store.purchasing || store.restoring)
+                    .frame(minHeight: 44)
+                if !store.pro {
+                    Button(studio.t("manage_subscription")) { Task { await store.manageSubscriptions() } }
+                        .frame(minHeight: 44)
+                }
+                HStack(spacing: 20) {
+                    Link(studio.t("privacy"), destination: privacyURL)
+                    Link(studio.t("terms"), destination: termsURL)
+                }.frame(minHeight: 44)
+            }.font(.deck(14)).multilineTextAlignment(.center).frame(maxWidth: .infinity)
         }.padding(20).background(alignment:.topTrailing) {
             Canvas { context,size in
                 for i in 0...36 {
@@ -157,23 +135,8 @@ struct ModelsAndPaywallView: View {
                 ForEach(WhisperVariant.allCases) { variant in model(variant) }
                 Label(studio.t("private_video"),systemImage:"lock").font(.deck(13)).foregroundColor(.muted)
                 ProCard().padding(.top,6)
-                Text(studio.t("auto_renew_terms")).font(.deck(13)).foregroundColor(.muted)
-                    .fixedSize(horizontal: false, vertical: true)
-                VStack(spacing: 0) {
-                    Button(studio.t("restore")) { Task { await store.restore() } }
-                        .disabled(store.purchasing || store.restoring)
-                        .frame(minHeight: 44)
-                    if !store.pro {
-                        Button(studio.t("manage_subscription")) { Task { await store.manageSubscriptions() } }
-                            .frame(minHeight: 44)
-                    }
-                    HStack(spacing: 20) {
-                        Link(studio.t("privacy"), destination: privacyURL)
-                        Link(studio.t("terms"), destination: termsURL)
-                    }.frame(minHeight: 44)
-                }.font(.deck(14)).multilineTextAlignment(.center).frame(maxWidth: .infinity)
             }.padding(20)
         }.background(Color.obsidian.ignoresSafeArea()).navigationTitle(studio.t("models")).navigationBarTitleDisplayMode(.inline)
-            .task { if store.products.count < 2 { await store.loadProducts() } }
+            .task { if store.product == nil { await store.loadProducts() } }
     }
 }

@@ -52,10 +52,7 @@
 "free_limit" = "무료로 최대 60초 동영상 한 개를 내보낼 수 있습니다. Pro는 시간 제한이 없습니다.";
 "unlocked" = "CueWeave Pro 사용 중";
 "yearly" = "연간 구독";
-"monthly" = "월간 구독";
 "per_year" = "/년";
-"per_month" = "/월";
-"best_value" = "최고의 혜택";
 "start_trial" = "무료 체험 시작";
 "subscribe" = "구독하기";
 "trial_then" = "7일 무료 체험 후 연간 %@";

@@ -53,11 +53,8 @@
     <string name="watermark">No watermarks</string>
     <string name="free_limit">Free includes one video up to 60 seconds. Pro has no time limit.</string>
     <string name="unlocked">CueWeave Pro active</string>
-    <string name="yearly">Annual</string>
-    <string name="monthly">Monthly</string>
+    <string name="yearly">Annual Subscription</string>
     <string name="per_year">/year</string>
-    <string name="per_month">/month</string>
-    <string name="best_value">Best Value</string>
     <string name="start_trial">Start Free Trial</string>
     <string name="subscribe">Subscribe</string>
     <string name="trial_then">7-day free trial, then %1$s/year</string>

@@ -54,10 +54,7 @@
     <string name="free_limit">免费版可导出一个最长 60 秒的视频。专业版不限时长。</string>
     <string name="unlocked">CueWeave Pro 已启用</string>
     <string name="yearly">年度订阅</string>
-    <string name="monthly">月度订阅</string>
     <string name="per_year">/年</string>
-    <string name="per_month">/月</string>
-    <string name="best_value">最划算</string>
     <string name="start_trial">开始免费试用</string>
     <string name="subscribe">订阅</string>
     <string name="trial_then">免费试用 7 天，之后每年 %1$s</string>

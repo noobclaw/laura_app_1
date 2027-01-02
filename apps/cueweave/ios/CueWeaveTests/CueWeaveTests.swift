@@ -260,12 +260,16 @@ final class CueWeaveTests: XCTestCase {
             if let keys { XCTAssertEqual(Set(table.keys),keys) }
             keys = Set(table.keys)
             XCTAssertGreaterThan(table.count,70)
-            for key in ["auto_renew_terms", "manage_subscription", "terms"] {
+            for key in ["yearly", "per_year", "start_trial", "subscribe", "retry", "auto_renew_terms",
+                        "manage_subscription", "restore", "privacy", "terms"] {
                 XCTAssertFalse(try XCTUnwrap(table[key]).isEmpty, "\(code): \(key)")
+            }
+            for key in ["monthly", "per_month", "best_value"] {
+                XCTAssertNil(table[key], "\(code): \(key)")
             }
             XCTAssertTrue(try XCTUnwrap(table["trial_then"]).contains("%@"))
             if code == "en" {
-                let obsolete = #"(?i)life\s*time|one[-\s]time|no\s+subscription"#
+                let obsolete = #"(?i)monthly|life\s*time|one[-\s]time|no\s+subscription"#
                 for value in table.values {
                     XCTAssertNil(value.range(of: obsolete, options: .regularExpression), value)
                 }
@@ -278,22 +282,20 @@ final class CueWeaveTests: XCTestCase {
 
     func testTC10SubscriptionValidation() {
         XCTAssertEqual(StoreManager.yearlyProductID, "com.lauraco.cueweave.pro_yearly")
-        XCTAssertEqual(StoreManager.monthlyProductID, "com.lauraco.cueweave.pro_monthly")
-        XCTAssertEqual(StoreManager.productIDs, SubscriptionPlan.allCases.map(\.rawValue))
         let now = Date(timeIntervalSince1970: 1_800_000_000)
         let future = now.addingTimeInterval(1)
         func valid(_ id: String, _ expiration: Date?, revoked: Date? = nil, upgraded: Bool = false) -> Bool {
             StoreManager.isEntitlementValid(productID: id, revoked: revoked, expiration: expiration,
                                              isUpgraded: upgraded, now: now)
         }
-        for id in [StoreManager.yearlyProductID, StoreManager.monthlyProductID] {
-            XCTAssertTrue(valid(id, future))
-            XCTAssertFalse(valid(id, now.addingTimeInterval(-1)))
-            XCTAssertFalse(valid(id, now))
-            XCTAssertFalse(valid(id, nil))
-            XCTAssertFalse(valid(id, future, revoked: now))
-            XCTAssertFalse(valid(id, future, upgraded: true))
-        }
+        let id = StoreManager.yearlyProductID
+        XCTAssertTrue(valid(id, future))
+        XCTAssertFalse(valid(id, now.addingTimeInterval(-1)))
+        XCTAssertFalse(valid(id, now))
+        XCTAssertFalse(valid(id, nil))
+        XCTAssertFalse(valid(id, future, revoked: now))
+        XCTAssertFalse(valid(id, future, upgraded: true))
+        XCTAssertFalse(valid("com.lauraco.cueweave.pro_monthly", future))
         XCTAssertFalse(valid("com.lauraco.cueweave.pro", future))
         XCTAssertFalse(valid("unknown", future))
     }

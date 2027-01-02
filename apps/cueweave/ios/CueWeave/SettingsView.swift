@@ -14,7 +14,7 @@ struct SettingsView: View {
                     Image("cueweave_brand").resizable().frame(width:54,height:54).cornerRadius(12)
                     VStack(alignment:.leading,spacing:4) {
                         Text(studio.t(store.pro ? "unlocked" : "pro")).font(.deck(19,true))
-                        Text(studio.t("models")).foregroundColor(.muted)
+                        Text(studio.t("models") + " · " + studio.t("yearly")).foregroundColor(.muted)
                     }
                     Spacer()
                     Image(systemName:"chevron.right")

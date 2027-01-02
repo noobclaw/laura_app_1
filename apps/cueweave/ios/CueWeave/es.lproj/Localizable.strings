@@ -51,11 +51,8 @@
 "watermark" = "Sin marcas de agua";
 "free_limit" = "Gratis para un vídeo de hasta 60 segundos. Pro no tiene límite de duración.";
 "unlocked" = "CueWeave Pro activo";
-"yearly" = "Anual";
-"monthly" = "Mensual";
+"yearly" = "Suscripción anual";
 "per_year" = "/año";
-"per_month" = "/mes";
-"best_value" = "Mejor precio";
 "start_trial" = "Iniciar prueba gratuita";
 "subscribe" = "Suscribirse";
 "trial_then" = "7 días de prueba gratis, después %@/año";

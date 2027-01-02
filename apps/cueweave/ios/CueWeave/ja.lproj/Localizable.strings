@@ -51,11 +51,8 @@
 "watermark" = "透かしなし";
 "free_limit" = "無料版では60秒以内の動画を1本書き出せます。Pro は長さ無制限です。";
 "unlocked" = "CueWeave Pro を利用中";
-"yearly" = "年間プラン";
-"monthly" = "月間プラン";
+"yearly" = "年間サブスクリプション";
 "per_year" = "/年";
-"per_month" = "/月";
-"best_value" = "一番お得";
 "start_trial" = "無料体験を開始";
 "subscribe" = "登録する";
 "trial_then" = "7日間無料、その後は年額 %@";

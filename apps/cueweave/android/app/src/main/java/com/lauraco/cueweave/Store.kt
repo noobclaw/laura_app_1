@@ -6,16 +6,12 @@ import androidx.compose.runtime.*
 import com.android.billingclient.api.*
 import com.android.billingclient.api.BillingClient.BillingResponseCode.*
 
-enum class SubscriptionPlan(val productId: String) {
-    YEARLY(Store.YEARLY_PRODUCT_ID),
-    MONTHLY(Store.MONTHLY_PRODUCT_ID)
-}
-
 class Store(private val host: MainActivity, private val message: (Int) -> Unit) : PurchasesUpdatedListener {
     companion object {
         const val YEARLY_PRODUCT_ID = "com.lauraco.cueweave.pro_yearly"
-        const val MONTHLY_PRODUCT_ID = "com.lauraco.cueweave.pro_monthly"
-        val PRODUCT_IDS = listOf(YEARLY_PRODUCT_ID, MONTHLY_PRODUCT_ID)
+
+        private fun matchesAnnualProduct(products: List<String>, packageName: String, expectedPackage: String) =
+            packageName == expectedPackage && products.singleOrNull() == YEARLY_PRODUCT_ID
 
         fun isValidSubscriptionPurchase(
             purchaseState: Int,
@@ -24,7 +20,7 @@ class Store(private val host: MainActivity, private val message: (Int) -> Unit) 
             packageName: String,
             expectedPackage: String
         ): Boolean = purchaseState == Purchase.PurchaseState.PURCHASED && isAcknowledged &&
-            packageName == expectedPackage && products.any { it in PRODUCT_IDS }
+            matchesAnnualProduct(products, packageName, expectedPackage)
     }
 
     private data class Offer(
@@ -34,17 +30,15 @@ class Store(private val host: MainActivity, private val message: (Int) -> Unit) 
         val hasFreeTrial: Boolean
     )
 
-    private var offers by mutableStateOf<Map<SubscriptionPlan, Offer>>(emptyMap())
-    val yearlyPrice get() = offers[SubscriptionPlan.YEARLY]?.formattedPrice
-    val monthlyPrice get() = offers[SubscriptionPlan.MONTHLY]?.formattedPrice
-    val yearlyHasFreeTrial get() = offers[SubscriptionPlan.YEARLY]?.hasFreeTrial == true
+    private var annualOffer by mutableStateOf<Offer?>(null)
+    val yearlyPrice get() = annualOffer?.formattedPrice
+    val yearlyHasFreeTrial get() = annualOffer?.hasFreeTrial == true
     var loadingProducts by mutableStateOf(true)
         private set
     private var flowOpen by mutableStateOf(false)
     val purchasing get() = flowOpen || acknowledging.isNotEmpty()
-    var activePlan by mutableStateOf<SubscriptionPlan?>(null)
+    var pro by mutableStateOf(false)
         private set
-    val pro get() = activePlan != null
 
     private val main = Handler(Looper.getMainLooper())
     private val client = BillingClient.newBuilder(host).setListener(this)
@@ -70,7 +64,7 @@ class Store(private val host: MainActivity, private val message: (Int) -> Unit) 
                     starting = false
                     if (result.responseCode == OK) query() else {
                         loadingProducts = false
-                        offers = emptyMap()
+                        annualOffer = null
                         if (notifyRestore) message(R.string.store_error)
                         notifyRestore = false
                     }
@@ -80,25 +74,24 @@ class Store(private val host: MainActivity, private val message: (Int) -> Unit) 
                 main.post {
                     if (closed) return@post
                     starting = false
+                    annualOffer = null
                     loadingProducts = false
                 }
             }
         })
     }
 
-    private fun selectOffer(plan: SubscriptionPlan, details: ProductDetails): Offer? {
-        val yearly = plan == SubscriptionPlan.YEARLY
-        val period = if (yearly) "P1Y" else "P1M"
+    private fun selectOffer(details: ProductDetails): Offer? {
         return details.subscriptionOfferDetails.orEmpty().mapNotNull { offer ->
             val phases = offer.pricingPhases.pricingPhaseList
-            val recurring = phases.lastOrNull { it.priceAmountMicros > 0L } ?: return@mapNotNull null
-            if (recurring.recurrenceMode != ProductDetails.RecurrenceMode.INFINITE_RECURRING ||
-                recurring.billingPeriod != period || recurring != phases.last()) return@mapNotNull null
+            val recurring = phases.lastOrNull() ?: return@mapNotNull null
+            if (recurring.priceAmountMicros <= 0L || recurring.billingPeriod != "P1Y" ||
+                recurring.recurrenceMode != ProductDetails.RecurrenceMode.INFINITE_RECURRING) return@mapNotNull null
             val first = phases.first()
             val hasFreeTrial = first.priceAmountMicros == 0L
             // Only present offers whose complete pricing schedule the paywall can describe.
             if (hasFreeTrial) {
-                if (!yearly || phases.size != 2 || first.billingCycleCount != 1 ||
+                if (phases.size != 2 || first.billingCycleCount != 1 ||
                     first.billingPeriod !in listOf("P7D", "P1W")) return@mapNotNull null
             } else if (phases.size != 1) return@mapNotNull null
             Offer(details, offer.offerToken, recurring.formattedPrice, hasFreeTrial)
@@ -108,19 +101,15 @@ class Store(private val host: MainActivity, private val message: (Int) -> Unit) 
     private fun query() {
         val request = ++queryId
         val type = BillingClient.ProductType.SUBS
-        val items = PRODUCT_IDS.map { id ->
-            QueryProductDetailsParams.Product.newBuilder().setProductId(id).setProductType(type).build()
-        }
-        val params = QueryProductDetailsParams.newBuilder().setProductList(items).build()
+        val product = QueryProductDetailsParams.Product.newBuilder()
+            .setProductId(YEARLY_PRODUCT_ID).setProductType(type).build()
+        val params = QueryProductDetailsParams.newBuilder().setProductList(listOf(product)).build()
         client.queryProductDetailsAsync(params) { status, result ->
             main.post {
                 if (closed || request != queryId) return@post
-                offers = if (status.responseCode == OK) {
-                    SubscriptionPlan.entries.mapNotNull { plan ->
-                        val details = result.productDetailsList.firstOrNull { it.productId == plan.productId }
-                        details?.let { selectOffer(plan, it) }?.let { plan to it }
-                    }.toMap()
-                } else emptyMap()
+                annualOffer = if (status.responseCode == OK) {
+                    result.productDetailsList.firstOrNull { it.productId == YEARLY_PRODUCT_ID }?.let(::selectOffer)
+                } else null
                 loadingProducts = false
             }
         }
@@ -137,24 +126,20 @@ class Store(private val host: MainActivity, private val message: (Int) -> Unit) 
     private fun valid(item: Purchase, acknowledged: Boolean = item.isAcknowledged) =
         isValidSubscriptionPurchase(item.purchaseState, acknowledged, item.products, item.packageName, host.packageName)
 
-    private fun planOf(item: Purchase) = SubscriptionPlan.entries.first { it.productId in item.products }
-
     private fun update(items: List<Purchase>, notify: Boolean, full: Boolean) {
-        val matching = items.filter { it.packageName == host.packageName && it.products.any { id -> id in PRODUCT_IDS } }
-        val owned = matching.firstOrNull { valid(it) }
+        val matching = items.filter { matchesAnnualProduct(it.products, it.packageName, host.packageName) }
+        val owned = matching.any { valid(it) }
         val unacknowledged = matching.filter { it.purchaseState == Purchase.PurchaseState.PURCHASED && !it.isAcknowledged }
         if (full) {
             // An authoritative snapshot also invalidates callbacks for purchases no longer present.
             val pendingTokens = unacknowledged.map { it.purchaseToken }.toSet()
             acknowledging.keys.toList().filterNot { it in pendingTokens }.forEach { acknowledging.remove(it) }
-            activePlan = owned?.let { planOf(it) }
-        } else if (owned != null) {
-            activePlan = planOf(owned)
         }
+        if (full || owned) pro = owned
         for (item in unacknowledged) {
             val token = item.purchaseToken
             val awaiting = acknowledging[token]
-            acknowledging[token] = awaiting == true || (notify && owned == null)
+            acknowledging[token] = awaiting == true || (notify && !owned)
             if (awaiting != null) continue
             val params = AcknowledgePurchaseParams.newBuilder().setPurchaseToken(token).build()
             client.acknowledgePurchase(params) { result ->
@@ -162,7 +147,7 @@ class Store(private val host: MainActivity, private val message: (Int) -> Unit) 
                     if (closed) return@post
                     val announce = acknowledging.remove(token) ?: return@post
                     if (result.responseCode == OK && valid(item, acknowledged = true)) {
-                        activePlan = planOf(item)
+                        pro = true
                         if (announce) message(R.string.unlocked)
                     } else message(R.string.store_error)
                 }
@@ -170,7 +155,7 @@ class Store(private val host: MainActivity, private val message: (Int) -> Unit) 
         }
         if (notify) {
             when {
-                owned != null -> message(R.string.unlocked)
+                owned -> message(R.string.unlocked)
                 unacknowledged.isNotEmpty() -> Unit // Wait for acknowledgement.
                 matching.any { it.purchaseState == Purchase.PurchaseState.PENDING } -> message(R.string.pending)
                 else -> message(R.string.no_purchase)
@@ -194,9 +179,9 @@ class Store(private val host: MainActivity, private val message: (Int) -> Unit) 
         }
     }
 
-    fun buy(plan: SubscriptionPlan) {
+    fun buy() {
         if (pro || purchasing || loadingProducts) return
-        val offer = offers[plan]
+        val offer = annualOffer
         if (offer == null || !client.isReady) {
             refresh()
             message(R.string.store_error)

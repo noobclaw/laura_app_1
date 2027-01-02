@@ -109,21 +109,18 @@ class CueWeaveTest {
 
     @Test fun tc10SubscriptionValidation() {
         assertEquals("com.lauraco.cueweave.pro_yearly", Store.YEARLY_PRODUCT_ID)
-        assertEquals("com.lauraco.cueweave.pro_monthly", Store.MONTHLY_PRODUCT_ID)
-        assertEquals(SubscriptionPlan.entries.map { it.productId }, Store.PRODUCT_IDS)
         val app = "com.lauraco.cueweave"
         fun valid(ids: List<String>, state: Int = Purchase.PurchaseState.PURCHASED,
                   acknowledged: Boolean = true, packageName: String = app) =
             Store.isValidSubscriptionPurchase(state, acknowledged, ids, packageName, app)
 
-        for (id in listOf(Store.YEARLY_PRODUCT_ID, Store.MONTHLY_PRODUCT_ID)) {
-            val products = listOf(id)
-            assertTrue(valid(products))
-            assertFalse(valid(products, acknowledged = false))
-            assertFalse(valid(products, state = Purchase.PurchaseState.PENDING))
-            assertFalse(valid(products, packageName = "other.app"))
-        }
-        assertTrue(valid(listOf("unknown", Store.MONTHLY_PRODUCT_ID)))
+        val yearly = listOf(Store.YEARLY_PRODUCT_ID)
+        assertTrue(valid(yearly))
+        assertFalse(valid(yearly, acknowledged = false))
+        assertFalse(valid(yearly, state = Purchase.PurchaseState.PENDING))
+        assertFalse(valid(yearly, packageName = "other.app"))
+        assertFalse(valid(listOf("com.lauraco.cueweave.pro_monthly")))
+        assertFalse(valid(yearly + "com.lauraco.cueweave.pro_monthly"))
         assertFalse(valid(emptyList()))
         assertFalse(valid(listOf("unknown")))
         assertFalse(valid(listOf("com.lauraco.cueweave.pro")))

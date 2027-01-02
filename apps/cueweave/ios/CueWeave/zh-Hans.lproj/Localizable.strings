@@ -52,10 +52,7 @@
 "free_limit" = "免费版可导出一个最长 60 秒的视频。专业版不限时长。";
 "unlocked" = "CueWeave Pro 已启用";
 "yearly" = "年度订阅";
-"monthly" = "月度订阅";
 "per_year" = "/年";
-"per_month" = "/月";
-"best_value" = "最划算";
 "start_trial" = "开始免费试用";
 "subscribe" = "订阅";
 "trial_then" = "免费试用 7 天，之后每年 %@";

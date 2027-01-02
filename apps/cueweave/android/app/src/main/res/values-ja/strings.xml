@@ -53,11 +53,8 @@
     <string name="watermark">透かしなし</string>
     <string name="free_limit">無料版では60秒以内の動画を1本書き出せます。Pro は長さ無制限です。</string>
     <string name="unlocked">CueWeave Pro を利用中</string>
-    <string name="yearly">年間プラン</string>
-    <string name="monthly">月間プラン</string>
+    <string name="yearly">年間サブスクリプション</string>
     <string name="per_year">/年</string>
-    <string name="per_month">/月</string>
-    <string name="best_value">一番お得</string>
     <string name="start_trial">無料体験を開始</string>
     <string name="subscribe">登録する</string>
     <string name="trial_then">7日間無料、その後は年額 %1$s</string>

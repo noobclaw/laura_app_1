@@ -53,11 +53,8 @@
     <string name="watermark">Sans filigrane</string>
     <string name="free_limit">Une vidéo de 60 secondes maximum est offerte. Durée illimitée avec Pro.</string>
     <string name="unlocked">CueWeave Pro actif</string>
-    <string name="yearly">Annuel</string>
-    <string name="monthly">Mensuel</string>
+    <string name="yearly">Abonnement annuel</string>
     <string name="per_year">/an</string>
-    <string name="per_month">/mois</string>
-    <string name="best_value">Meilleure offre</string>
     <string name="start_trial">Essayer gratuitement</string>
     <string name="subscribe">S’abonner</string>
     <string name="trial_then">7 jours d’essai gratuit, puis %1$s/an</string>

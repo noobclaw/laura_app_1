@@ -2,25 +2,17 @@ import SwiftUI
 import StoreKit
 import UIKit
 
-enum SubscriptionPlan: String, CaseIterable {
-    case yearly = "com.lauraco.cueweave.pro_yearly"
-    case monthly = "com.lauraco.cueweave.pro_monthly"
-}
-
 @MainActor
 final class StoreManager: ObservableObject {
     nonisolated static let yearlyProductID = "com.lauraco.cueweave.pro_yearly"
-    nonisolated static let monthlyProductID = "com.lauraco.cueweave.pro_monthly"
-    nonisolated static let productIDs = [yearlyProductID, monthlyProductID]
 
     nonisolated static func isEntitlementValid(productID: String, revoked: Date?, expiration: Date?,
                                                isUpgraded: Bool, now: Date = Date()) -> Bool {
-        productIDs.contains(productID) && revoked == nil && !isUpgraded && (expiration ?? .distantPast) > now
+        productID == yearlyProductID && revoked == nil && !isUpgraded && (expiration ?? .distantPast) > now
     }
 
-    @Published private(set) var products: [SubscriptionPlan: Product] = [:]
-    @Published private(set) var activePlan: SubscriptionPlan?
-    var pro: Bool { activePlan != nil }
+    @Published private(set) var product: Product?
+    @Published private(set) var pro = false
     @Published private(set) var eligibleForTrial = false
     @Published private(set) var loadingProducts = true
     @Published private(set) var purchasing = false
@@ -35,15 +27,14 @@ final class StoreManager: ObservableObject {
     init() {
         let defaults = UserDefaults.standard
         let until = defaults.double(forKey: "pro_until")
-        if until > Date().timeIntervalSince1970,
-           let id = defaults.string(forKey: "pro_plan"), let plan = SubscriptionPlan(rawValue: id) {
-            activePlan = plan
+        if defaults.string(forKey: "pro_plan") == Self.yearlyProductID,
+           until > Date().timeIntervalSince1970 {
+            pro = true
             scheduleExpiry(Date(timeIntervalSince1970: until))
         }
         observer = Task { [weak self] in
             for await result in StoreKit.Transaction.updates {
-                guard case .verified(let item) = result, Self.productIDs.contains(item.productID) else { continue }
-                // Recheck the whole group even on revocation or upgrade. Another plan may still be active.
+                guard case .verified(let item) = result, item.productID == Self.yearlyProductID else { continue }
                 await self?.refresh()
                 await item.finish()
             }
@@ -72,30 +63,29 @@ final class StoreManager: ObservableObject {
     }
 
     private func reconcileEntitlements() async {
-        var latest: StoreKit.Transaction?
+        var latestExpiration = Date.distantPast
         for await result in StoreKit.Transaction.currentEntitlements {
             guard case .verified(let item) = result,
                   Self.isEntitlementValid(productID: item.productID, revoked: item.revocationDate,
                                           expiration: item.expirationDate, isUpgraded: item.isUpgraded),
-                  let end = item.expirationDate, end > (latest?.expirationDate ?? .distantPast) else { continue }
-            latest = item
+                  let end = item.expirationDate else { continue }
+            latestExpiration = max(latestExpiration, end)
         }
-        guard let item = latest, let plan = SubscriptionPlan(rawValue: item.productID),
-              let end = item.expirationDate, end > Date() else {
+        guard latestExpiration > Date() else {
             clearEntitlement()
             return
         }
-        activePlan = plan
+        pro = true
         eligibleForTrial = false
-        UserDefaults.standard.set(plan.rawValue, forKey: "pro_plan")
-        UserDefaults.standard.set(end.timeIntervalSince1970, forKey: "pro_until")
-        scheduleExpiry(end)
+        UserDefaults.standard.set(Self.yearlyProductID, forKey: "pro_plan")
+        UserDefaults.standard.set(latestExpiration.timeIntervalSince1970, forKey: "pro_until")
+        scheduleExpiry(latestExpiration)
     }
 
     private func clearEntitlement() {
         expiry?.cancel()
         expiry = nil
-        activePlan = nil
+        pro = false
         UserDefaults.standard.removeObject(forKey: "pro_plan")
         UserDefaults.standard.removeObject(forKey: "pro_until")
     }
@@ -121,25 +111,23 @@ final class StoreManager: ObservableObject {
                 productLoad = nil
             }
             do {
-                let fetched = try await Product.products(for: Self.productIDs)
-                var available: [SubscriptionPlan: Product] = [:]
-                for product in fetched {
-                    guard let plan = SubscriptionPlan(rawValue: product.id), let sub = product.subscription,
-                          sub.subscriptionPeriod.value == 1,
-                          sub.subscriptionPeriod.unit == (plan == .yearly ? .year : .month) else { continue }
-                    available[plan] = product
+                let fetched = try await Product.products(for: [Self.yearlyProductID])
+                let annual = fetched.first { item in
+                    item.id == Self.yearlyProductID && item.type == .autoRenewable &&
+                        item.subscription?.subscriptionPeriod.value == 1 &&
+                        item.subscription?.subscriptionPeriod.unit == .year
                 }
                 var eligible = false
-                if let sub = available[.yearly]?.subscription, let offer = sub.introductoryOffer,
+                if let sub = annual?.subscription, let offer = sub.introductoryOffer,
                    offer.paymentMode == .freeTrial, offer.periodCount == 1,
                    (offer.period.unit == .week && offer.period.value == 1 ||
                     offer.period.unit == .day && offer.period.value == 7) {
                     eligible = await sub.isEligibleForIntroOffer
                 }
                 eligibleForTrial = eligible && !pro
-                products = available
+                product = annual
             } catch {
-                products = [:]
+                product = nil
                 eligibleForTrial = false
             }
         }
@@ -147,13 +135,11 @@ final class StoreManager: ObservableObject {
         await load.value
     }
 
-    func buy(_ plan: SubscriptionPlan) async {
-        guard !pro, !purchasing, !restoring else { return }
+    func buy() async {
+        guard !pro, !purchasing, !restoring, !loadingProducts else { return }
+        guard let product else { notice = "store_error"; return }
         purchasing = true
         defer { purchasing = false }
-        if products[plan] == nil { await loadProducts() }
-        guard !pro else { return }
-        guard let product = products[plan] else { notice = "store_error"; return }
         do {
             switch try await product.purchase() {
             case .success(.verified(let item)):
