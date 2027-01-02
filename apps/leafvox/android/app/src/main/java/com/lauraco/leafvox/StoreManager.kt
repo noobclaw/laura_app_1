@@ -172,7 +172,7 @@ class StoreManager(context: Context) : PurchasesUpdatedListener {
         }
     }
 
-    private fun setPro(enabled: Boolean) {
+    private fun updateProEntitlement(enabled: Boolean) {
         val lostAccess = pro && !enabled
         pro = enabled
         prefs.edit().putBoolean("pro", enabled)
@@ -201,7 +201,7 @@ class StoreManager(context: Context) : PurchasesUpdatedListener {
         if (fullQuery) {
             // Ignore late acknowledgements for tokens Play no longer returns.
             acknowledging.retainAll(paid.map { it.purchaseToken }.toSet())
-            if (paid.none { it.isAcknowledged }) setPro(false)
+            if (paid.none { it.isAcknowledged }) updateProEntitlement(false)
         }
         if (subscriptions.any { it.purchaseState == Purchase.PurchaseState.PENDING }) {
             statusRes = R.string.pending
@@ -231,7 +231,7 @@ class StoreManager(context: Context) : PurchasesUpdatedListener {
     private fun grant(purchase: Purchase, acknowledged: Boolean) {
         if (isValidSubscriptionPurchase(purchase.purchaseState, acknowledged, purchase.products,
                 purchase.packageName, expectedPackage)) {
-            setPro(true)
+            updateProEntitlement(true)
         }
     }
 
