@@ -1,0 +1,74 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'core/branding.dart';
+import 'core/l10n.dart';
+import 'core/play_subscription.dart';
+import 'core/purchase.dart';
+import 'tool/app_theme.dart';
+import 'tool/remcard_tool.dart';
+
+/// The one line a generated app changes to plug in its tool.
+final RemcardTool tool = RemcardTool();
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Every screen is a fixed portrait column (paywall, empty state, session
+  // summary); landscape just clips the buttons off the bottom.
+  await SystemChrome.setPreferredOrientations(const [
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
+  // Read cached access before Play can confirm an empty inventory.
+  if (usesGooglePlay) {
+    await tool.ready;
+    PurchaseService.instance.init(
+      onUnlocked: tool.store.unlockPro,
+      onRevoked: tool.store.revokePro,
+      isPro: () => tool.store.pro,
+    );
+  } else {
+    PurchaseService.instance.init(onUnlocked: () => tool.store.unlockPro());
+  }
+  await AppLanguage.load();
+  runApp(const RemcardApp());
+}
+
+class RemcardApp extends StatelessWidget {
+  const RemcardApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<String?>(
+      valueListenable: AppLanguage.override,
+      // A new key per language rebuilds the whole tree so every tr()
+      // string and Material widget switches at once.
+      builder: (context, code, _) => MaterialApp(
+        key: ValueKey('lang-$code'),
+        locale: AppLanguage.locale,
+        title: Branding.appName,
+        debugShowCheckedModeBanner: false,
+        // System widgets (date/time pickers, tooltips…) follow the device
+        // language; our own strings do too via core/l10n.dart `tr()`.
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        supportedLocales: AppLanguage.supportedLocales,
+        // Follows the in-app choice, else the system language mapped onto
+        // one of the ten (zh_TW without a script subtag → zh-Hant).
+        localeResolutionCallback: (_, _) => AppLanguage.resolvedLocale,
+        theme: buildRemcardTheme(Brightness.light),
+        darkTheme: buildRemcardTheme(Brightness.dark),
+        // Purchase results surface as snackbars on whatever screen is open.
+        builder: (_, child) => PurchaseNotices(child: child),
+        home: const _HomeScaffold(),
+      ),
+    );
+  }
+}
+
+class _HomeScaffold extends StatelessWidget {
+  const _HomeScaffold();
+
+  // The redesigned home is the tool itself: no title bar, no gear.
+  @override
+  Widget build(BuildContext context) => tool.buildHome(context);
+}
