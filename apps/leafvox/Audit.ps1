@@ -109,7 +109,9 @@ try {
         Where-Object { $_.Extension -in '.swift','.kt','.kts','.strings','.xml','.plist' })
     foreach ($file in $sources) {
         $code = Read-Source $file.FullName
-        Require-LeafVox (!$code.Contains('$14.99')) "literal price in $file"
+        foreach ($price in '$14.99','$19.99','$3.99','$49.99') {
+            Require-LeafVox (!$code.Contains($price)) "literal price in $file"
+        }
         if ($file.Extension -in '.kt','.kts','.swift') {
             Check-Delimiters $code $file.Name
             foreach ($m in [regex]::Matches($code,'R\.string\.(\w+)|\.t\("(\w+)"\)')) {

@@ -21,6 +21,7 @@ struct SettingsView: View {
                     ForEach(languages,id:\.self) { Text(languageName($0)).tag($0) }
                 }
                 Link(lib.t("privacy"),destination:privacyURL)
+                Link(lib.t("terms"),destination:termsURL)
             }
             Section(lib.t("defaults")) {
                 Toggle(lib.t("headers"),isOn:$lib.shelf.defaults.margins)
@@ -31,11 +32,13 @@ struct SettingsView: View {
             Section {
                 Button(lib.t("rate")) { requestReview() }
                 Button(lib.t("restore")) { Task { await store.restore() } }
+                    .disabled(store.restoring)
+                Button(lib.t("manage_subscription")) { Task { await store.manageSubscriptions() } }
                 LabeledContent(lib.t("about"),value:"LeafVox 1.0")
             }
         }.scrollContentBackground(.hidden).background(Color.paper).navigationTitle(lib.t("settings"))
             .toolbar(.visible,for:.navigationBar)
             .onChange(of:lib.shelf.defaults) { _,_ in lib.save() }
-            .alert(lib.t("error_message"),isPresented:$store.failed) {}
+            .modifier(StoreAlert())
     }
 }

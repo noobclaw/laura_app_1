@@ -94,7 +94,10 @@ struct Wave: View {
                 .preferredColorScheme(night ? .dark : .light)
                 .font(.inter()).tint(Color.pine).foregroundStyle(Color.ink)
                 .task { await engine.store.observe() }
-                .onChange(of:phase) { _,p in if p != .active { library.save() } }
+                .onChange(of:phase) { _,p in
+                    if p == .active { Task { await engine.store.refresh() } }
+                    else { library.save() }
+                }
         }
     }
 }
