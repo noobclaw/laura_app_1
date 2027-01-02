@@ -1,5 +1,6 @@
 package com.lauraco.cueweave
 
+import com.android.billingclient.api.Purchase
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.encodeToString
@@ -104,5 +105,27 @@ class CueWeaveTest {
         assertFalse(demo.allowsVideo(false,true))
         assertFalse(demo.copy(durationMs=60001).allowsVideo(false,false))
         assertTrue(demo.copy(durationMs=60001).allowsVideo(true,true))
+    }
+
+    @Test fun tc10SubscriptionValidation() {
+        assertEquals("com.lauraco.cueweave.pro_yearly", Store.YEARLY_PRODUCT_ID)
+        assertEquals("com.lauraco.cueweave.pro_monthly", Store.MONTHLY_PRODUCT_ID)
+        assertEquals(SubscriptionPlan.entries.map { it.productId }, Store.PRODUCT_IDS)
+        val app = "com.lauraco.cueweave"
+        fun valid(ids: List<String>, state: Int = Purchase.PurchaseState.PURCHASED,
+                  acknowledged: Boolean = true, packageName: String = app) =
+            Store.isValidSubscriptionPurchase(state, acknowledged, ids, packageName, app)
+
+        for (id in listOf(Store.YEARLY_PRODUCT_ID, Store.MONTHLY_PRODUCT_ID)) {
+            val products = listOf(id)
+            assertTrue(valid(products))
+            assertFalse(valid(products, acknowledged = false))
+            assertFalse(valid(products, state = Purchase.PurchaseState.PENDING))
+            assertFalse(valid(products, packageName = "other.app"))
+        }
+        assertTrue(valid(listOf("unknown", Store.MONTHLY_PRODUCT_ID)))
+        assertFalse(valid(emptyList()))
+        assertFalse(valid(listOf("unknown")))
+        assertFalse(valid(listOf("com.lauraco.cueweave.pro")))
     }
 }
