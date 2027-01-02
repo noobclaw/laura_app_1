@@ -2,6 +2,7 @@ package com.lauraco.cueweave
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
@@ -15,9 +16,43 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 private const val privacyUrl = "https://256btc.com/privacy/"
+private const val termsUrl = "https://play.google.com/about/play-terms/"
+
+@Composable
+private fun MainActivity.AnnualOffer() {
+    val price = store.yearlyPrice
+    val trial = store.yearlyHasFreeTrial
+    if (store.pro) {
+        Text(t(R.string.unlocked) + " · " + t(R.string.yearly), color = Gold)
+        Action(t(R.string.manage_subscription)) { store.manageSubscriptions() }
+        return
+    }
+    if (price != null && !store.loadingProducts) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(t(R.string.yearly), fontWeight = FontWeight.Bold, fontSize = 16.sp)
+            Text(price + t(R.string.per_year), fontWeight = FontWeight.Bold, fontSize = 21.sp)
+            if (trial) Text(t(R.string.trial_then).format(price), color = Gold, fontSize = 14.sp)
+        }
+    }
+    when {
+        store.loadingProducts || store.purchasing -> {
+            Box(Modifier.fillMaxWidth().height(56.dp), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator(color = Red)
+            }
+        }
+        price == null -> {
+            Text(t(R.string.store_error))
+            Action(t(R.string.retry)) { store.refresh() }
+        }
+        else -> Action(t(if (trial) R.string.start_trial else R.string.subscribe)) { store.buy() }
+    }
+}
 
 @Composable
 fun MainActivity.ModelsAndPaywallView() {
+    LaunchedEffect(Unit) {
+        if (store.yearlyPrice == null && !store.loadingProducts) store.refresh()
+    }
     Column(Modifier.verticalScroll(rememberScrollState()).padding(20.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
         Title(t(R.string.speech))
         Row(Modifier.fillMaxWidth().panel(true).padding(18.dp),verticalAlignment=Alignment.CenterVertically) {
@@ -47,24 +82,27 @@ fun MainActivity.ModelsAndPaywallView() {
             Column(Modifier.padding(20.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
                 Row(verticalAlignment=Alignment.CenterVertically) {
                     Image(painterResource(R.mipmap.ic_launcher),null,Modifier.size(28.dp))
-                    Title("  CueWeave",16)
+                    Spacer(Modifier.width(10.dp))
+                    Title(t(R.string.pro),26)
                 }
-                Title(t(R.string.pro),29)
-                Row(verticalAlignment=Alignment.CenterVertically) {
-                    store.price?.let { Title(it,25) }
-                    Text("  "+t(R.string.once),color=Muted,fontSize=13.sp)
-                }
-                listOf(R.string.unlimited,R.string.watermark,R.string.no_sub).forEach {
+                listOf(R.string.unlimited,R.string.watermark,R.string.pro_export).forEach {
                     Row { Icon(Icons.Outlined.Check,null,Modifier.size(19.dp),tint=Red); Text("  "+t(it)) }
                 }
                 HorizontalDivider(color=Edge)
                 Text(t(R.string.free_limit),fontSize=13.sp,color=Muted)
-                Action(t(if (store.pro) R.string.unlocked else R.string.unlock)) { store.buy() }
+                AnnualOffer()
+                Text(t(R.string.auto_renew_terms), color = Muted, fontSize = 13.sp, lineHeight = 19.sp)
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    TextButton({ store.refresh(true) }, enabled = !store.purchasing) { Text(t(R.string.restore)) }
+                    if (!store.pro) {
+                        TextButton({ store.manageSubscriptions() }) { Text(t(R.string.manage_subscription)) }
+                    }
+                    Row(Modifier.fillMaxWidth()) {
+                        TextButton({ openLink(privacyUrl) }, Modifier.weight(1f)) { Text(t(R.string.privacy)) }
+                        TextButton({ openLink(termsUrl) }, Modifier.weight(1f)) { Text(t(R.string.terms)) }
+                    }
+                }
             }
-        }
-        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.Center) {
-            TextButton({store.refresh(true)}) { Text(t(R.string.restore),color=Muted) }
-            TextButton({openLink(privacyUrl)}) { Text(t(R.string.privacy),color=Muted) }
         }
     }
 }
@@ -95,7 +133,7 @@ fun MainActivity.SettingsView() {
             Image(painterResource(R.mipmap.ic_launcher),null,Modifier.size(58.dp))
             Column(Modifier.padding(start=12.dp)) {
                 Title(t(if (store.pro) R.string.unlocked else R.string.pro))
-                Text(t(R.string.models),color=Muted)
+                Text(t(R.string.models) + " · " + t(R.string.yearly), color = Muted)
             }
         }
         Spacer(Modifier.height(16.dp))
@@ -104,6 +142,7 @@ fun MainActivity.SettingsView() {
                 language=languages[it]; settings()
             }
             Setting(t(R.string.privacy)) { openLink(privacyUrl) }
+            Setting(t(R.string.terms)) { openLink(termsUrl) }
             val rates = listOf(0,24,25,30,60)
             val labels = rates.map { if (it == 0) t(R.string.original) else "$it FPS" }
             SelectSetting(t(R.string.default_fps),labels[rates.indexOf(fps)],labels) { fps=rates[it]; settings() }
@@ -111,6 +150,7 @@ fun MainActivity.SettingsView() {
             SelectSetting(t(R.string.caption_style),names[style],names) { style=it; settings() }
             Setting(t(R.string.rate)) { openLink("https://play.google.com/store/apps/details?id=$packageName") }
             Setting(t(R.string.restore)) { store.refresh(true) }
+            Setting(t(R.string.manage_subscription)) { store.manageSubscriptions() }
             Setting(t(R.string.about),"1.0") { about=true }
         }
     }

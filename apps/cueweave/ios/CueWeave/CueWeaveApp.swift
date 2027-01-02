@@ -31,6 +31,7 @@ extension View {
 let locales = ["en","zh-Hant","zh-Hans","ja","ko","de","fr","es","pt-BR","it"]
 let languageNames = ["English","繁體中文","简体中文","日本語","한국어","Deutsch","Français","Español","Português (Brasil)","Italiano"]
 let privacyURL = URL(string:"https://256btc.com/privacy/")!
+let termsURL = URL(string:"https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
 
 enum Route: Hashable { case editor(String), style(String), models, settings }
 struct ShareItem: Identifiable { let url: URL; var id: URL { url } }
@@ -138,6 +139,7 @@ final class Studio: ObservableObject {
 
 @main
 struct CueWeaveApp: App {
+    @Environment(\.scenePhase) private var scenePhase
     @StateObject private var studio = Studio()
     @StateObject private var store = StoreManager()
     @StateObject private var models = ModelManager()
@@ -159,6 +161,14 @@ struct CueWeaveApp: App {
                             }
                         }
                     }
+            }
+            .onChange(of: scenePhase) { phase in
+                if phase == .active {
+                    Task {
+                        await store.refresh()
+                        if !store.pro { await store.loadProducts() }
+                    }
+                }
             }
             .overlay {
                 if studio.busy {

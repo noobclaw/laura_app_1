@@ -14,7 +14,7 @@ struct SettingsView: View {
                     Image("cueweave_brand").resizable().frame(width:54,height:54).cornerRadius(12)
                     VStack(alignment:.leading,spacing:4) {
                         Text(studio.t(store.pro ? "unlocked" : "pro")).font(.deck(19,true))
-                        Text(studio.t("models")).foregroundColor(.muted)
+                        Text(studio.t("models") + " · " + studio.t("yearly")).foregroundColor(.muted)
                     }
                     Spacer()
                     Image(systemName:"chevron.right")
@@ -25,6 +25,7 @@ struct SettingsView: View {
                     ForEach(locales.indices,id:\.self) { i in Text(languageNames[i]).tag(locales[i]) }
                 }
                 Link(studio.t("privacy"),destination:privacyURL)
+                Link(studio.t("terms"),destination:termsURL)
                 Picker(studio.t("default_fps"),selection:$fps) {
                     Text(studio.t("original")).tag(0)
                     ForEach([24,25,30,60],id:\.self) { value in Text("\(value) FPS").tag(value) }
@@ -34,6 +35,8 @@ struct SettingsView: View {
                 }
                 Button(studio.t("rate")) { review() }
                 Button(studio.t("restore")) { Task { await store.restore() } }
+                    .disabled(store.purchasing || store.restoring)
+                Button(studio.t("manage_subscription")) { Task { await store.manageSubscriptions() } }
                 HStack { Text(studio.t("about")); Spacer(); Text("CueWeave 1.0").foregroundColor(.muted) }
             }.listRowBackground(Color.deck)
         }.scrollContentBackground(.hidden).background(Color.obsidian.ignoresSafeArea())

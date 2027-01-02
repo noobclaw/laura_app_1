@@ -5,15 +5,46 @@ import StoreKit
 struct ProCard: View {
     @EnvironmentObject var studio: Studio
     @EnvironmentObject var store: StoreManager
+
+    @ViewBuilder private var annualOffer: some View {
+        if store.pro {
+            Label(studio.t("unlocked") + " · " + studio.t("yearly"), systemImage: "checkmark.seal.fill")
+                .foregroundColor(.amber)
+            Button { Task { await store.manageSubscriptions() } } label: {
+                Text(studio.t("manage_subscription")).cta()
+            }.buttonStyle(.plain)
+        } else if store.loadingProducts {
+            ProgressView().tint(.cinema).frame(maxWidth: .infinity)
+        } else if let product = store.product {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(studio.t("yearly")).font(.deck(16, true))
+                Text(product.displayPrice + studio.t("per_year")).font(.deck(21, true))
+                if store.eligibleForTrial {
+                    Text(String(format: studio.t("trial_then"), product.displayPrice))
+                        .font(.deck(14)).foregroundColor(.amber)
+                }
+            }
+            Button { Task { await store.buy() } } label: {
+                if store.purchasing {
+                    ProgressView().tint(.white).cta()
+                } else {
+                    Text(studio.t(store.eligibleForTrial ? "start_trial" : "subscribe")).cta()
+                }
+            }.buttonStyle(.plain).disabled(store.purchasing || store.restoring)
+        } else {
+            Text(studio.t("store_error"))
+            Button(studio.t("retry")) { Task { await store.loadProducts() } }
+                .buttonStyle(.borderedProminent).tint(.cinema)
+        }
+    }
+
     var body: some View {
         VStack(alignment:.leading,spacing:15) {
-            HStack { Image("cueweave_brand").resizable().frame(width:24,height:24).cornerRadius(6); Text("CueWeave").bold() }
-            Text(studio.t("pro")).font(.deck(30,true))
             HStack {
-                if let product = store.product { Text(product.displayPrice).font(.deck(27,true)) }
-                Text(studio.t("once")).font(.deck(13)).foregroundColor(.muted)
+                Image("cueweave_brand").resizable().frame(width:30,height:30).cornerRadius(7)
+                Text(studio.t("pro")).font(.deck(26,true))
             }
-            ForEach(["unlimited","watermark","no_sub"],id:\.self) { key in
+            ForEach(["unlimited","watermark","pro_export"],id:\.self) { key in
                 HStack {
                     Image(systemName:"checkmark").foregroundColor(.cinema)
                     Text(studio.t(key))
@@ -21,9 +52,22 @@ struct ProCard: View {
             }
             Divider()
             Text(studio.t("free_limit")).font(.deck(13)).foregroundColor(.muted)
-            Button { Task { await store.buy() } } label: {
-                Text(studio.t(store.pro ? "unlocked" : "unlock")).cta()
-            }.buttonStyle(.plain).disabled(store.pro)
+            annualOffer
+            Text(studio.t("auto_renew_terms")).font(.deck(13)).foregroundColor(.muted)
+                .fixedSize(horizontal: false, vertical: true)
+            VStack(spacing: 0) {
+                Button(studio.t("restore")) { Task { await store.restore() } }
+                    .disabled(store.purchasing || store.restoring)
+                    .frame(minHeight: 44)
+                if !store.pro {
+                    Button(studio.t("manage_subscription")) { Task { await store.manageSubscriptions() } }
+                        .frame(minHeight: 44)
+                }
+                HStack(spacing: 20) {
+                    Link(studio.t("privacy"), destination: privacyURL)
+                    Link(studio.t("terms"), destination: termsURL)
+                }.frame(minHeight: 44)
+            }.font(.deck(14)).multilineTextAlignment(.center).frame(maxWidth: .infinity)
         }.padding(20).background(alignment:.topTrailing) {
             Canvas { context,size in
                 for i in 0...36 {
@@ -91,12 +135,8 @@ struct ModelsAndPaywallView: View {
                 ForEach(WhisperVariant.allCases) { variant in model(variant) }
                 Label(studio.t("private_video"),systemImage:"lock").font(.deck(13)).foregroundColor(.muted)
                 ProCard().padding(.top,6)
-                HStack {
-                    Button(studio.t("restore")) { Task { await store.restore() } }
-                    Text("·")
-                    Link(studio.t("privacy"),destination:privacyURL)
-                }.font(.deck(13)).frame(maxWidth:.infinity).padding()
             }.padding(20)
         }.background(Color.obsidian.ignoresSafeArea()).navigationTitle(studio.t("models")).navigationBarTitleDisplayMode(.inline)
+            .task { if store.product == nil { await store.loadProducts() } }
     }
 }

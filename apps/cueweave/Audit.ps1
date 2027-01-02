@@ -48,7 +48,7 @@ Write-Output "PASS 10 languages, $($base.Count) UI strings, $($info.Count) InfoP
 $files = Get-ChildItem -LiteralPath $ios,$main -Recurse -File | Where-Object { $_.Extension -in '.kt','.swift','.xml','.strings','.plist' }
 foreach ($file in $files) {
     $body = Get-Content -Raw -Encoding UTF8 -LiteralPath $file.FullName
-    Assert-CueWeave (-not ($body -match '\$\s*14[.,]99')) "Fixed price in $($file.FullName)"
+    Assert-CueWeave (-not ($body -match '\$\s*(?:14|19|3|49)[.,]99')) "Fixed price in $($file.FullName)"
     if ($file.Extension -in '.swift','.kt') {
         foreach ($match in [regex]::Matches($body,'(?:R\.string\.|\bt\(")([a-z_]+)')) {
             $key = $match.Groups[1].Value

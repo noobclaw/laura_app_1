@@ -1,76 +1,210 @@
 package com.lauraco.cueweave
 
-import android.app.Activity
+import android.os.Handler
+import android.os.Looper
 import androidx.compose.runtime.*
 import com.android.billingclient.api.*
 import com.android.billingclient.api.BillingClient.BillingResponseCode.*
 
-class Store(private val host: Activity, private val message: (Int) -> Unit) : PurchasesUpdatedListener {
-    private val prefs = host.getSharedPreferences("studio",0)
-    private val sku = "com.lauraco.cueweave.pro"
-    var pro by mutableStateOf(prefs.getBoolean("pro",false))
+class Store(private val host: MainActivity, private val message: (Int) -> Unit) : PurchasesUpdatedListener {
+    companion object {
+        const val YEARLY_PRODUCT_ID = "com.lauraco.cueweave.pro_yearly"
+
+        private fun matchesAnnualProduct(products: List<String>, packageName: String, expectedPackage: String) =
+            packageName == expectedPackage && products.singleOrNull() == YEARLY_PRODUCT_ID
+
+        fun isValidSubscriptionPurchase(
+            purchaseState: Int,
+            isAcknowledged: Boolean,
+            products: List<String>,
+            packageName: String,
+            expectedPackage: String
+        ): Boolean = purchaseState == Purchase.PurchaseState.PURCHASED && isAcknowledged &&
+            matchesAnnualProduct(products, packageName, expectedPackage)
+    }
+
+    private data class Offer(
+        val details: ProductDetails,
+        val offerToken: String,
+        val formattedPrice: String,
+        val hasFreeTrial: Boolean
+    )
+
+    private var annualOffer by mutableStateOf<Offer?>(null)
+    val yearlyPrice get() = annualOffer?.formattedPrice
+    val yearlyHasFreeTrial get() = annualOffer?.hasFreeTrial == true
+    var loadingProducts by mutableStateOf(true)
         private set
-    private var product by mutableStateOf<ProductDetails?>(null)
-    val price get() = product?.oneTimePurchaseOfferDetails?.formattedPrice
+    private var flowOpen by mutableStateOf(false)
+    val purchasing get() = flowOpen || acknowledging.isNotEmpty()
+    var pro by mutableStateOf(false)
+        private set
+
+    private val main = Handler(Looper.getMainLooper())
     private val client = BillingClient.newBuilder(host).setListener(this)
-        .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
+        .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().enablePrepaidPlans().build())
         .enableAutoServiceReconnection().build()
+    private var closed = false
     private var starting = false
+    private var notifyRestore = false
+    private var queryId = 0
+    private val acknowledging = mutableStateMapOf<String, Boolean>()
 
     fun refresh(notify: Boolean = false) {
-        if (client.isReady) return query(notify)
+        if (closed) return
+        notifyRestore = notifyRestore || notify
         if (starting) return
+        loadingProducts = true
+        if (client.isReady) return query()
         starting = true
         client.startConnection(object : BillingClientStateListener {
             override fun onBillingSetupFinished(result: BillingResult) {
-                starting = false
-                if (result.responseCode == OK) query(notify) else if (notify) message(R.string.store_error)
+                main.post {
+                    if (closed) return@post
+                    starting = false
+                    if (result.responseCode == OK) query() else {
+                        loadingProducts = false
+                        annualOffer = null
+                        if (notifyRestore) message(R.string.store_error)
+                        notifyRestore = false
+                    }
+                }
             }
-            override fun onBillingServiceDisconnected() { starting = false }
+            override fun onBillingServiceDisconnected() {
+                main.post {
+                    if (closed) return@post
+                    starting = false
+                    annualOffer = null
+                    loadingProducts = false
+                }
+            }
         })
     }
-    private fun query(notify: Boolean) {
-        val type = BillingClient.ProductType.INAPP
-        val item = QueryProductDetailsParams.Product.newBuilder().setProductId(sku).setProductType(type).build()
-        client.queryProductDetailsAsync(QueryProductDetailsParams.newBuilder().setProductList(listOf(item)).build()) { status, result ->
-            if (status.responseCode == OK) product = result.productDetailsList.firstOrNull { it.productId == sku }
+
+    private fun selectOffer(details: ProductDetails): Offer? {
+        return details.subscriptionOfferDetails.orEmpty().mapNotNull { offer ->
+            val phases = offer.pricingPhases.pricingPhaseList
+            val recurring = phases.lastOrNull() ?: return@mapNotNull null
+            if (recurring.priceAmountMicros <= 0L || recurring.billingPeriod != "P1Y" ||
+                recurring.recurrenceMode != ProductDetails.RecurrenceMode.INFINITE_RECURRING) return@mapNotNull null
+            val first = phases.first()
+            val hasFreeTrial = first.priceAmountMicros == 0L
+            // Only present offers whose complete pricing schedule the paywall can describe.
+            if (hasFreeTrial) {
+                if (phases.size != 2 || first.billingCycleCount != 1 ||
+                    first.billingPeriod !in listOf("P7D", "P1W")) return@mapNotNull null
+            } else if (phases.size != 1) return@mapNotNull null
+            Offer(details, offer.offerToken, recurring.formattedPrice, hasFreeTrial)
+        }.maxByOrNull { it.hasFreeTrial }
+    }
+
+    private fun query() {
+        val request = ++queryId
+        val type = BillingClient.ProductType.SUBS
+        val product = QueryProductDetailsParams.Product.newBuilder()
+            .setProductId(YEARLY_PRODUCT_ID).setProductType(type).build()
+        val params = QueryProductDetailsParams.newBuilder().setProductList(listOf(product)).build()
+        client.queryProductDetailsAsync(params) { status, result ->
+            main.post {
+                if (closed || request != queryId) return@post
+                annualOffer = if (status.responseCode == OK) {
+                    result.productDetailsList.firstOrNull { it.productId == YEARLY_PRODUCT_ID }?.let(::selectOffer)
+                } else null
+                loadingProducts = false
+            }
         }
         client.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(type).build()) { status, purchases ->
-            if (status.responseCode == OK) update(purchases,notify,true) else if (notify) message(R.string.store_error)
+            main.post {
+                if (closed || request != queryId) return@post
+                if (status.responseCode == OK) update(purchases, notifyRestore, full = true)
+                else if (notifyRestore) message(R.string.store_error)
+                notifyRestore = false
+            }
         }
     }
+
+    private fun valid(item: Purchase, acknowledged: Boolean = item.isAcknowledged) =
+        isValidSubscriptionPurchase(item.purchaseState, acknowledged, item.products, item.packageName, host.packageName)
+
     private fun update(items: List<Purchase>, notify: Boolean, full: Boolean) {
-        val matching = items.filter { sku in it.products && it.packageName == host.packageName }
-        val owned = matching.firstOrNull { it.purchaseState == Purchase.PurchaseState.PURCHASED }
-        if (owned != null || full) {
-            pro = owned != null
-            prefs.edit().putBoolean("pro",pro).apply()
+        val matching = items.filter { matchesAnnualProduct(it.products, it.packageName, host.packageName) }
+        val owned = matching.any { valid(it) }
+        val unacknowledged = matching.filter { it.purchaseState == Purchase.PurchaseState.PURCHASED && !it.isAcknowledged }
+        if (full) {
+            // An authoritative snapshot also invalidates callbacks for purchases no longer present.
+            val pendingTokens = unacknowledged.map { it.purchaseToken }.toSet()
+            acknowledging.keys.toList().filterNot { it in pendingTokens }.forEach { acknowledging.remove(it) }
         }
-        if (owned != null && !owned.isAcknowledged) {
-            val params = AcknowledgePurchaseParams.newBuilder().setPurchaseToken(owned.purchaseToken).build()
-            client.acknowledgePurchase(params) { if (it.responseCode != OK) message(R.string.store_error) }
+        if (full || owned) pro = owned
+        for (item in unacknowledged) {
+            val token = item.purchaseToken
+            val awaiting = acknowledging[token]
+            acknowledging[token] = awaiting == true || (notify && !owned)
+            if (awaiting != null) continue
+            val params = AcknowledgePurchaseParams.newBuilder().setPurchaseToken(token).build()
+            client.acknowledgePurchase(params) { result ->
+                main.post {
+                    if (closed) return@post
+                    val announce = acknowledging.remove(token) ?: return@post
+                    if (result.responseCode == OK && valid(item, acknowledged = true)) {
+                        pro = true
+                        if (announce) message(R.string.unlocked)
+                    } else message(R.string.store_error)
+                }
+            }
         }
-        if (notify) message(when {
-            pro -> R.string.unlocked
-            matching.any { it.purchaseState == Purchase.PurchaseState.PENDING } -> R.string.pending
-            else -> R.string.no_purchase
-        })
+        if (notify) {
+            when {
+                owned -> message(R.string.unlocked)
+                unacknowledged.isNotEmpty() -> Unit // Wait for acknowledgement.
+                matching.any { it.purchaseState == Purchase.PurchaseState.PENDING } -> message(R.string.pending)
+                else -> message(R.string.no_purchase)
+            }
+        }
     }
+
     override fun onPurchasesUpdated(status: BillingResult, purchases: MutableList<Purchase>?) {
-        when (status.responseCode) {
-            OK -> update(purchases.orEmpty(),true,false)
-            ITEM_ALREADY_OWNED -> refresh(true)
-            USER_CANCELED -> Unit
-            else -> message(R.string.store_error)
+        main.post {
+            if (closed) return@post
+            flowOpen = false
+            when (status.responseCode) {
+                OK -> {
+                    update(purchases.orEmpty(), notify = true, full = false)
+                    refresh()
+                }
+                ITEM_ALREADY_OWNED -> refresh(true)
+                USER_CANCELED -> Unit
+                else -> message(R.string.store_error)
+            }
         }
     }
+
     fun buy() {
-        if (pro) return
-        val details = product
-        if (details == null || !client.isReady) { refresh(); message(R.string.store_error); return }
-        val item = BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(details).build()
+        if (pro || purchasing || loadingProducts) return
+        val offer = annualOffer
+        if (offer == null || !client.isReady) {
+            refresh()
+            message(R.string.store_error)
+            return
+        }
+        val item = BillingFlowParams.ProductDetailsParams.newBuilder()
+            .setProductDetails(offer.details).setOfferToken(offer.offerToken).build()
         val flow = BillingFlowParams.newBuilder().setProductDetailsParamsList(listOf(item)).build()
-        if (client.launchBillingFlow(host,flow).responseCode != OK) message(R.string.store_error)
+        flowOpen = true
+        val code = client.launchBillingFlow(host, flow).responseCode
+        if (code != OK) {
+            flowOpen = false
+            if (code == ITEM_ALREADY_OWNED) refresh(true)
+            else if (code != USER_CANCELED) message(R.string.store_error)
+        }
     }
-    fun close() = client.endConnection()
+
+    fun manageSubscriptions() {
+        host.openLink("https://play.google.com/store/account/subscriptions?package=${host.packageName}")
+    }
+
+    fun close() {
+        closed = true
+        client.endConnection()
+    }
 }
